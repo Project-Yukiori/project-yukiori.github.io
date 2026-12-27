@@ -6,21 +6,20 @@
 
 // Three.js r180 / local PMX. All calculations precede tone mapping and sRGB.
 // Adapted from Yukiori Modern V2 MaterialCommon.hlsli, in view space.
+import {fringeIndices,infer} from './parts.js'
 const kinds = ['off', 'face', 'skin', 'eye', 'ink', 'hair', 'tail', 'cloth', 'silk', 'metal'];
 const attached = new WeakSet();
 
-function infer(name) {
-  if (/^eyesocket$|^mouth$/i.test(name)) return 'face'
-  if (/睫|まつ|eyelash|眉|brow|口内|mouth|liner/i.test(name)) return 'ink'
-  if (/瞳|目|虹彩|瞼|eye|iris|瞳孔/i.test(name)) return 'eye'
-  if (/顔|[脸臉]|face|^head$/i.test(name)) return 'face'
-  if (/肌|身体|皮肤|skin|body/i.test(name)) return 'skin'
-  if (/longhair|ponytail|twin.?tail|ツインテ|马尾/i.test(name)) return 'tail'
-  if (/hair|髪|[前后]发|刘海|髮|bangs|fringe/i.test(name)) return 'hair'
-  if (/metal|金属|金屬|panel|belt|金具/i.test(name)) return 'metal'
-  if (/tie|cloth2|shoes|silk|ネクタイ|靴|袖|リボン|ribbon/i.test(name)) return 'silk'
-  if (/cloth|skirt|pants|スカート|服|裙|dress/i.test(name)) return 'cloth'
-  return 'off'
+export function resolveRoles(mats,options={}) {
+  const counts=new Map()
+  for(const m of mats)counts.set(m.name,(counts.get(m.name)||0)+1)
+  return mats.map((mat,i)=>{
+    const manual=options.roles
+    const byName=counts.get(mat.name)===1 && !/^\d+$/.test(mat.name) && Object.hasOwn(manual??{},mat.name)
+    const role=manual?.[i] ?? (byName?manual[mat.name]:null) ?? options.parts?.[i]?.role ?? infer(mat.name)
+    if(!kinds.includes(role))throw new TypeError('Unknown Yukiori role: '+role)
+    return role
+  })
 }
 
 // WebGL adaptation of ShadowSampling.hlsli and SurfacePbr.hlsli.
@@ -79,8 +78,11 @@ function makePasses(T, mesh, mats, roles, options) {
   finally {gen.dispose(); if(!options.panorama)sky.dispose()}
   const depth=new T.WebGLRenderTarget(1,1,{depthTexture:new T.DepthTexture(1,1,T.UnsignedIntType)})
   const hidden=new T.MeshBasicMaterial({visible:false})
+  const fringe=new Set(options.fringe
+    ? mats.flatMap((m,i)=>options.fringe.includes(m.name)?[i]:[])
+    : fringeIndices(mats,roles))
   const casters=mats.map((m,i)=>{
-    if(roles[i]!=='hair' || (options.fringe && !options.fringe.includes(m.name))) return hidden
+    if(roles[i]!=='hair' || !fringe.has(i)) return hidden
     const map=m.uniforms?.map?.value??null
     return new T.MeshDepthMaterial({side:T.DoubleSide,colorWrite:false,map,alphaTest:0.42})
   })
@@ -343,11 +345,7 @@ export function applyYukiori(THREE, mesh, options = {}) {
     ykSheen: { value: options.sheen ?? 1 }
   };
   const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
-  const roles = mats.map((mat,i) => {
-    const role = options.roles?.[i] ?? options.roles?.[mat.name] ?? infer(mat.name);
-    if (!kinds.includes(role)) throw new TypeError('Unknown Yukiori role: ' + role);
-    return role;
-  });
+  const roles = resolveRoles(mats,options)
   const plans = new Map();
   mats.forEach((mat,i) => {
     if (roles[i] === 'off' || plans.has(mat)) return;

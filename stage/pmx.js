@@ -1,5 +1,6 @@
 // PMX 2.0/2.1 reader for the bind pose and vertex expressions.
-// Skip skin weights, IK constraints and non-vertex morphs. No physics or scripts.
+// Keep skin offsets only while classifying material regions. No animation or physics.
+import {analyze,boneGroup} from './parts.js'
 const limit = 128 * 1024 * 1024
 export function readPMX(buffer) {
   const data = new DataView(buffer)
@@ -47,12 +48,14 @@ export function readPMX(buffer) {
   if (!vertices || vertices * 38 > buffer.byteLength-at) throw Error('invalid')
   const position = new Float32Array(vertices*3), normal = new Float32Array(vertices*3)
   const uv = new Float32Array(vertices*2)
+  const offsetsByVertex=new Uint32Array(vertices)
   const skin = [bi,bi*2+4,bi*4+16,bi*2+40,bi*4+16]
   for (let i=0;i<vertices;i++) {
     position.set(xyz(),3*i)
     normal.set(xyz(),3*i)
     uv[2*i]=float(); uv[2*i+1]=float()
     take(extra*16)
+    offsetsByVertex[i]=at
     const type=byte()
     if (type>=skin.length) throw Error('invalid')
     take(skin[type]+4)
@@ -85,8 +88,10 @@ export function readPMX(buffer) {
   if(first!==triangles)throw Error('invalid')
   const anchors = new Map()
   const bones=count(32768)
+  const groups=new Uint8Array(bones)
   for(let i=0;i<bones;i++){
     const jp=text(), en=text()
+    groups[i]=boneGroup(jp)||boneGroup(en)
     const p=xyz()
     for(const key of [jp,en])if(key)anchors.set(key.toLowerCase(),p)
     take(bi+4)
@@ -119,7 +124,26 @@ export function readPMX(buffer) {
     }
     if(size)morphs.push({name:label||en||String(i),ids,offsets,panel})
   }
-  return {name,position,normal,uv,faces,materials,anchors,morphs}
+  // Read only records already bounds-checked above. Bad weights lose their vote.
+  const ids=new Int32Array(4), amounts=new Float64Array(4)
+  function readWeights(v,weights){
+    at=offsetsByVertex[v]
+    const type=byte(), size=type===0?1:type===1||type===3?2:4
+    for(let k=0;k<size;k++)ids[k]=index(bi)
+    let total=0
+    for(let k=0;k<size;k++){
+      const w=size===1?1:size===2&&k===1?1-amounts[0]:data.getFloat32(take(4),true)
+      if(!Number.isFinite(w)||w<0||w>1||(w>0&&(ids[k]<0||ids[k]>=bones)))return false
+      amounts[k]=w
+      total+=w
+    }
+    if(!total)return false
+    for(let k=0;k<size;k++)if(amounts[k])weights[groups[ids[k]]]+=amounts[k]/total
+    return true
+  }
+  const model={name,position,normal,uv,faces,materials,anchors,morphs}
+  model.parts=analyze(model,readWeights)
+  return model
 }
 
 // Resolve only against the explicit FileList. Asset strings never become URLs.

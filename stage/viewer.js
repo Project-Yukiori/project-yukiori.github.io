@@ -55,7 +55,7 @@ function material(info,map){
   return mat
 }
 
-export async function mount(canvas,file,files,signal){
+export async function mount(canvas,file,files,signal,roles){
   signal.throwIfAborted()
   const model=await parse(file,signal)
   signal.throwIfAborted()
@@ -124,8 +124,7 @@ export async function mount(canvas,file,files,signal){
     const head=anchor('頭','头','head'), left=anchor('左目','左眼','eye.l'), right=anchor('右目','右眼','eye.r')
     const center=head?new T.Vector3(...head):new T.Vector3(mid.x,box.min.y+height*.9,mid.z)
     if(left&&right&&head)center.y=(left[1]+right[1])/2
-    const fringe=mats.filter(m=>/front.?hair|bang|fringe|前髪|刘海|前发/i.test(m.name)).map(m=>m.name)
-    const options={center,scale:1,layers:4,fringe:fringe.length?fringe:undefined}
+    const options={center,scale:1,layers:4,parts:model.parts,roles}
     fx=attachPipeline(T,{scene,renderer,mesh},options)
     let lastMorph=-1,lastWeight=0
     function draw(state){
@@ -176,7 +175,9 @@ export async function mount(canvas,file,files,signal){
       fx.render(camera)
       if(gl.getError()!==gl.NO_ERROR)throw Error('webgl')
     }
-    return {draw,dispose,missing:[...missing],textures:textures.size,
+    const parts=model.parts.map((part,i)=>({...part,index:i,effective:fx.roles[i],
+      textureLoaded:!!mats[i].map && mats[i].map!==white}))
+    return {draw,dispose,parts,missing:[...missing],textures:textures.size,
       names:model.morphs.map(m=>m.name),title:model.name || file.name}
   }catch(error){dispose();throw error}
 }
