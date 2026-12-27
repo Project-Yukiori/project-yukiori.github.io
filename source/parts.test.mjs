@@ -64,3 +64,13 @@ test('a descending braid survives atlas renaming',()=>{
   const parts=analyze(model,(v,w)=>{w[v===0?boneGroup('head'):0]++;return true})
   assert.equal(parts[0].role,'tail')
 })
+
+test('shared hair bones do not turn clothes or fasteners into fringe',()=>{
+  const names=['Ribbon','Buckle','Hairpin','Hair Ribbon','髪リボン','cloth','hair','Hair Metal']
+  const mats=names.map(name=>({name}))
+  const parts=names.map(name=>sample('hair',[],name))
+  const roles=resolveRoles(mats,{parts})
+  assert.deepEqual(roles,['silk','metal','off','silk','silk','cloth','hair','metal'])
+  assert.deepEqual(fringeIndices(mats,roles),[6])
+  assert.deepEqual(fringeIndices(mats,resolveRoles(mats,{parts,roles:{0:'hair',6:'off'}})),[0])
+})

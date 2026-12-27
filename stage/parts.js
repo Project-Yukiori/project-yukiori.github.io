@@ -25,7 +25,7 @@ export function boneGroup(label) {
 }
 
 function garment(name) {
-  if(/metal|金属|金屬|金具|鐵|铁|belt|戒指/i.test(name))return 'metal'
+  if(/metal|buckle|搭扣|金属|金屬|金具|鐵|铁|belt|戒指/i.test(name))return 'metal'
   if(/tie|cloth2|shoes|silk|ネクタイ|靴|鞋|袖|リボン|ribbon|紗|纱|袜|襪/i.test(name))return 'silk'
   if(/cloth|skirt|pants|スカート|服|裙|dress|衣|裤|褲|外套|手套/i.test(name))return 'cloth'
   return 'off'
@@ -34,7 +34,8 @@ function garment(name) {
 // Fallback for meshes without PMX data. Avoid substrings like chair, surface and eyeglass.
 export function infer(label) {
   const name=compact(label)
-  if(accessory.test(name)||mask.test(name)||/hair.?metal/i.test(name))return garment(name)
+  const fabric=garment(name)
+  if(accessory.test(name)||mask.test(name)||fabric!=='off')return fabric
   if(brow.test(name)||mouth.test(name))return 'ink'
   if(ocular.test(name))return 'eye'
   if(face.test(name))return 'face'
@@ -59,7 +60,9 @@ function classify(material, evidence) {
   const movesMouth=animated(speech), movesEyes=animated(blink)
   const headBound=h>.5
 
-  if(accessory.test(name)||/hair.?metal/i.test(name))return result(garment(name),'accessory')
+  // Rigid ornaments and cloth can be skinned entirely to the same chain as the fringe.
+  if(accessory.test(name))return result(garment(name),'accessory')
+  if(strand>0 && garment(name)!=='off')return result(named,'shared-hair-chain')
   if(headBound && eyeZone && socket.test(name))return result('face','socket-skin')
   if(headBound && movesEyes && eyeZone && brow.test(name))return result('ink','brow-layer')
   // A narrow strip moving almost entirely with the eyelids can share mouth offsets.
