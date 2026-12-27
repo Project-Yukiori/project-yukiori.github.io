@@ -1,0 +1,64 @@
+.copy h1{width:86%;margin:22px 0 16px}
+.copy .eyebrow{text-transform:uppercase}
+.copy .lead{color:var(--soft);font-size:clamp(15px,1.14vw,18px);line-height:1.9;margin:18px 0 0;max-width:29em;text-wrap:balance}
+.copy .motto{color:var(--ink);font-size:clamp(20px,1.9vw,28px);letter-spacing:.005em}
+.copy .actions{margin-top:32px}
+.under a:last-child svg{color:var(--blue)}
+.under a:last-child:hover{color:var(--blue)}
+.drivers,.routes{border-top:1px solid var(--line);width:var(--w);margin:auto;padding:clamp(60px,8vw,112px) 0}
+.drivers{display:grid;align-items:center;grid-template-columns:48% 43%;justify-content:space-between}
+.drivers h2,.routes h2{font-size:clamp(30px,3vw,46px);margin:18px 0 26px;line-height:1.27;letter-spacing:-.035em;text-wrap:balance}
+.modes{display:flex;border-bottom:1px solid var(--line);gap:28px}
+.modes button{border-bottom:2px solid transparent;padding:0 0 12px;color:var(--muted)}
+.modes button[aria-pressed=true]{border-color:var(--blue);color:var(--blue);font-weight:600}
+.explain p{margin:18px 0;color:var(--soft);line-height:1.9;min-height:5.7em}
+.trace{padding:clamp(16px,2.3vw,32px);border-radius:26px;border:1px solid var(--line);background:radial-gradient(ellipse at 55% 0%,#2477ff1c,transparent),var(--glass)}
+.trace>svg{display:block;width:100%;margin:18px 0 28px}
+.command,.ruler{display:flex;align-items:center;justify-content:space-between;font:15px/1.5 Consolas,monospace}
+.ruler span{color:var(--muted)}
+.ruler output{color:var(--blue)}
+.command{border-top:1px solid var(--line);padding-top:18px}
+.command code{color:var(--str)}
+.command button{border:1px solid var(--line);color:var(--blue);border-radius:10px;padding:9px 14px;background:var(--glass)}
+.command button:hover{background:var(--blue);color:var(--page)}
+.trace p{font-size:13px;color:var(--muted);line-height:1.6;margin:15px 0 0}
+.routes>div:last-child{display:grid;grid-template-columns:repeat(3,1fr);gap:5%}
+.routes a{align-items:start;flex-direction:column;border-top:1px solid var(--line);padding:20px 0 12px}
+.routes small{font:14px/1.6 Consolas,monospace;letter-spacing:.1em;color:var(--blue)}
+.routes strong{font-size:clamp(20px,1.7vw,26px);font-weight:600;display:flex;align-items:center;justify-content:space-between;width:100%}
+.routes span{color:var(--soft);line-height:1.8}
+.routes svg{color:var(--blue);font-size:17px;flex-shrink:0}
+.routes a:hover{color:var(--blue);border-color:currentColor}
+:focus-visible{outline:2px solid var(--blue);outline-offset:5px}
+noscript{display:block;margin:15vh auto;width:var(--w)}
+@media(max-width:1024px){
+  .copy .lead{font-size:14px}
+  .copy .actions{gap:10px}
+  .copy .actions a{gap:9px;padding:0 15px}
+}
+@media(max-width:880px){
+  .drivers,.routes{display:flex;flex-direction:column;max-width:640px;gap:0}
+  .trace{order:2;margin-top:32px}
+  .explain p{min-height:0}
+  .routes>div:last-child{display:flex;flex-direction:column;gap:14px}
+}
+@media(max-width:720px){
+  .copy .lead{font-size:14px;max-width:26em;margin:13px auto 0;line-height:1.7}
+  .copy .actions{margin-top:19px}
+  .copy h1{width:min(70%,320px);margin:13px auto}
+  .copy .motto{font-size:clamp(16px,5.2vw,22px)}
+  .copy .eyebrow{letter-spacing:.13em}
+  .orb{width:min(82%,39svh,340px);min-width:210px}
+  .hero{padding:86px 0 76px}
+  .command,.ruler{font-size:clamp(11px,3.4vw,15px)}
+  .command button{padding:9px}
+  .trace{border-radius:18px}
+  .drivers h2,.routes h2{font-size:29px}
+  footer{gap:14px;font-size:12px}
+  footer .brand{width:82px}
+  .under{bottom:26px}
+}
+@media(max-width:370px){
+  .copy .actions a{font-size:13px;padding:0 11px}
+  footer{flex-wrap:wrap}
+}
