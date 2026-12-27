@@ -82,7 +82,7 @@ function makePasses(T, mesh, mats, roles, options) {
     ? mats.flatMap((m,i)=>options.fringe.includes(m.name)?[i]:[])
     : fringeIndices(mats,roles))
   const casters=mats.map((m,i)=>{
-    if(roles[i]!=='hair' || !fringe.has(i) || m.visible===false) return hidden
+    if(roles[i]!=='hair' || !fringe.has(i)) return hidden
     const map=m.uniforms?.map?.value??null
     return new T.MeshDepthMaterial({side:T.DoubleSide,colorWrite:false,map,alphaTest:0.42})
   })

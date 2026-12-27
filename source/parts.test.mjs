@@ -74,3 +74,40 @@ test('shared hair bones do not turn clothes or fasteners into fringe',()=>{
   assert.deepEqual(fringeIndices(mats,roles),[6])
   assert.deepEqual(fringeIndices(mats,resolveRoles(mats,{parts,roles:{0:'hair',6:'off'}})),[0])
 })
+
+test('a fringe hidden at attachment can cast again without recreating the pass',async()=>{
+  const T=await import('../stage/three.module.min.js')
+  const {applyYukiori}=await import('../stage/yukiori.js')
+  const states=[]
+  const renderer={
+    extensions:{has:()=>true},capabilities:{},getRenderTarget:()=>null,
+    getDrawingBufferSize:v=>v.set(16,16),setRenderTarget(){},
+    render(scene){states.push(scene.children[0].material.map(m=>m.visible))}
+  }
+  class PMREMGenerator {
+    fromEquirectangular(){return {width:16,height:16,dispose(){}}}
+    dispose(){}
+  }
+  const mats=['bangs','ribbon'].map(name=>new T.ShaderMaterial({
+    name,visible:false,uniforms:{opacity:{value:1}},
+    fragmentShader:T.ShaderChunk.lights_phong_pars_fragment+'\n#include <opaque_fragment>'
+  }))
+  const mesh=new T.Mesh(new T.BufferGeometry(),mats)
+  const fx=applyYukiori({...T,PMREMGenerator},mesh,{
+    renderer,panorama:{},light:new T.DirectionalLight(),center:new T.Vector3()
+  })
+  const camera=new T.PerspectiveCamera()
+  try{
+    for(const visible of [false,true,false,true]){
+      for(const m of mats)m.visible=visible
+      fx.prepare(camera)
+    }
+    mats[0].uniforms.opacity.value=0
+    fx.prepare(camera)
+    assert.deepEqual(states,[[false,false],[true,false],[false,false],[true,false],[false,false]])
+  }finally{
+    fx.dispose()
+    mesh.geometry.dispose()
+    for(const m of mats)m.dispose()
+  }
+})
