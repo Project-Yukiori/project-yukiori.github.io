@@ -1,10 +1,10 @@
 // Same clock, two input conventions. The example is intentionally deterministic.
 function creatorLink(){
-  return external(t('用 MDA 做第一段动画','Make an animation in MDA','MDA で最初のアニメーションを作る'), sourcePage('docs/guide/first-animation.md'))
+  return `<a href="#animate">${t('用 MDA 做第一段动画','Make an animation in MDA','MDA で最初のアニメーションを作る')} ${icon('arrow')}</a>`
 }
-let drive = 'timeline'
+let drive = 'timeline', clockFrame = 2.5
 function overview(){
-  return `<section class="drivers">
+  return `<section class="drivers" id="drivers">
     <div class="trace">
       <div class="ruler"><span>SourceFrame</span><output id="readout"></output></div>
       <svg viewBox="0 0 520 156" aria-hidden="true">
@@ -29,14 +29,15 @@ function overview(){
   <section class="routes"><div class="eyebrow"><i></i> PROJECT YUKIORI</div>
   <h2>${t('从这里开始','Find your starting point','ここから始める')}</h2>
   <div>${[
-    [t('制作动画','Animate in MDA','アニメーション制作'),t('从导入模型到导出第一段视频。','Load a model and export your first video.','モデルを読み込み、動画として書き出します。'),sourcePage('docs/guide/first-animation.md')],
+    [t('制作动画','Animate in MDA','アニメーション制作'),t('从导入模型到导出第一段视频。','Load a model and export your first video.','モデルを読み込み、動画として書き出します。'),'#animate'],
     [t('接入角色','Integrate a character','キャラクターを組み込む'),t('用 C# 读取姿态，无需启动编辑器。','Read a pose in C# without opening an editor.','エディターを使わず C# でポーズを取得します。'),'#start'],
-    [t('编写插件','Write a plugin','プラグイン開発'),t('为 MDA 添加面板、导出功能或画风。','Add a panel, an export hook or a rendering style.','MDA にパネルや出力機能、描画スタイルを追加します。'),sourcePage('docs/development/plugins.md')]
-  ].map(([h,d,link],i)=>`<a href="${link}" ${link.startsWith('https')?'target="_blank" rel="noopener noreferrer"':''}><small>0${i+1}</small><strong>${h} ${icon(i===1?'arrow':'out')}</strong><span>${d}</span></a>`).join('')}</div></section>`
+    [t('编写插件','Write a plugin','プラグイン開発'),t('为 MDA 添加面板、导出功能或画风。','Add a panel, an export hook or a rendering style.','MDA にパネルや出力機能、描画スタイルを追加します。'),'#plugins']
+  ].map(([h,d,link],i)=>`<a href="${link}"><small>0${i+1}</small><strong>${h} ${icon('arrow')}</strong><span>${d}</span></a>`).join('')}</div></section>`
 }
 function initOverview(){
-  let f=2.5
+  let f=clockFrame
   function reflect(){
+    clockFrame=f
     const live=drive==='realtime'
     $$('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===drive)))
     $('#description').textContent=live
