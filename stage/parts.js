@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: MPL-2.0
 // Model-local import analysis. Never retain the vertex evidence or input buffer in the viewer.
 const head = 1, eye = 2, hair = 3, torso = 4, foot = 5, limb = 6
-const accessory = /飾|饰|髪留|髪止|眼鏡|眼镜|眼帯|眼罩|accessor|ornament|jewel|glasses|goggle|hair[ _-]?(?:pin|band|clip|tie|bow|ring)|髪輪|发夹|髮夾/i
+const accessory = /[髪髮发](?:环|環|結|结|繩|绳|輪|圈|箍|带|帶)|飾|饰|髪留|髪止|眼鏡|眼镜|眼帯|眼罩|accessor|ornament|jewel|glasses|goggle|hair[ _-]?(?:pin|band|clip|tie|bow|ring)|髪輪|发夹|髮夾/i
 const strands = /[髪髮]|头发|頭發|[前后後側侧]发|刘海|瀏海|辫|辮|馬尾|马尾|ツインテ|(?:^|[^a-z])(?:(?:long|short|back|front|side)?hair|ponytail|twin.?tail|bangs?|fringe|braid)(?![a-z])/i
 const brow = /眉|睫|まつ|アイライン|目影|眼影|eyelash|eyebrow|brow|liner/i
-const ocular = /whiteeyes|eyesocket|白目|眼白|眼睛|瞳|虹彩|目光|ハイライト|(?:^|[^a-z])(?:eye[s]?|iris|pupil|sclera)(?![a-z])|^目\d*$/i
+const ocular = /whiteeyes|白目|眼白|眼睛|瞳|虹彩|目光|ハイライト|(?:^|[^a-z])(?:eye[s]?|iris|pupil|sclera)(?![a-z])|^目\d*$/i
+const socket = /eye[ _-]?socket|眼窩|眼窝/i
 const mouth = /口内|口腔|口唇|歯|牙齿|牙齒|舌|^(?:口|齒|齿|唇)|mouth|tongue|teeth/i
 const face = /[顔颜顏脸臉]|^面\d*$|(?:^|[^a-z])(?:face|head)(?![a-z])/i
 const skin = /肌|身体|身體|皮肤|皮膚|^(?:體|体|軀|躯|腿|裸足|足)\d*$|(?:^|[^a-z])(?:skin|body)(?![a-z])/i
@@ -16,7 +17,7 @@ export function boneGroup(label) {
   const s=compact(label)
   if(/^(頭|头|head)$/i.test(s))return head
   if(/^(?:[左右両双]?[目眼](?:先)?|(?:left|right)?[ _.-]?eye(?:[ _.-]?[lr])?)$/i.test(s))return eye
-  if((strands.test(s)||/^hair[lr][_.-]/i.test(s)) && !accessory.test(s))return hair
+  if((strands.test(s)||/(?:^|[^a-z])[lr]?hair[flrb]{0,3}(?:[_.0-9-]|$)/i.test(s)) && !accessory.test(s))return hair
   if(/足首|つま先|脚踝|脚趾|ankle|toe|foot/i.test(s))return foot
   if(/半身|腰|首|胸|spine|neck|chest|torso|hips/i.test(s))return torso
   if(/腕|脚|足|ひざ|手|指|肩|肘|leg|arm|knee|finger|thumb|hand/i.test(s))return limb
@@ -38,7 +39,7 @@ export function infer(label) {
   if(ocular.test(name))return 'eye'
   if(face.test(name))return 'face'
   if(skin.test(name))return 'skin'
-  if(/longhair|ponytail|twin.?tail|ツインテ|马尾|馬尾|辫|辮/i.test(name))return 'tail'
+  if(/longhair|ponytail|braid|twin.?tail|ツインテ|马尾|馬尾|辫|辮/i.test(name))return 'tail'
   if(strands.test(name))return 'hair'
   return garment(name)
 }
@@ -59,6 +60,7 @@ function classify(material, evidence) {
   const headBound=h>.5
 
   if(accessory.test(name)||/hair.?metal/i.test(name))return result(garment(name),'accessory')
+  if(headBound && eyeZone && socket.test(name))return result('face','socket-skin')
   if(headBound && movesEyes && eyeZone && brow.test(name))return result('ink','brow-layer')
   // A narrow strip moving almost entirely with the eyelids can share mouth offsets.
   const eyeLayer=blink>vertices/2 && speech<blink/2
@@ -75,6 +77,8 @@ function classify(material, evidence) {
     return result(garment(name),named==='off'?'body-unresolved':'body-material')
   }
   const hairHint=strands.test(texture)&&!accessory.test(texture)
+  if(named==='tail' && evidence.descending && h+strand>0 && !movesMouth && !movesEyes)
+    return result('tail','head-to-back')
   if(named==='tail' && hairHint && h+strand>0 && !movesMouth && !movesEyes)
     return result('tail','tail-texture-binding')
   if((strand>.5 && nearEyes!==0) || (h+strand>.5 && (named==='hair'||named==='tail'||name==='发'||(hairHint&&named==='off'))))
@@ -126,12 +130,15 @@ export function analyze(model,readWeights) {
   const span=eyes?Math.hypot(...left.map((x,k)=>x-right[k])):0
   return materials.map((material,index)=>{
     const weights=Array(7).fill(0)
+    let top=-Infinity,bottom=Infinity
     let vertices=0,blink=0,speech=0,near=0,low=0,maxMotion=0,invalid=0
     for(let i=material.first;i<material.first+material.size;i++){
       const v=faces[i]
       if(seen[v]===index+1)continue
       seen[v]=index+1
       vertices++
+      top=Math.max(top,position[v*3+1])
+      bottom=Math.min(bottom,position[v*3+1])
       if(!readWeights(v,weights))invalid++
       if(moves[v]&1)blink++
       if(moves[v]&2)speech++
@@ -142,6 +149,7 @@ export function analyze(model,readWeights) {
     }
     if(vertices)for(let k=0;k<weights.length;k++)weights[k]/=vertices
     return classify(material,{vertices,weights,blink,speech,maxMotion,invalid,floor,
+      descending:span>0 && top>=eyes[1]-span && top-bottom>2*span,
       low:lowLimit!==null&&vertices?low/vertices:null,
       nearEyes:span>0&&vertices?near/vertices:null})
   })

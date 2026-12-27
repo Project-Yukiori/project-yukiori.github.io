@@ -46,3 +46,21 @@ test('accessories and substrings do not cast hair shadows',()=>{
   assert.deepEqual(fringeIndices([{name:'bangs'},{name:'bangs'},{name:'hair'}],
     ['ink','hair','hair']),[1])
 })
+
+test('directional hair chains exclude ties and rings',()=>{
+  for(const name of ['HairFRb_04_JNT','LHair_0','HairR_1'])
+    assert.equal(boneGroup(name),boneGroup('hair'))
+  for(const name of ['髪环','髪結','髪繩結','hairBand','chair'])
+    assert.equal(boneGroup(name),0)
+})
+test('socket skin and sclera are separate despite matching blink weights',()=>{
+  assert.equal(sample('head',['blink'],'eyesocket').role,'face')
+  assert.equal(sample('head',['blink'],'whiteeyes').role,'eye')
+})
+test('a descending braid survives atlas renaming',()=>{
+  const model={position:[0,0,0,0,-6,0,0,-8,0],faces:[0,1,2],
+    materials:[{name:'braid',first:0,size:3,texture:'shared.png',alpha:1}],
+    morphs:[],anchors:new Map([['left eye',[-1,0,0]],['right eye',[1,0,0]]])}
+  const parts=analyze(model,(v,w)=>{w[v===0?boneGroup('head'):0]++;return true})
+  assert.equal(parts[0].role,'tail')
+})
