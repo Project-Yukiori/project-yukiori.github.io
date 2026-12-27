@@ -1,0 +1,48 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {analyze, boneGroup, fringeIndices, infer} from '../stage/parts.js'
+import {resolveRoles} from '../stage/yukiori.js'
+
+function sample(bone, expressions=[], name='unknown', y=0){
+  const model={
+    position:new Float32Array([0,y,0, 1,y,0, -1,y,0]),
+    faces:[0,1,2,2,1,0], materials:[{name,first:0,size:6,alpha:1}],
+    anchors:new Map([['left eye',[-1,0,0]],['right eye',[1,0,0]]]),
+    morphs:expressions.map(name=>({name,ids:[0,1,1,2],offsets:[1,0,0, 1,0,0, 1,0,0, 0,0,0]}))
+  }
+  return analyze(model,(_,w)=>{w[boneGroup(bone)]++;return true})[0]
+}
+
+test('anonymous animated head and unique moving vertices',()=>{
+  const p=sample('head',['blink','blink','a'])
+  assert.equal(p.role,'face')
+  assert.equal(p.evidence.vertices,3)
+  assert.equal(p.evidence.blink,2)
+  assert.equal(p.evidence.speech,2)
+  assert.equal(sample('head',['blink']).role,'ink')
+  assert.equal(sample('head',['blink','a'],'eyebrow').role,'ink')
+})
+test('left and right are independent, conflicts abstain',()=>{
+  for(const side of ['left eye','right eye']){
+    assert.equal(sample(side).role,'eye')
+    assert.equal(sample(side,[],'iris',30).role,'off')
+    assert.equal(sample(side,['a']).role,'off')
+  }
+  assert.equal(sample('ankle.l',[],'eye').role,'off')
+  assert.equal(sample('head',[],'face_mask').role,'off')
+})
+test('same labels do not couple slots or imports',()=>{
+  const mats=[{name:'part'},{name:'part'}]
+  const parts=[sample('head',['blink']),sample('left eye')]
+  assert.deepEqual(resolveRoles(mats,{parts,roles:{part:'skin',1:'off'}}),['ink','off'])
+  assert.deepEqual(resolveRoles(mats,{parts:parts.slice().reverse()}),['eye','ink'])
+  assert.deepEqual(resolveRoles(mats,{parts}),['ink','eye'])
+  assert.throws(()=>resolveRoles(mats,{parts,roles:{1:'other'}}),TypeError)
+})
+test('accessories and substrings do not cast hair shadows',()=>{
+  for(const name of ['chair','surface','eyeglass','網目','髪飾り','hair_pin'])
+    assert.equal(infer(name),'off')
+  assert.equal(sample('HairL_01').role,'hair')
+  assert.deepEqual(fringeIndices([{name:'bangs'},{name:'bangs'},{name:'hair'}],
+    ['ink','hair','hair']),[1])
+})
