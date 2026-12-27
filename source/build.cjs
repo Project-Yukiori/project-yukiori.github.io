@@ -42,10 +42,12 @@ if (process.argv.includes('--refresh')) {
     modern: sample('Modern', 'using var motion', '// Pixel'),
     physics: sample('Physics', 'using var left', 'for (int k'),
     plugin: sample('Plugin', 'var scan', 'var loadContext'),
+    hello: blocks('docs/development/plugins/quickstart.md')[0],
+    manifest: from('examples/Mda.HelloPlugin/mda-plugin.json').replace(/^\uFEFF/, '').trim(),
   }
   if (!data.tail.includes('tail-A->B')) throw Error('H03')
   fs.writeFileSync(local('extracts.json'), JSON.stringify(data, null, 2))
-  fs.copyFileSync(path.join(mirror, 'LICENSE'), local('LICENSE'))
+  fs.copyFileSync(path.join(mirror, 'LICENSE'), local('../LICENSE'))
 }
 const extracts = JSON.parse(read(local('extracts.json')))
 if (extracts.sha !== sha) throw Error('Wrong reference')
@@ -58,8 +60,9 @@ const header = brand
   .replaceAll('#FFFFFF', 'currentColor')
   .replace('width="1576" height="448"', 'class="brand"')
 const icon = 'data:image/svg+xml,' + encodeURIComponent(read(local('Icon-Dark.svg')))
-const script = ['content', 'crystal', 'lab', 'overview', 'app'].map((n) => read(local(n + '.js'))).join('\n')
-const js = `'use strict';const source=${JSON.stringify(extracts)},brand=${JSON.stringify(header)},word=${JSON.stringify(word)};\n${script}`
+const script = ['content', 'crystal', 'lab', 'overview', 'studio', 'handbook', 'widgets', 'app'].map((n) => read(local(n + '.js'))).join('\n')
+const licenseText = read(local('../LICENSE'))
+const js = `'use strict';const licenseText=${JSON.stringify(licenseText)},flake=${JSON.stringify(icon)},source=${JSON.stringify(extracts)},brand=${JSON.stringify(header)},word=${JSON.stringify(word)};\n${script}`
 new Function(js)
 const html = `<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -67,8 +70,8 @@ const html = `<!doctype html>
 <meta name="description" content="Yukiori 雪织是面向虚拟角色与场景的开源技术底座。探索时间轴与实时驱动，试用动作切换示例，开始制作 MMD 动画或在 .NET 中接入角色。">
 <link rel="canonical" href="https://project-yukiori.github.io/"><meta property="og:url" content="https://project-yukiori.github.io/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#091832"><meta property="og:title" content="Yukiori · Bring Virtual Characters to Life"><meta property="og:type" content="website"><meta property="og:description" content="An open-source runtime for virtual characters and scenes. Explore timeline playback and real-time motion."><meta property="og:image" content="https://project-yukiori.github.io/yukiori.png"><link rel="icon" href="${icon}">
 <style>${read(local('style.css'))}
-${read(local('enhance.css'))}</style></head>
-<body><header></header><main id="main" tabindex="-1"><noscript><h1>Yukiori · 雪织</h1><p>开源的虚拟角色与场景技术底座。请启用 JavaScript 查看交互演示。</p><a href="https://github.com/Project-Yukiori">Project Yukiori on GitHub</a></noscript></main><dialog></dialog>
+${read(local('enhance.css'))}${read(local('experience.css'))}</style></head>
+<body><header></header><main id="main" tabindex="-1"><noscript><h1>Yukiori · 雪织</h1><p>开源的虚拟角色与场景技术底座。请启用 JavaScript 查看交互演示。</p><p>Enable JavaScript to explore the interactive handbook. このサイトには JavaScript が必要です。</p></noscript></main><dialog></dialog>
 <script>${js.replace(/<\/script/gi, '<\\/script')}</script></body></html>`
 const dest = process.argv.find((v) => v.startsWith('--out='))?.slice(6) || path.join(__dirname, 'dist')
 fs.mkdirSync(dest, { recursive: true })

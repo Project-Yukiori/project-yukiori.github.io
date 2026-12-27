@@ -39,8 +39,7 @@ const docs = () => t('文档', 'Docs', 'ドキュメント'),
   demo = () => t('交互演示', 'Playground', 'デモ')
 const enter = () => t('接入角色', 'Quick start', '導入ガイド')
 const search = () => t('搜索文档', 'Search docs', '文書を検索')
-const external = (label, url = repo) =>
-  `<a href="${url}" target="_blank" rel="noopener noreferrer">${label} ${icon('out')}</a>`
+const about = () => `<button data-panel="about">${t('关于项目','About','プロジェクト情報')}</button>`
 const pad = (n) => String(n).padStart(2, '0')
 let cleanup = () => {},
   pages,
@@ -50,15 +49,15 @@ function header() {
   const flip = light
     ? t('深海蓝', 'Deep ocean', '深海ブルー')
     : t('冰雪白', 'Snow white', '雪のホワイト')
-  const links = `<a href="#start" class="${current && !['api', 'backends'].includes(current.slug) ? 'on' : ''}">${docs()}</a>
-     <a href="#api" class="${['api', 'backends'].includes(current?.slug) ? 'on' : ''}">API</a><a href="#lab">${demo()}</a>`
+  const links = `<a href="#animate" class="${current && !['api', 'backends'].includes(current.slug) ? 'on' : ''}">${docs()}</a>
+     <a href="#api" class="${['api', 'backends'].includes(current?.slug) ? 'on' : ''}">API</a><a href="#studio">${demo()}</a>`
   $('header').innerHTML = `<a href="#home" aria-label="Yukiori">${brand}</a><nav>${links}</nav>
     <button id="find" aria-label="${search()}">${icon('search')}<span>${search()}</span><kbd>Ctrl K</kbd></button>
     <div class="pop"><button id="language" aria-label="Language" aria-expanded="false">${icon('globe')}<span>${t('中文', 'EN', '日本語')}</span>${icon('more')}</button>
     <div class="popup" hidden>${['简体中文', 'English', '日本語'].map((l, i) => `<button lang="${languages[i]}" data-lang="${i}" class="${i === lang ? 'on' : ''}">${l}</button>`).join('')}</div></div>
     <button id="theme" aria-label="${flip}" title="${flip}">${icon(light ? 'moon' : 'sun')}</button>
     <div class="pop small"><button id="menu" aria-label="${docs()}" aria-expanded="false">${icon('menu')}</button>
-    <div class="popup" hidden><a href="#home">Yukiori</a>${creatorLink()}${indexLinks()}<a href="#lab">${demo()}</a>${external('GitHub',organization)}</div></div>`
+    <div class="popup" hidden><a href="#home">Yukiori</a>${indexLinks()}<a href="#studio">${demo()}</a>${about()}</div></div>`
   $('#theme').onclick = () => {
     root.dataset.theme = light ? 'dark' : 'light'
     pref('theme', theme())
@@ -84,7 +83,10 @@ function header() {
       (b.onclick = () => {
         lang = Number(b.dataset.lang)
         pref('lang', languages[lang])
+        const section = current ? $('.toc a.on')?.hash?.split('/')[1] : null
+        const returnTo = section && scrollY > 210 ? section : null
         render()
+        if (returnTo) document.getElementById(returnTo)?.scrollIntoView()
         $('#language').focus({ preventScroll: true })
       }),
   )
@@ -104,7 +106,7 @@ function home() {
         <h1 aria-label="Yukiori">${word}</h1>
         <p class="motto">Bring Virtual Characters to Life.</p>
         <p class="lead">${t('在 MDA 里编排动作，用 .NET 驱动实时交互。两种方式共用 Yukiori 的动画、物理与渲染能力。','Animate characters in MDA or respond to live input in .NET. Both share Yukiori’s animation, physics and rendering systems.','MDA で動きを作り、.NET でリアルタイムに操作。どちらも Yukiori のアニメーション、物理、描画を活用できます。')}</p>
-        <div class="actions"><a class="primary" href="#start">${enter()} ${icon('arrow')}</a>${external(icon('git') + 'GitHub',organization)}</div>
+        <div class="actions"><a class="primary" href="#start">${enter()} ${icon('arrow')}</a><a href="#studio">${icon('play')}${t('试试动画','Try motion','動かしてみる')}</a></div>
       </div>
       <div class="orb" aria-hidden="true">
         <div class="halo"></div>
@@ -119,9 +121,9 @@ function home() {
         <canvas id="ice"></canvas>
       </div>
     </div>
-    <div class="under"><a href="#lab">${icon('down')} ${t('探索交互演示', 'Explore the playground', 'デモを体験')}</a>
+    <div class="under"><a href="#studio">${icon('down')} ${t('探索交互演示', 'Explore the playground', 'デモを体験')}</a>
       <span></span>${creatorLink()}</div>
-  </section>${lab()}${overview()}`
+  </section>${studio()}${lab()}${overview()}`
 }
 function indexLinks() {
   return pages
@@ -146,8 +148,8 @@ function highlight(str) {
 function code(k) {
   const path = fileOf(k),
     cs = path.endsWith('.cs')
-  return `<figure><figcaption><b>${cs ? 'C#' : 'PowerShell'}</b>
-    ${external(path.split('/').pop(), repo + '/blob/' + source.sha + '/' + path)}
+  return `<figure><figcaption><b>${cs ? 'C#' : k==='manifest' ? 'JSON' : 'PowerShell'}</b>
+    <span title="${path}">${path.split('/').pop()}</span>
     <button data-copy="${k}">${icon('copy')}<span aria-live="polite">${t('复制', 'Copy', 'コピー')}</span></button></figcaption>
     <pre class="${cs ? 'cs' : 'shell'}" tabindex="0"><code>${highlight(source[k])}</code></pre></figure>`
 }
@@ -157,15 +159,16 @@ function article() {
   const toc = sections.map(([id, title]) => `<a href="#${slug}/${id}">${title}</a>`).join('')
   const title = t('本页目录', 'On this page', 'このページ')
   return `<div class="reader">
-   <aside><strong>${t('开发文档', 'Documentation', '開発ドキュメント')}</strong>${indexLinks()}
-    <hr><a href="#lab">${icon('play')}${demo()}</a>${external('GitHub',organization)}</aside>
+   <aside><strong>${t('使用手册', 'Handbook', 'ガイド')}</strong>${indexLinks()}
+    <hr><a href="#studio">${icon('play')}${demo()}</a>${about()}</aside>
    <article><div class="eyebrow">YUKIORI &nbsp; / &nbsp; ${pad(idx + 1)} &nbsp;·&nbsp; ${source.sha.slice(0,7)}</div><h1>${name}</h1><p class="intro">${intro}</p>
+    <div class="reading" aria-hidden="true"></div>
     <details><summary>${title}</summary>${toc}</details>
     ${sections
       .map(
         ([id, title, ...blocks]) => `<section id="${id}"><h2><a href="#${slug}/${id}">${title}</a></h2>
      ${blocks.map((p) => (p.startsWith('@') ? code(p.slice(1)) : `<p>${esc(p)}</p>`)).join('')}
-     ${id === 'h03' ? `<a class="textlink" href="#lab">${demo()} ${icon('arrow')}</a>` : ''}</section>`,
+     ${supplement(id)}</section>`,
       )
       .join('')}
     <div class="pager">${idx ? `<a href="#${pages[idx - 1].slug}">← ${pages[idx - 1].name}</a>` : ''}
@@ -173,8 +176,25 @@ function article() {
    </article><aside class="toc"><strong>${title}</strong>${toc}</aside>
   </div>`
 }
+function openInfo(panel) {
+  const license=panel==='license'
+  const name=license?'Mozilla Public License 2.0':'Project Yukiori'
+  dialog.className='info'
+  dialog.setAttribute('aria-label',name)
+  dialog.innerHTML=`<div class="query"><b>${name}</b><button>Esc</button></div>
+    <div class="paper">${license ? '<pre>'+esc(licenseText)+'</pre>' :
+     `<h2>Yukiori · 雪织</h2><p>${t('Yukiori 提供角色与场景运行时，MikuDance Advance 是建立在它之上的动画创作工具。','Yukiori provides a runtime for characters and scenes. MikuDance Advance is the animation editor built on top of it.','Yukiori はキャラクターとシーンのランタイムです。その上に構築したアニメーション制作ツールが MikuDance Advance です。')}</p>
+     <p>${t('本站依据以下 MDA 源码版本编写，演示使用浏览器计算。','This guide follows the MDA revision below. The demos run in your browser.','このガイドは下記の MDA コミットに基づきます。デモはブラウザー上で計算されます。')}</p>
+     <code>${source.sha}</code><p>GitHub · Project-Yukiori</p><p>Copyright © 2026 luochen Yukitsune</p>
+     <button data-panel="license" class="textlink">MPL-2.0 ${icon('arrow')}</button>`}</div>`
+  $('dialog .query button').onclick=()=>dialog.close()
+  dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+  if(!dialog.open)dialog.showModal()
+  $('dialog .query button').focus()
+}
 function openSearch() {
   closeMenus()
+  dialog.className = ''
   dialog.innerHTML = `<div class="query">${icon('search')}<input aria-label="${search()}" placeholder="${search()}" autofocus><button>Esc</button></div><div id="matches"></div>`
   dialog.setAttribute('aria-label', search())
   const input = $('dialog input'),
@@ -184,6 +204,7 @@ function openSearch() {
       url: '#' + p.slug + '/' + id,
       title,
       group: p.name,
+      excerpt: rows.find(r=>!r.startsWith('@')),
       body: [
         p.name,
         p.intro,
@@ -194,6 +215,11 @@ function openSearch() {
         .toLowerCase(),
     })),
   )
+  data.push(...[
+    ['studio',t('运动曲线','Easing curves','補間曲線'),'cubic-bezier'],
+    ['lab',t('同帧切换动作','Switch clips','モーション切替'),'VMD H03'],
+    ['drivers',t('时间轴与实时驱动','Timeline and real time','タイムラインとリアルタイム'),'Advance SampleAt']
+  ].map(([id,title,terms])=>({url:'#'+id,group:demo(),title,body:(title+' '+terms+' '+demo()).toLowerCase()})))
   let pick = 0
   function update() {
     const keys = input.value.trim().toLowerCase().split(/\s+/)
@@ -210,7 +236,7 @@ function openSearch() {
       results
         .map(
           (d, i) =>
-            `<a class="${i ? '' : 'on'}" href="${d.url}"><small>${d.group}</small>${d.title} ${icon('arrow')}</a>`,
+            `<a class="${i ? '' : 'on'}" href="${d.url}"><small>${d.group}</small><span>${esc(d.title)}${d.excerpt ? '<em>'+esc(d.excerpt)+'</em>' : ''}</span> ${icon('arrow')}</a>`,
         )
         .join('') ||
       `<p>${t('没有匹配内容，试试 PMX 或 NU1101', 'No results. Try PMX or NU1101.', '該当なし。PMX や NU1101 をお試しください。')}</p>`
@@ -271,39 +297,44 @@ async function copy(b) {
 }
 function bindHome() {
   initOverview()
+  const stopStudio = initStudio()
   const stop = initScene(),
     halt = initLab()
   cleanup = () => {
     stop()
     halt()
+    stopStudio()
   }
 }
 function render() {
   cleanup()
   const [route, id] = location.hash.slice(1).split('/')
   root.lang = languages[lang]
-  pages = manual()
+  pages = handbook()
   current = pages.find((p) => p.slug === route)
   document.title = current ? current.name + ' · Yukiori' : 'Yukiori — Bring Virtual Characters to Life.'
   header()
   main.innerHTML =
     (current ? article() : home()) +
-    `<footer><a href="#home">${brand}</a>${external('MPL-2.0', sourcePage('LICENSE'))} ${external('GitHub',organization)}</footer>`
+    `<footer><a href="#home">${brand}</a><button data-panel="license">MPL-2.0</button> ${about()}</footer>`
   main.focus({ preventScroll: true })
   if (!current) {
     bindHome()
     window.onscroll = null
   } else {
+    initWidgets()
     cleanup = () => {}
     window.onscroll = () => {
       const sections = $$('article section')
+      const distance = Math.max(document.documentElement.scrollHeight - innerHeight, 1)
+      $('.reading').style.transform = 'scaleX('+clamp(scrollY/distance,0,1)+')'
       let active = sections.findLastIndex((s) => s.getBoundingClientRect().top <= 160)
       if (innerHeight + scrollY >= document.body.scrollHeight - 1) active = sections.length - 1
       $$('.toc a').forEach((l, i) => l.classList.toggle('on', i === Math.max(0, active)))
     }
   }
   const target =
-    route === 'lab' ? $('#lab') : current && id ? $$('article section').find((s) => s.id === id) : null
+    ['lab','studio','drivers'].includes(route) ? document.getElementById(route) : current && id ? $$('article section').find((s) => s.id === id) : null
   if (target) {
     target.tabIndex = -1
     target.focus({ preventScroll: true })
@@ -316,8 +347,8 @@ function navigate() {
   const anchor =
     slug === current?.slug
       ? $$('article section').find((s) => s.id === id)
-      : !current && slug === 'lab'
-        ? $('#lab')
+      : !current && ['lab','studio','drivers'].includes(slug)
+        ? document.getElementById(slug)
         : null
   if (!anchor) return render()
   const details = $('article details')
@@ -334,6 +365,8 @@ document.addEventListener('click', (e) => {
     e.preventDefault()
     navigate()
   }
+  const panel = e.target.closest('[data-panel]')
+  if (panel) openInfo(panel.dataset.panel)
   const copyBtn = e.target.closest('[data-copy]')
   if (copyBtn) copy(copyBtn)
 })
@@ -343,7 +376,7 @@ document.addEventListener('keydown', (e) => {
     closeMenus()
     trigger?.focus()
   }
-  if ((((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') || e.key === '/') && !dialog.open) {
+  if ((((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') || e.key === '/') && !dialog.open && !e.target.matches('input,select,textarea')) {
     e.preventDefault()
     openSearch()
   }

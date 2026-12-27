@@ -1,0 +1,133 @@
+#matches a { gap: 12px }
+#matches a > span { flex: 1; min-width: 0 }
+#matches a em { font-style: normal; margin-top: 4px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 13px; line-height: 1.55 }
+.reading { position: fixed; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg,var(--blue),var(--key)); transform-origin: left; z-index: 12 }
+/* Motion studio */
+#studio {
+  width: var(--w);
+  margin: 0 auto;
+  padding-top: 2.5rem;
+  padding-bottom: 4rem;
+}
+#studio h2 {
+  margin: 16px 0;
+  font-size: clamp(29px, 3.3vw, 46px);
+  line-height: 1.2;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+#studio p { color: var(--soft); line-height: 1.8; max-width: 60em }
+.bench {
+  margin: 30px 0 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(312px, 1fr);
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background: var(--raised);
+  box-shadow: 0 14px 65px var(--shadow);
+}
+.preview, .curve {
+  min-width: 0;
+  padding: clamp(16px,2.1vw,32px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.preview {
+  background:
+    radial-gradient(ellipse at 50% 40%, #439cff30, transparent 66%),
+    linear-gradient(var(--line) 1px,transparent 1px) center/100% 42px,
+    linear-gradient(90deg,var(--line) 1px,transparent 1px) center/42px 100%,
+    var(--code);
+}
+.meter,.studioLinks,.presets { display: flex; align-items: center; gap: 12px; flex-wrap: wrap }
+.meter { font-size: 14px; color: var(--soft); justify-content: space-between }
+.bench output { font: 14px/1.45 Consolas, monospace; white-space: pre; color: var(--blue) }
+.view,#curve { display: block; width: 100%; margin: 16px auto; overflow: visible }
+.view { max-height: 286px }
+#traveler { filter: drop-shadow(0 4px 12px #539cffaa) }
+#curve { max-height: 245px; touch-action: none }
+.handle { cursor: grab; outline: none }
+.handle:active { cursor: grabbing }
+.handle:focus-visible circle,.handle:hover circle { stroke: var(--str) }
+.curve { border-left: 1px solid var(--line) }
+#coords { text-align:center; color:var(--soft); font-size:clamp(11px,1vw,14px) }
+.presets { gap: 5px; justify-content: space-between; background: var(--code); border-radius:12px; padding:4px }
+.presets button { font-size:13px; color:var(--muted); padding:9px 5px; flex:auto; border-radius:8px }
+.presets button:hover { color:var(--ink) }
+.presets button[aria-pressed=true] { color:var(--blue); background:var(--raised); box-shadow:0 1px 6px var(--shadow) }
+.studioLinks { gap: 14px 32px; color: var(--blue); font-size:15px }
+.studioLinks a:hover { color:var(--ink) }
+#lab { border-top:1px solid var(--line); scroll-margin-top: 0; padding:clamp(46px,6vw,100px) 0 }
+.actions a:last-child .ico { font-size: 16px }
+aside button { justify-content: start; padding:11px 12px }
+.popup { max-height:calc(100svh - 116px); overflow:auto }
+.popup button { justify-content:start }
+aside a { flex-shrink:0 }
+aside small { flex-shrink:0 }
+article p { text-wrap:pretty }
+article .textlink { margin-top:14px }
+.calculator {
+  background: var(--raised);
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap: 12px;
+  margin-top: 24px;
+  color:var(--soft);
+}
+.calculator label { display:grid; align-items:center; gap:8px; font-size:14px }
+.calculator input,.calculator select {
+  color:var(--ink);
+  font:inherit;
+  font-variant-numeric:tabular-nums;
+  background:var(--code);
+  border-radius:8px;
+  border:1px solid var(--line);
+  padding:10px;
+  width:100%;
+  min-width:0;
+  accent-color:var(--blue);
+}
+.calculator.manifest { grid-template-columns: minmax(108px,1fr) 2fr }
+.manifest label:last-of-type { display:flex; justify-content:center }
+.manifest input { height:19px; width:19px; flex-shrink:0 }
+.calculator output { grid-column:1/-1; color:var(--blue); line-height:1.75; font-size:15px; font-variant-numeric:tabular-nums }
+.info { width:min(92%,790px); max-height:80svh }
+.info .query { position:sticky; top:0; background:var(--raised); z-index:1 }
+.paper { padding:24px; line-height:1.8; color:var(--soft) }
+.paper pre { white-space:pre-wrap; font:14px/1.7 Consolas,monospace; padding:0; overflow-wrap:anywhere }
+.paper p { margin:14px 0 }
+.paper code { color:var(--blue) }
+@media(max-width:900px){
+  .bench { grid-template-columns:1fr }
+  .curve { border-left:none; border-top:1px solid var(--line) }
+  .presets { width:min(100%,440px); align-self:center }
+  #curve { max-height:190px;max-width:365px }
+  .view { margin:6px auto }
+}
+@media(max-width:600px){
+  #studio { padding-top:12px; padding-bottom:36px }
+  .meter,.bench output,#coords { font-size:11px }
+  .bench { border-radius:16px; margin-top:18px }
+  .presets { gap:2px }
+  .presets button { padding:9px 3px;font-size:12px }
+  .studioLinks { gap:10px 18px; font-size:13px }
+  #studio p { font-size:14px }
+  .calculator { gap:8px; padding:14px }
+  .calculator label {font-size:13px}
+  .calculator input,.calculator select {padding:8px 5px}
+  .calculator.manifest {grid-template-columns:1fr}
+  .manifest label:last-of-type { justify-content:start }
+  .curve,.preview { padding:12px }
+  .curve output { font-size:10px }
+  #studio { scroll-margin-top: -12px }
+  #curve { max-height: min(36vw, 170px); margin: 12px auto }
+  .meter { gap:4px }
+  .meter output { white-space:normal }
+  .handle circle:first-child { r:22px }
+  .paper {padding:16px}
+}

@@ -1,10 +1,9 @@
 const languages = ['zh-CN', 'en', 'ja']
 let lang = 0
 const t = (...v) => v[lang]
-const organization = 'https://github.com/Project-Yukiori'
-const repo = 'https://github.com/luochenYukitsune/miku-dance-advance'
-const sourcePage = p => repo + '/blob/' + source.sha + '/' + p
 const files = {
+  hello: 'docs/development/plugins/quickstart.md',
+  manifest: 'examples/Mda.HelloPlugin/mda-plugin.json',
   pack: 'docs/development/first-character.md',
   verify: 'scripts/sdk/README.md',
   build: 'docs/development/first-character.md',

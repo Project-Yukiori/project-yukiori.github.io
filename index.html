@@ -1173,16 +1173,148 @@ noscript{display:block;margin:15vh auto;width:var(--w)}
   .copy .actions a{font-size:13px;padding:0 11px}
   footer{flex-wrap:wrap}
 }
+#matches a { gap: 12px }
+#matches a > span { flex: 1; min-width: 0 }
+#matches a em { font-style: normal; margin-top: 4px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 13px; line-height: 1.55 }
+.reading { position: fixed; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg,var(--blue),var(--key)); transform-origin: left; z-index: 12 }
+/* Motion studio */
+#studio {
+  width: var(--w);
+  margin: 0 auto;
+  padding-top: 2.5rem;
+  padding-bottom: 4rem;
+}
+#studio h2 {
+  margin: 16px 0;
+  font-size: clamp(29px, 3.3vw, 46px);
+  line-height: 1.2;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+#studio p { color: var(--soft); line-height: 1.8; max-width: 60em }
+.bench {
+  margin: 30px 0 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(312px, 1fr);
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background: var(--raised);
+  box-shadow: 0 14px 65px var(--shadow);
+}
+.preview, .curve {
+  min-width: 0;
+  padding: clamp(16px,2.1vw,32px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.preview {
+  background:
+    radial-gradient(ellipse at 50% 40%, #439cff30, transparent 66%),
+    linear-gradient(var(--line) 1px,transparent 1px) center/100% 42px,
+    linear-gradient(90deg,var(--line) 1px,transparent 1px) center/42px 100%,
+    var(--code);
+}
+.meter,.studioLinks,.presets { display: flex; align-items: center; gap: 12px; flex-wrap: wrap }
+.meter { font-size: 14px; color: var(--soft); justify-content: space-between }
+.bench output { font: 14px/1.45 Consolas, monospace; white-space: pre; color: var(--blue) }
+.view,#curve { display: block; width: 100%; margin: 16px auto; overflow: visible }
+.view { max-height: 286px }
+#traveler { filter: drop-shadow(0 4px 12px #539cffaa) }
+#curve { max-height: 245px; touch-action: none }
+.handle { cursor: grab; outline: none }
+.handle:active { cursor: grabbing }
+.handle:focus-visible circle,.handle:hover circle { stroke: var(--str) }
+.curve { border-left: 1px solid var(--line) }
+#coords { text-align:center; color:var(--soft); font-size:clamp(11px,1vw,14px) }
+.presets { gap: 5px; justify-content: space-between; background: var(--code); border-radius:12px; padding:4px }
+.presets button { font-size:13px; color:var(--muted); padding:9px 5px; flex:auto; border-radius:8px }
+.presets button:hover { color:var(--ink) }
+.presets button[aria-pressed=true] { color:var(--blue); background:var(--raised); box-shadow:0 1px 6px var(--shadow) }
+.studioLinks { gap: 14px 32px; color: var(--blue); font-size:15px }
+.studioLinks a:hover { color:var(--ink) }
+#lab { border-top:1px solid var(--line); scroll-margin-top: 0; padding:clamp(46px,6vw,100px) 0 }
+.actions a:last-child .ico { font-size: 16px }
+aside button { justify-content: start; padding:11px 12px }
+.popup { max-height:calc(100svh - 116px); overflow:auto }
+.popup button { justify-content:start }
+aside a { flex-shrink:0 }
+aside small { flex-shrink:0 }
+article p { text-wrap:pretty }
+article .textlink { margin-top:14px }
+.calculator {
+  background: var(--raised);
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap: 12px;
+  margin-top: 24px;
+  color:var(--soft);
+}
+.calculator label { display:grid; align-items:center; gap:8px; font-size:14px }
+.calculator input,.calculator select {
+  color:var(--ink);
+  font:inherit;
+  font-variant-numeric:tabular-nums;
+  background:var(--code);
+  border-radius:8px;
+  border:1px solid var(--line);
+  padding:10px;
+  width:100%;
+  min-width:0;
+  accent-color:var(--blue);
+}
+.calculator.manifest { grid-template-columns: minmax(108px,1fr) 2fr }
+.manifest label:last-of-type { display:flex; justify-content:center }
+.manifest input { height:19px; width:19px; flex-shrink:0 }
+.calculator output { grid-column:1/-1; color:var(--blue); line-height:1.75; font-size:15px; font-variant-numeric:tabular-nums }
+.info { width:min(92%,790px); max-height:80svh }
+.info .query { position:sticky; top:0; background:var(--raised); z-index:1 }
+.paper { padding:24px; line-height:1.8; color:var(--soft) }
+.paper pre { white-space:pre-wrap; font:14px/1.7 Consolas,monospace; padding:0; overflow-wrap:anywhere }
+.paper p { margin:14px 0 }
+.paper code { color:var(--blue) }
+@media(max-width:900px){
+  .bench { grid-template-columns:1fr }
+  .curve { border-left:none; border-top:1px solid var(--line) }
+  .presets { width:min(100%,440px); align-self:center }
+  #curve { max-height:190px;max-width:365px }
+  .view { margin:6px auto }
+}
+@media(max-width:600px){
+  #studio { padding-top:12px; padding-bottom:36px }
+  .meter,.bench output,#coords { font-size:11px }
+  .bench { border-radius:16px; margin-top:18px }
+  .presets { gap:2px }
+  .presets button { padding:9px 3px;font-size:12px }
+  .studioLinks { gap:10px 18px; font-size:13px }
+  #studio p { font-size:14px }
+  .calculator { gap:8px; padding:14px }
+  .calculator label {font-size:13px}
+  .calculator input,.calculator select {padding:8px 5px}
+  .calculator.manifest {grid-template-columns:1fr}
+  .manifest label:last-of-type { justify-content:start }
+  .curve,.preview { padding:12px }
+  .curve output { font-size:10px }
+  #studio { scroll-margin-top: -12px }
+  #curve { max-height: min(36vw, 170px); margin: 12px auto }
+  .meter { gap:4px }
+  .meter output { white-space:normal }
+  .handle circle:first-child { r:22px }
+  .paper {padding:16px}
+}
 </style></head>
-<body><header></header><main id="main" tabindex="-1"><noscript><h1>Yukiori · 雪织</h1><p>开源的虚拟角色与场景技术底座。请启用 JavaScript 查看交互演示。</p><a href="https://github.com/Project-Yukiori">Project Yukiori on GitHub</a></noscript></main><dialog></dialog>
-<script>'use strict';const source={"sha":"a9d24182f86c6e6026fd446caa26a3c320928bb5","pack":"$workBase = Join-Path (Resolve-Path ..).Path \".dev-cache/sdk-runs\"\n$run = Join-Path $workBase ([guid]::NewGuid().ToString(\"N\"))\n$kit = Join-Path $run \"kit\"\n$env:ModernCacheRoot = Join-Path $run \"pack-cache\"\npython -B -X utf8 -S scripts/sdk/pack.py $kit --packages $packages\nif ($LASTEXITCODE -ne 0) { throw \"pack.py 失败，退出码 $LASTEXITCODE\" }","verify":"$run = Join-Path (Resolve-Path ..) ([guid]::NewGuid().ToString(\"N\"))\n$env:ModernCacheRoot = Join-Path $run \"cache\"\npython -B -X utf8 -S ./verify.py (Join-Path $run \"check\")","build":"$ErrorActionPreference = 'Stop'\n./scripts/dotnet.ps1 -DotNetArguments @('restore','Yukiori.slnx','--locked-mode')\nif ($LASTEXITCODE -ne 0) { throw \"锁定还原失败，退出码 $LASTEXITCODE\" }\n\n$packages = if ($env:ModernCacheRoot) {\n    Join-Path $env:ModernCacheRoot \"packages\"\n} else {\n    Join-Path (Resolve-Path ..).Path \".dev-cache/modern-dotnet/packages\"\n}\n$packages","prepare":"private CharacterAnimationController Prepare(Stream? vmd, double frame)\n{\n    using var pmx = new MemoryStream(model, writable: false);\n    var next = PmxCharacterLoader.Load(pmx, vmd);\n    try\n    {\n        next.SampleAt(frame);\n        return next;\n    }\n    catch\n    {\n        next.Dispose();\n        throw;\n    }\n}","swap":"public void Switch(Stream? vmd)\n{\n    var previous = Active;\n    active = Prepare(vmd, sourceFrame);\n    previous.Dispose();\n}","sample":"public void SampleAt(double frame)\n{\n    Active.SampleAt(frame);\n    sourceFrame = frame;\n}","tail":"using var host = Open(ClipA, 3.5);\nhost.Advance(1d / 60);\nCheckA(host.Current, 4);\nhost.Advance(.05);\nTrace(\"tail-A\", host.Current);\nCheckA(host.Current, 5.5);\nSwitchTo(host, ClipB);\nTrace(\"tail-A->B\", host.Current);\nCheckB(host.Current, 5.5);","modern":"using var motion = new MemoryStream(Fixtures.B());\nusing var actor = new CharacterHost(Fixtures.Pmx(), motion);\nusing var session = new D3D12FrameSession();\nvar first = session.Capture(Scene(actor.Current), Size, Size).Rgba;\nif (session.ModernV2Statistics is null || session.IsWarp)\n    throw new InvalidOperationException(\"Expected hardware Modern V2.\");\nactor.SampleAt(4);\nvar second = session.Capture(Scene(actor.Current), Size, Size).Rgba;","physics":"using var left = Ball.Create();\nusing var right = Ball.Create();\nvar down = Open(-225);\nvar up = Open(225);\nleft.EnablePhysicsAt(down, 0);\nright.EnablePhysicsAt(up, 0);","plugin":"var scan = await manager.RefreshAsync([root], CancellationToken.None);\nif (!scan.Succeeded) throw new InvalidOperationException(scan.Diagnostic);\nvar enabled = await manager.EnableAsync(id, CancellationToken.None);\nif (!enabled.Succeeded) throw new InvalidOperationException(enabled.Diagnostic);\nvar extension = manager.Extensions.GetExtensions<IPluginCommand>(capability).Single();"},brand="<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"brand\" viewBox=\"0 0 1576 448\" role=\"img\" aria-label=\"Yukiori\">\n  <path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M224.25 23.5 L273.75 60.5 273.75 140.5 339.25 104.5 391 133 390 190 323.5 229.75 390.25 269.5 390.25 327 339 356 272.25 319.25 272.25 391.25 224.25 424.5 176.75 391.25 176.75 319.75 109 356 57.5 327 57.5 269.5 125.5 229.75 56.5 190 54.25 133.25 108.25 104.5 174.25 140.5 174.25 60.5 Z M224.25 173.25 L209.25 205 177 200.75 197.75 229.75 177 257.5 209.25 253.75 224.25 287 239.5 253.25 273.5 257.5 251.5 229.75 272.25 200.25 239.5 204.5 Z\"/>\n  <path fill=\"#A0B3FC\" fill-rule=\"evenodd\" d=\"M224.25 23.5 L273.75 60.5 273.75 140.5 339.25 104.5 391 133 272.25 200.25 239.5 204.5 224.25 173.25 Z\"/>\n  <path fill=\"#A0B3FC\" fill-rule=\"evenodd\" d=\"M54.25 133.25 L177 200.75 197.75 229.75 177 257.5 57.5 327 57.5 269.5 125.5 229.75 56.5 190 Z\"/>\n  <path fill=\"#A0B3FC\" fill-rule=\"evenodd\" d=\"M224.25 287 L239.5 253.25 273.5 257.5 390.25 327 339 356 272.25 319.25 272.25 391.25 224.25 424.5 Z\"/>\n  <path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M480.25 112 L536.5 112 598.5 210 658.75 112 713.75 112 621.25 255 621.25 344.75 573.25 344.75 573.25 255 Z\"/>\n  <path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M700.25 178.25 L745 178.25 745 270.75 C745 295.5 758.75 309.25 779.75 309.25 C802.5 309.25 819 294.5 819 271 L819 178.25 862.25 178.25 862.25 344.75 819.5 344.75 819.5 322.5 C808 340 791.75 349.5 768.5 349.5 C724 349.5 700.25 322.25 700.25 279.25 Z\"/>\n  <path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M892 104 L937.25 104 937.25 241 1000.5 178.25 1057.5 178.25 982 252 1065 344.75 1007 344.75 947 276 937.25 284.5 937.25 344.75 892 344.75 Z\"/>\n  <path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M1079.75 178.25 L1123.25 178.25 1123.25 344.75 1079.75 344.75 Z M1102.25 103 C1117 103 1129 114.75 1129 129.75 C1129 145 1117.5 156.75 1102.25 156.75 C1087 156.75 1075.5 145 1075.5 129.75 C1075.5 114.75 1087.25 103 1102.25 103 Z\"/>\n  <path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M1238 173 C1290 173 1329.25 210 1329.25 261.5 C1329.25 313.25 1289.5 349.5 1238 349.5 C1186.5 349.5 1146.75 313 1146.75 261.5 C1146.75 210.5 1186.5 173 1238 173 Z M1238 212.5 C1212 212.5 1192.5 233.5 1192.5 261.25 C1192.5 289.75 1212.5 309.25 1238 309.25 C1264.75 309.25 1284.5 289.25 1284.5 261.25 C1284.5 233.25 1264 212.5 1238 212.5 Z\"/>\n  <path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M1355.75 178.25 L1399.5 178.25 1399.5 202.25 C1412 179.25 1434 169.5 1462.75 175.5 L1461.5 221.5 C1431 209.75 1400.25 220.25 1400.25 260 L1400.25 344.75 1355.75 344.75 Z\"/>\n  <path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M1488.75 178.25 L1533.25 178.25 1533.25 344.75 1488.75 344.75 Z M1511 103 C1526 103 1538 114.75 1538 129.75 C1538 145 1526 156.75 1511 156.75 C1495.75 156.75 1483.75 145 1483.75 129.75 C1483.75 114.75 1495.75 103 1511 103 Z\"/>\n</svg>\n",word="<svg viewBox=\"479 101 1061 250\" aria-hidden=\"true\"><path id=\"letter-Y\" fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M480.25 112 L536.5 112 598.5 210 658.75 112 713.75 112 621.25 255 621.25 344.75 573.25 344.75 573.25 255 Z\"/>\n  <path id=\"letter-u\" fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M700.25 178.25 L745 178.25 745 270.75 C745 295.5 758.75 309.25 779.75 309.25 C802.5 309.25 819 294.5 819 271 L819 178.25 862.25 178.25 862.25 344.75 819.5 344.75 819.5 322.5 C808 340 791.75 349.5 768.5 349.5 C724 349.5 700.25 322.25 700.25 279.25 Z\"/>\n  <path id=\"letter-k\" fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M892 104 L937.25 104 937.25 241 1000.5 178.25 1057.5 178.25 982 252 1065 344.75 1007 344.75 947 276 937.25 284.5 937.25 344.75 892 344.75 Z\"/>\n  <path id=\"letter-i\" fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M1079.75 178.25 L1123.25 178.25 1123.25 344.75 1079.75 344.75 Z M1102.25 103 C1117 103 1129 114.75 1129 129.75 C1129 145 1117.5 156.75 1102.25 156.75 C1087 156.75 1075.5 145 1075.5 129.75 C1075.5 114.75 1087.25 103 1102.25 103 Z\"/>\n  <path id=\"letter-o\" fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M1238 173 C1290 173 1329.25 210 1329.25 261.5 C1329.25 313.25 1289.5 349.5 1238 349.5 C1186.5 349.5 1146.75 313 1146.75 261.5 C1146.75 210.5 1186.5 173 1238 173 Z M1238 212.5 C1212 212.5 1192.5 233.5 1192.5 261.25 C1192.5 289.75 1212.5 309.25 1238 309.25 C1264.75 309.25 1284.5 289.25 1284.5 261.25 C1284.5 233.25 1264 212.5 1238 212.5 Z\"/>\n  <path id=\"letter-r\" fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M1355.75 178.25 L1399.5 178.25 1399.5 202.25 C1412 179.25 1434 169.5 1462.75 175.5 L1461.5 221.5 C1431 209.75 1400.25 220.25 1400.25 260 L1400.25 344.75 1355.75 344.75 Z\"/>\n  <path id=\"letter-i2\" fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M1488.75 178.25 L1533.25 178.25 1533.25 344.75 1488.75 344.75 Z M1511 103 C1526 103 1538 114.75 1538 129.75 C1538 145 1526 156.75 1511 156.75 C1495.75 156.75 1483.75 145 1483.75 129.75 C1483.75 114.75 1495.75 103 1511 103 Z\"/>\n</svg>";
+<body><header></header><main id="main" tabindex="-1"><noscript><h1>Yukiori · 雪织</h1><p>开源的虚拟角色与场景技术底座。请启用 JavaScript 查看交互演示。</p><p>Enable JavaScript to explore the interactive handbook. このサイトには JavaScript が必要です。</p></noscript></main><dialog></dialog>
+<script>'use strict';const licenseText="Mozilla Public License Version 2.0\n==================================\n\n1. Definitions\n--------------\n\n1.1. \"Contributor\"\n    means each individual or legal entity that creates, contributes to\n    the creation of, or owns Covered Software.\n\n1.2. \"Contributor Version\"\n    means the combination of the Contributions of others (if any) used\n    by a Contributor and that particular Contributor's Contribution.\n\n1.3. \"Contribution\"\n    means Covered Software of a particular Contributor.\n\n1.4. \"Covered Software\"\n    means Source Code Form to which the initial Contributor has attached\n    the notice in Exhibit A, the Executable Form of such Source Code\n    Form, and Modifications of such Source Code Form, in each case\n    including portions thereof.\n\n1.5. \"Incompatible With Secondary Licenses\"\n    means\n\n    (a) that the initial Contributor has attached the notice described\n        in Exhibit B to the Covered Software; or\n\n    (b) that the Covered Software was made available under the terms of\n        version 1.1 or earlier of the License, but not also under the\n        terms of a Secondary License.\n\n1.6. \"Executable Form\"\n    means any form of the work other than Source Code Form.\n\n1.7. \"Larger Work\"\n    means a work that combines Covered Software with other material, in\n    a separate file or files, that is not Covered Software.\n\n1.8. \"License\"\n    means this document.\n\n1.9. \"Licensable\"\n    means having the right to grant, to the maximum extent possible,\n    whether at the time of the initial grant or subsequently, any and\n    all of the rights conveyed by this License.\n\n1.10. \"Modifications\"\n    means any of the following:\n\n    (a) any file in Source Code Form that results from an addition to,\n        deletion from, or modification of the contents of Covered\n        Software; or\n\n    (b) any new file in Source Code Form that contains any Covered\n        Software.\n\n1.11. \"Patent Claims\" of a Contributor\n    means any patent claim(s), including without limitation, method,\n    process, and apparatus claims, in any patent Licensable by such\n    Contributor that would be infringed, but for the grant of the\n    License, by the making, using, selling, offering for sale, having\n    made, import, or transfer of either its Contributions or its\n    Contributor Version.\n\n1.12. \"Secondary License\"\n    means either the GNU General Public License, Version 2.0, the GNU\n    Lesser General Public License, Version 2.1, the GNU Affero General\n    Public License, Version 3.0, or any later versions of those\n    licenses.\n\n1.13. \"Source Code Form\"\n    means the form of the work preferred for making modifications.\n\n1.14. \"You\" (or \"Your\")\n    means an individual or a legal entity exercising rights under this\n    License. For legal entities, \"You\" includes any entity that\n    controls, is controlled by, or is under common control with You. For\n    purposes of this definition, \"control\" means (a) the power, direct\n    or indirect, to cause the direction or management of such entity,\n    whether by contract or otherwise, or (b) ownership of more than\n    fifty percent (50%) of the outstanding shares or beneficial\n    ownership of such entity.\n\n2. License Grants and Conditions\n--------------------------------\n\n2.1. Grants\n\nEach Contributor hereby grants You a world-wide, royalty-free,\nnon-exclusive license:\n\n(a) under intellectual property rights (other than patent or trademark)\n    Licensable by such Contributor to use, reproduce, make available,\n    modify, display, perform, distribute, and otherwise exploit its\n    Contributions, either on an unmodified basis, with Modifications, or\n    as part of a Larger Work; and\n\n(b) under Patent Claims of such Contributor to make, use, sell, offer\n    for sale, have made, import, and otherwise transfer either its\n    Contributions or its Contributor Version.\n\n2.2. Effective Date\n\nThe licenses granted in Section 2.1 with respect to any Contribution\nbecome effective for each Contribution on the date the Contributor first\ndistributes such Contribution.\n\n2.3. Limitations on Grant Scope\n\nThe licenses granted in this Section 2 are the only rights granted under\nthis License. No additional rights or licenses will be implied from the\ndistribution or licensing of Covered Software under this License.\nNotwithstanding Section 2.1(b) above, no patent license is granted by a\nContributor:\n\n(a) for any code that a Contributor has removed from Covered Software;\n    or\n\n(b) for infringements caused by: (i) Your and any other third party's\n    modifications of Covered Software, or (ii) the combination of its\n    Contributions with other software (except as part of its Contributor\n    Version); or\n\n(c) under Patent Claims infringed by Covered Software in the absence of\n    its Contributions.\n\nThis License does not grant any rights in the trademarks, service marks,\nor logos of any Contributor (except as may be necessary to comply with\nthe notice requirements in Section 3.4).\n\n2.4. Subsequent Licenses\n\nNo Contributor makes additional grants as a result of Your choice to\ndistribute the Covered Software under a subsequent version of this\nLicense (see Section 10.2) or under the terms of a Secondary License (if\npermitted under the terms of Section 3.3).\n\n2.5. Representation\n\nEach Contributor represents that the Contributor believes its\nContributions are its original creation(s) or it has sufficient rights\nto grant the rights to its Contributions conveyed by this License.\n\n2.6. Fair Use\n\nThis License is not intended to limit any rights You have under\napplicable copyright doctrines of fair use, fair dealing, or other\nequivalents.\n\n2.7. Conditions\n\nSections 3.1, 3.2, 3.3, and 3.4 are conditions of the licenses granted\nin Section 2.1.\n\n3. Responsibilities\n-------------------\n\n3.1. Distribution of Source Form\n\nAll distribution of Covered Software in Source Code Form, including any\nModifications that You create or to which You contribute, must be under\nthe terms of this License. You must inform recipients that the Source\nCode Form of the Covered Software is governed by the terms of this\nLicense, and how they can obtain a copy of this License. You may not\nattempt to alter or restrict the recipients' rights in the Source Code\nForm.\n\n3.2. Distribution of Executable Form\n\nIf You distribute Covered Software in Executable Form then:\n\n(a) such Covered Software must also be made available in Source Code\n    Form, as described in Section 3.1, and You must inform recipients of\n    the Executable Form how they can obtain a copy of such Source Code\n    Form by reasonable means in a timely manner, at a charge no more\n    than the cost of distribution to the recipient; and\n\n(b) You may distribute such Executable Form under the terms of this\n    License, or sublicense it under different terms, provided that the\n    license for the Executable Form does not attempt to limit or alter\n    the recipients' rights in the Source Code Form under this License.\n\n3.3. Distribution of a Larger Work\n\nYou may create and distribute a Larger Work under terms of Your choice,\nprovided that You also comply with the requirements of this License for\nthe Covered Software. If the Larger Work is a combination of Covered\nSoftware with a work governed by one or more Secondary Licenses, and the\nCovered Software is not Incompatible With Secondary Licenses, this\nLicense permits You to additionally distribute such Covered Software\nunder the terms of such Secondary License(s), so that the recipient of\nthe Larger Work may, at their option, further distribute the Covered\nSoftware under the terms of either this License or such Secondary\nLicense(s).\n\n3.4. Notices\n\nYou may not remove or alter the substance of any license notices\n(including copyright notices, patent notices, disclaimers of warranty,\nor limitations of liability) contained within the Source Code Form of\nthe Covered Software, except that You may alter any license notices to\nthe extent required to remedy known factual inaccuracies.\n\n3.5. Application of Additional Terms\n\nYou may choose to offer, and to charge a fee for, warranty, support,\nindemnity or liability obligations to one or more recipients of Covered\nSoftware. However, You may do so only on Your own behalf, and not on\nbehalf of any Contributor. You must make it absolutely clear that any\nsuch warranty, support, indemnity, or liability obligation is offered by\nYou alone, and You hereby agree to indemnify every Contributor for any\nliability incurred by such Contributor as a result of warranty, support,\nindemnity or liability terms You offer. You may include additional\ndisclaimers of warranty and limitations of liability specific to any\njurisdiction.\n\n4. Inability to Comply Due to Statute or Regulation\n---------------------------------------------------\n\nIf it is impossible for You to comply with any of the terms of this\nLicense with respect to some or all of the Covered Software due to\nstatute, judicial order, or regulation then You must: (a) comply with\nthe terms of this License to the maximum extent possible; and (b)\ndescribe the limitations and the code they affect. Such description must\nbe placed in a text file included with all distributions of the Covered\nSoftware under this License. Except to the extent prohibited by statute\nor regulation, such description must be sufficiently detailed for a\nrecipient of ordinary skill to be able to understand it.\n\n5. Termination\n--------------\n\n5.1. The rights granted under this License will terminate automatically\nif You fail to comply with any of its terms. However, if You become\ncompliant, then the rights granted under this License from a particular\nContributor are reinstated (a) provisionally, unless and until such\nContributor explicitly and finally terminates Your grants, and (b) on an\nongoing basis, if such Contributor fails to notify You of the\nnon-compliance by some reasonable means prior to 60 days after You have\ncome back into compliance. Moreover, Your grants from a particular\nContributor are reinstated on an ongoing basis if such Contributor\nnotifies You of the non-compliance by some reasonable means, this is the\nfirst time You have received notice of non-compliance with this License\nfrom such Contributor, and You become compliant prior to 30 days after\nYour receipt of the notice.\n\n5.2. If You initiate litigation against any entity by asserting a patent\ninfringement claim (excluding declaratory judgment actions,\ncounter-claims, and cross-claims) alleging that a Contributor Version\ndirectly or indirectly infringes any patent, then the rights granted to\nYou by any and all Contributors for the Covered Software under Section\n2.1 of this License shall terminate.\n\n5.3. In the event of termination under Sections 5.1 or 5.2 above, all\nend user license agreements (excluding distributors and resellers) which\nhave been validly granted by You or Your distributors under this License\nprior to termination shall survive termination.\n\n************************************************************************\n*                                                                      *\n*  6. Disclaimer of Warranty                                           *\n*  -------------------------                                           *\n*                                                                      *\n*  Covered Software is provided under this License on an \"as is\"       *\n*  basis, without warranty of any kind, either expressed, implied, or  *\n*  statutory, including, without limitation, warranties that the       *\n*  Covered Software is free of defects, merchantable, fit for a        *\n*  particular purpose or non-infringing. The entire risk as to the     *\n*  quality and performance of the Covered Software is with You.        *\n*  Should any Covered Software prove defective in any respect, You     *\n*  (not any Contributor) assume the cost of any necessary servicing,   *\n*  repair, or correction. This disclaimer of warranty constitutes an   *\n*  essential part of this License. No use of any Covered Software is   *\n*  authorized under this License except under this disclaimer.         *\n*                                                                      *\n************************************************************************\n\n************************************************************************\n*                                                                      *\n*  7. Limitation of Liability                                          *\n*  --------------------------                                          *\n*                                                                      *\n*  Under no circumstances and under no legal theory, whether tort      *\n*  (including negligence), contract, or otherwise, shall any           *\n*  Contributor, or anyone who distributes Covered Software as          *\n*  permitted above, be liable to You for any direct, indirect,         *\n*  special, incidental, or consequential damages of any character      *\n*  including, without limitation, damages for lost profits, loss of    *\n*  goodwill, work stoppage, computer failure or malfunction, or any    *\n*  and all other commercial damages or losses, even if such party      *\n*  shall have been informed of the possibility of such damages. This   *\n*  limitation of liability shall not apply to liability for death or   *\n*  personal injury resulting from such party's negligence to the       *\n*  extent applicable law prohibits such limitation. Some               *\n*  jurisdictions do not allow the exclusion or limitation of           *\n*  incidental or consequential damages, so this exclusion and          *\n*  limitation may not apply to You.                                    *\n*                                                                      *\n************************************************************************\n\n8. Litigation\n-------------\n\nAny litigation relating to this License may be brought only in the\ncourts of a jurisdiction where the defendant maintains its principal\nplace of business and such litigation shall be governed by laws of that\njurisdiction, without reference to its conflict-of-law provisions.\nNothing in this Section shall prevent a party's ability to bring\ncross-claims or counter-claims.\n\n9. Miscellaneous\n----------------\n\nThis License represents the complete agreement concerning the subject\nmatter hereof. If any provision of this License is held to be\nunenforceable, such provision shall be reformed only to the extent\nnecessary to make it enforceable. Any law or regulation which provides\nthat the language of a contract shall be construed against the drafter\nshall not be used to construe this License against a Contributor.\n\n10. Versions of the License\n---------------------------\n\n10.1. New Versions\n\nMozilla Foundation is the license steward. Except as provided in Section\n10.3, no one other than the license steward has the right to modify or\npublish new versions of this License. Each version will be given a\ndistinguishing version number.\n\n10.2. Effect of New Versions\n\nYou may distribute the Covered Software under the terms of the version\nof the License under which You originally received the Covered Software,\nor under the terms of any subsequent version published by the license\nsteward.\n\n10.3. Modified Versions\n\nIf you create software not governed by this License, and you want to\ncreate a new license for such software, you may create and use a\nmodified version of this License if you rename the license and remove\nany references to the name of the license steward (except to note that\nsuch modified license differs from this License).\n\n10.4. Distributing Source Code Form that is Incompatible With Secondary\nLicenses\n\nIf You choose to distribute Source Code Form that is Incompatible With\nSecondary Licenses under the terms of this version of the License, the\nnotice described in Exhibit B of this License must be attached.\n\nExhibit A - Source Code Form License Notice\n-------------------------------------------\n\n  This Source Code Form is subject to the terms of the Mozilla Public\n  License, v. 2.0. If a copy of the MPL was not distributed with this\n  file, You can obtain one at http://mozilla.org/MPL/2.0/.\n\nIf it is not possible or desirable to put the notice in a particular\nfile, then You may include the notice in a location (such as a LICENSE\nfile in a relevant directory) where a recipient would be likely to look\nfor such a notice.\n\nYou may add additional accurate notices of copyright ownership.\n\nExhibit B - \"Incompatible With Secondary Licenses\" Notice\n---------------------------------------------------------\n\n  This Source Code Form is \"Incompatible With Secondary Licenses\", as\n  defined by the Mozilla Public License, v. 2.0.\n",flake="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22448%22%20height%3D%22448%22%20viewBox%3D%220%200%20448%20448%22%20role%3D%22img%22%20aria-label%3D%22Yukiori%22%3E%0A%20%20%3Cpath%20id%3D%22silhouette%22%20fill%3D%22%23FFFFFF%22%20fill-rule%3D%22evenodd%22%20d%3D%22M224.25%2023.5%20L273.75%2060.5%20273.75%20140.5%20339.25%20104.5%20391%20133%20390%20190%20323.5%20229.75%20390.25%20269.5%20390.25%20327%20339%20356%20272.25%20319.25%20272.25%20391.25%20224.25%20424.5%20176.75%20391.25%20176.75%20319.75%20109%20356%2057.5%20327%2057.5%20269.5%20125.5%20229.75%2056.5%20190%2054.25%20133.25%20108.25%20104.5%20174.25%20140.5%20174.25%2060.5%20Z%20M224.25%20173.25%20L209.25%20205%20177%20200.75%20197.75%20229.75%20177%20257.5%20209.25%20253.75%20224.25%20287%20239.5%20253.25%20273.5%20257.5%20251.5%20229.75%20272.25%20200.25%20239.5%20204.5%20Z%22%2F%3E%0A%20%20%3Cpath%20id%3D%22plane-1%22%20fill%3D%22%23A0B3FC%22%20fill-rule%3D%22evenodd%22%20d%3D%22M224.25%2023.5%20L273.75%2060.5%20273.75%20140.5%20339.25%20104.5%20391%20133%20272.25%20200.25%20239.5%20204.5%20224.25%20173.25%20Z%22%2F%3E%0A%20%20%3Cpath%20id%3D%22plane-2%22%20fill%3D%22%23A0B3FC%22%20fill-rule%3D%22evenodd%22%20d%3D%22M54.25%20133.25%20L177%20200.75%20197.75%20229.75%20177%20257.5%2057.5%20327%2057.5%20269.5%20125.5%20229.75%2056.5%20190%20Z%22%2F%3E%0A%20%20%3Cpath%20id%3D%22plane-3%22%20fill%3D%22%23A0B3FC%22%20fill-rule%3D%22evenodd%22%20d%3D%22M224.25%20287%20L239.5%20253.25%20273.5%20257.5%20390.25%20327%20339%20356%20272.25%20319.25%20272.25%20391.25%20224.25%20424.5%20Z%22%2F%3E%0A%3C%2Fsvg%3E%0A",source={"sha":"a9d24182f86c6e6026fd446caa26a3c320928bb5","pack":"$workBase = Join-Path (Resolve-Path ..).Path \".dev-cache/sdk-runs\"\n$run = Join-Path $workBase ([guid]::NewGuid().ToString(\"N\"))\n$kit = Join-Path $run \"kit\"\n$env:ModernCacheRoot = Join-Path $run \"pack-cache\"\npython -B -X utf8 -S scripts/sdk/pack.py $kit --packages $packages\nif ($LASTEXITCODE -ne 0) { throw \"pack.py 失败，退出码 $LASTEXITCODE\" }","verify":"$run = Join-Path (Resolve-Path ..) ([guid]::NewGuid().ToString(\"N\"))\n$env:ModernCacheRoot = Join-Path $run \"cache\"\npython -B -X utf8 -S ./verify.py (Join-Path $run \"check\")","build":"$ErrorActionPreference = 'Stop'\n./scripts/dotnet.ps1 -DotNetArguments @('restore','Yukiori.slnx','--locked-mode')\nif ($LASTEXITCODE -ne 0) { throw \"锁定还原失败，退出码 $LASTEXITCODE\" }\n\n$packages = if ($env:ModernCacheRoot) {\n    Join-Path $env:ModernCacheRoot \"packages\"\n} else {\n    Join-Path (Resolve-Path ..).Path \".dev-cache/modern-dotnet/packages\"\n}\n$packages","prepare":"private CharacterAnimationController Prepare(Stream? vmd, double frame)\n{\n    using var pmx = new MemoryStream(model, writable: false);\n    var next = PmxCharacterLoader.Load(pmx, vmd);\n    try\n    {\n        next.SampleAt(frame);\n        return next;\n    }\n    catch\n    {\n        next.Dispose();\n        throw;\n    }\n}","swap":"public void Switch(Stream? vmd)\n{\n    var previous = Active;\n    active = Prepare(vmd, sourceFrame);\n    previous.Dispose();\n}","sample":"public void SampleAt(double frame)\n{\n    Active.SampleAt(frame);\n    sourceFrame = frame;\n}","tail":"using var host = Open(ClipA, 3.5);\nhost.Advance(1d / 60);\nCheckA(host.Current, 4);\nhost.Advance(.05);\nTrace(\"tail-A\", host.Current);\nCheckA(host.Current, 5.5);\nSwitchTo(host, ClipB);\nTrace(\"tail-A->B\", host.Current);\nCheckB(host.Current, 5.5);","modern":"using var motion = new MemoryStream(Fixtures.B());\nusing var actor = new CharacterHost(Fixtures.Pmx(), motion);\nusing var session = new D3D12FrameSession();\nvar first = session.Capture(Scene(actor.Current), Size, Size).Rgba;\nif (session.ModernV2Statistics is null || session.IsWarp)\n    throw new InvalidOperationException(\"Expected hardware Modern V2.\");\nactor.SampleAt(4);\nvar second = session.Capture(Scene(actor.Current), Size, Size).Rgba;","physics":"using var left = Ball.Create();\nusing var right = Ball.Create();\nvar down = Open(-225);\nvar up = Open(225);\nleft.EnablePhysicsAt(down, 0);\nright.EnablePhysicsAt(up, 0);","plugin":"var scan = await manager.RefreshAsync([root], CancellationToken.None);\nif (!scan.Succeeded) throw new InvalidOperationException(scan.Diagnostic);\nvar enabled = await manager.EnableAsync(id, CancellationToken.None);\nif (!enabled.Succeeded) throw new InvalidOperationException(enabled.Diagnostic);\nvar extension = manager.Extensions.GetExtensions<IPluginCommand>(capability).Single();","hello":"$name = 'Mda.HelloPlugin'\n$project = \"examples/$name/$name.csproj\"\n$properties = @()\ndotnet restore $project --locked-mode\nif ($LASTEXITCODE) { throw 'Restore failed' }\n$stage = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString('N'))\n$publish = Join-Path $stage 'out'\ndotnet publish $project --no-restore -c Release -o $publish @properties\nif ($LASTEXITCODE) { throw 'Publish failed' }\nif (Test-Path -LiteralPath (Join-Path $publish 'Yukiori.Plugins.Contracts.dll')) {\n    throw 'Remove the private contract reference and publish again'\n}\n$files = @(\n    Join-Path $publish 'mda-plugin.json'\n    Join-Path $publish \"$name.dll\"\n    Join-Path $publish \"$name.deps.json\"\n)\nGet-Item -LiteralPath $files -ErrorAction Stop\n$zip = Join-Path $stage \"$name.zip\"\nCompress-Archive -LiteralPath $files -DestinationPath $zip -ErrorAction Stop\n$zip","manifest":"{\n  \"schemaVersion\": 1,\n  \"id\": \"mda.hello\",\n  \"name\": \"示例插件\",\n  \"version\": \"1.0.0\",\n  \"entryAssembly\": \"Mda.HelloPlugin.dll\",\n  \"entryType\": \"Mda.HelloPlugin.HelloPlugin\",\n  \"apiVersion\": 3,\n  \"minimumHostVersion\": \"0.1.0\",\n  \"dependencies\": [],\n  \"capabilities\": [\"editor.commands\"]\n}"},brand="<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"brand\" viewBox=\"0 0 1576 448\" role=\"img\" aria-label=\"Yukiori\">\n  <path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M224.25 23.5 L273.75 60.5 273.75 140.5 339.25 104.5 391 133 390 190 323.5 229.75 390.25 269.5 390.25 327 339 356 272.25 319.25 272.25 391.25 224.25 424.5 176.75 391.25 176.75 319.75 109 356 57.5 327 57.5 269.5 125.5 229.75 56.5 190 54.25 133.25 108.25 104.5 174.25 140.5 174.25 60.5 Z M224.25 173.25 L209.25 205 177 200.75 197.75 229.75 177 257.5 209.25 253.75 224.25 287 239.5 253.25 273.5 257.5 251.5 229.75 272.25 200.25 239.5 204.5 Z\"/>\n  <path fill=\"#A0B3FC\" fill-rule=\"evenodd\" d=\"M224.25 23.5 L273.75 60.5 273.75 140.5 339.25 104.5 391 133 272.25 200.25 239.5 204.5 224.25 173.25 Z\"/>\n  <path fill=\"#A0B3FC\" fill-rule=\"evenodd\" d=\"M54.25 133.25 L177 200.75 197.75 229.75 177 257.5 57.5 327 57.5 269.5 125.5 229.75 56.5 190 Z\"/>\n  <path fill=\"#A0B3FC\" fill-rule=\"evenodd\" d=\"M224.25 287 L239.5 253.25 273.5 257.5 390.25 327 339 356 272.25 319.25 272.25 391.25 224.25 424.5 Z\"/>\n  <path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M480.25 112 L536.5 112 598.5 210 658.75 112 713.75 112 621.25 255 621.25 344.75 573.25 344.75 573.25 255 Z\"/>\n  <path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M700.25 178.25 L745 178.25 745 270.75 C745 295.5 758.75 309.25 779.75 309.25 C802.5 309.25 819 294.5 819 271 L819 178.25 862.25 178.25 862.25 344.75 819.5 344.75 819.5 322.5 C808 340 791.75 349.5 768.5 349.5 C724 349.5 700.25 322.25 700.25 279.25 Z\"/>\n  <path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M892 104 L937.25 104 937.25 241 1000.5 178.25 1057.5 178.25 982 252 1065 344.75 1007 344.75 947 276 937.25 284.5 937.25 344.75 892 344.75 Z\"/>\n  <path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M1079.75 178.25 L1123.25 178.25 1123.25 344.75 1079.75 344.75 Z M1102.25 103 C1117 103 1129 114.75 1129 129.75 C1129 145 1117.5 156.75 1102.25 156.75 C1087 156.75 1075.5 145 1075.5 129.75 C1075.5 114.75 1087.25 103 1102.25 103 Z\"/>\n  <path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M1238 173 C1290 173 1329.25 210 1329.25 261.5 C1329.25 313.25 1289.5 349.5 1238 349.5 C1186.5 349.5 1146.75 313 1146.75 261.5 C1146.75 210.5 1186.5 173 1238 173 Z M1238 212.5 C1212 212.5 1192.5 233.5 1192.5 261.25 C1192.5 289.75 1212.5 309.25 1238 309.25 C1264.75 309.25 1284.5 289.25 1284.5 261.25 C1284.5 233.25 1264 212.5 1238 212.5 Z\"/>\n  <path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M1355.75 178.25 L1399.5 178.25 1399.5 202.25 C1412 179.25 1434 169.5 1462.75 175.5 L1461.5 221.5 C1431 209.75 1400.25 220.25 1400.25 260 L1400.25 344.75 1355.75 344.75 Z\"/>\n  <path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M1488.75 178.25 L1533.25 178.25 1533.25 344.75 1488.75 344.75 Z M1511 103 C1526 103 1538 114.75 1538 129.75 C1538 145 1526 156.75 1511 156.75 C1495.75 156.75 1483.75 145 1483.75 129.75 C1483.75 114.75 1495.75 103 1511 103 Z\"/>\n</svg>\n",word="<svg viewBox=\"479 101 1061 250\" aria-hidden=\"true\"><path id=\"letter-Y\" fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M480.25 112 L536.5 112 598.5 210 658.75 112 713.75 112 621.25 255 621.25 344.75 573.25 344.75 573.25 255 Z\"/>\n  <path id=\"letter-u\" fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M700.25 178.25 L745 178.25 745 270.75 C745 295.5 758.75 309.25 779.75 309.25 C802.5 309.25 819 294.5 819 271 L819 178.25 862.25 178.25 862.25 344.75 819.5 344.75 819.5 322.5 C808 340 791.75 349.5 768.5 349.5 C724 349.5 700.25 322.25 700.25 279.25 Z\"/>\n  <path id=\"letter-k\" fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M892 104 L937.25 104 937.25 241 1000.5 178.25 1057.5 178.25 982 252 1065 344.75 1007 344.75 947 276 937.25 284.5 937.25 344.75 892 344.75 Z\"/>\n  <path id=\"letter-i\" fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M1079.75 178.25 L1123.25 178.25 1123.25 344.75 1079.75 344.75 Z M1102.25 103 C1117 103 1129 114.75 1129 129.75 C1129 145 1117.5 156.75 1102.25 156.75 C1087 156.75 1075.5 145 1075.5 129.75 C1075.5 114.75 1087.25 103 1102.25 103 Z\"/>\n  <path id=\"letter-o\" fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M1238 173 C1290 173 1329.25 210 1329.25 261.5 C1329.25 313.25 1289.5 349.5 1238 349.5 C1186.5 349.5 1146.75 313 1146.75 261.5 C1146.75 210.5 1186.5 173 1238 173 Z M1238 212.5 C1212 212.5 1192.5 233.5 1192.5 261.25 C1192.5 289.75 1212.5 309.25 1238 309.25 C1264.75 309.25 1284.5 289.25 1284.5 261.25 C1284.5 233.25 1264 212.5 1238 212.5 Z\"/>\n  <path id=\"letter-r\" fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M1355.75 178.25 L1399.5 178.25 1399.5 202.25 C1412 179.25 1434 169.5 1462.75 175.5 L1461.5 221.5 C1431 209.75 1400.25 220.25 1400.25 260 L1400.25 344.75 1355.75 344.75 Z\"/>\n  <path id=\"letter-i2\" fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M1488.75 178.25 L1533.25 178.25 1533.25 344.75 1488.75 344.75 Z M1511 103 C1526 103 1538 114.75 1538 129.75 C1538 145 1526 156.75 1511 156.75 C1495.75 156.75 1483.75 145 1483.75 129.75 C1483.75 114.75 1495.75 103 1511 103 Z\"/>\n</svg>";
 const languages = ['zh-CN', 'en', 'ja']
 let lang = 0
 const t = (...v) => v[lang]
-const organization = 'https://github.com/Project-Yukiori'
-const repo = 'https://github.com/luochenYukitsune/miku-dance-advance'
-const sourcePage = p => repo + '/blob/' + source.sha + '/' + p
 const files = {
+  hello: 'docs/development/plugins/quickstart.md',
+  manifest: 'examples/Mda.HelloPlugin/mda-plugin.json',
   pack: 'docs/development/first-character.md',
   verify: 'scripts/sdk/README.md',
   build: 'docs/development/first-character.md',
@@ -1837,11 +1969,11 @@ function initLab() {
 
 // Same clock, two input conventions. The example is intentionally deterministic.
 function creatorLink(){
-  return external(t('用 MDA 做第一段动画','Make an animation in MDA','MDA で最初のアニメーションを作る'), sourcePage('docs/guide/first-animation.md'))
+  return `<a href="#animate">${t('用 MDA 做第一段动画','Make an animation in MDA','MDA で最初のアニメーションを作る')} ${icon('arrow')}</a>`
 }
-let drive = 'timeline'
+let drive = 'timeline', clockFrame = 2.5
 function overview(){
-  return `<section class="drivers">
+  return `<section class="drivers" id="drivers">
     <div class="trace">
       <div class="ruler"><span>SourceFrame</span><output id="readout"></output></div>
       <svg viewBox="0 0 520 156" aria-hidden="true">
@@ -1866,14 +1998,15 @@ function overview(){
   <section class="routes"><div class="eyebrow"><i></i> PROJECT YUKIORI</div>
   <h2>${t('从这里开始','Find your starting point','ここから始める')}</h2>
   <div>${[
-    [t('制作动画','Animate in MDA','アニメーション制作'),t('从导入模型到导出第一段视频。','Load a model and export your first video.','モデルを読み込み、動画として書き出します。'),sourcePage('docs/guide/first-animation.md')],
+    [t('制作动画','Animate in MDA','アニメーション制作'),t('从导入模型到导出第一段视频。','Load a model and export your first video.','モデルを読み込み、動画として書き出します。'),'#animate'],
     [t('接入角色','Integrate a character','キャラクターを組み込む'),t('用 C# 读取姿态，无需启动编辑器。','Read a pose in C# without opening an editor.','エディターを使わず C# でポーズを取得します。'),'#start'],
-    [t('编写插件','Write a plugin','プラグイン開発'),t('为 MDA 添加面板、导出功能或画风。','Add a panel, an export hook or a rendering style.','MDA にパネルや出力機能、描画スタイルを追加します。'),sourcePage('docs/development/plugins.md')]
-  ].map(([h,d,link],i)=>`<a href="${link}" ${link.startsWith('https')?'target="_blank" rel="noopener noreferrer"':''}><small>0${i+1}</small><strong>${h} ${icon(i===1?'arrow':'out')}</strong><span>${d}</span></a>`).join('')}</div></section>`
+    [t('编写插件','Write a plugin','プラグイン開発'),t('为 MDA 添加面板、导出功能或画风。','Add a panel, an export hook or a rendering style.','MDA にパネルや出力機能、描画スタイルを追加します。'),'#plugins']
+  ].map(([h,d,link],i)=>`<a href="${link}"><small>0${i+1}</small><strong>${h} ${icon('arrow')}</strong><span>${d}</span></a>`).join('')}</div></section>`
 }
 function initOverview(){
-  let f=2.5
+  let f=clockFrame
   function reflect(){
+    clockFrame=f
     const live=drive==='realtime'
     $$('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===drive)))
     $('#description').textContent=live
@@ -1890,6 +2023,256 @@ function initOverview(){
   }
   $$('[data-mode]').forEach(b=>b.onclick=()=>{drive=b.dataset.mode;f=2.5;reflect()})
   reflect()
+}
+
+// The cubic timing curve maps elapsed time to distance along the arc.
+const curves = [[.33,.33,.67,.67],[.42,0,.58,1],[.16,.8,.3,1],[.7,0,.84,.2]]
+const motion = { frame: 18, preset: 1, points: curves[1].slice() }
+function cubic(t, a, b) {
+  return 3*(1-t)**2*t*a + 3*(1-t)*t*t*b + t**3
+}
+function position(time) {
+  if (time <= 0 || time >= 1) return time
+  const [x1,y1,x2,y2] = motion.points
+  let lo=0, hi=1
+  for(let i=0; i<24; i++){
+    const mid=(lo+hi)/2
+    if(cubic(mid,x1,x2)<time) lo=mid
+    else hi=mid
+  }
+  return cubic((lo+hi)/2,y1,y2)
+}
+function studio(){
+  const labels = [
+    t('匀速','Linear','等速'), t('缓入缓出','Ease in/out','緩急'),
+    t('先快后慢','Ease out','減速'), t('先慢后快','Ease in','加速')
+  ]
+  return `<section id="studio">
+    <div class="eyebrow"><i></i> MOTION STUDIO</div>
+    <h2>${t('同样两秒，动起来有什么不同？','Two seconds. Four ways to move.','同じ2秒、動きはどう変わる？')}</h2>
+    <p>${t('拖动曲线上的两个控制点，或选择预设。实心雪花跟着曲线走，虚线圆环始终匀速。','Drag either handle or try a preset. The snowflake follows your curve. The dashed ring moves at a constant rate.','ハンドルをドラッグするかプリセットを選びます。雪の結晶は曲線に従い、破線の円は等速で進みます。')}</p>
+    <div class="bench">
+      <div class="preview">
+        <div class="meter"><span>${t('运动预览','Motion preview','動きのプレビュー')}</span><output id="progress"></output></div>
+        <svg viewBox="0 0 620 245" aria-hidden="true" class="view">
+          <defs>
+            <linearGradient id="tail"><stop stop-color="var(--key)" stop-opacity=".35"/><stop offset=".64" stop-color="var(--blue)"/><stop offset="1" stop-color="var(--str)"/></linearGradient>
+            <path id="arc" d="M58 171C160 171 181 64 310 64S460 171 562 171"/>
+          </defs>
+          <use href="#arc" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="3 6" fill="none"/>
+          <use id="travel" href="#arc" fill="none" stroke="url(#tail)" stroke-width="3" stroke-linecap="round"/>
+          <g id="marks" fill="var(--blue)">${Array.from({length:11},()=>'<circle r="3"/>').join('')}</g>
+          <circle id="pace" r="40" fill="none" stroke="var(--key)" stroke-width="2" stroke-dasharray="5 5"/>
+          <g id="traveler"><circle r="36" fill="#4189de" opacity=".16"/><image href="${flake}" x="-35" y="-35" width="70" height="70"/></g>
+        </svg>
+        <div class="transport">
+          <button id="runStudio"></button>
+          <div><input id="scrub" type="range" min="0" max="60" step="1" aria-label="${t('预览帧','Preview frame','プレビューフレーム')}"/>
+          <div class="ticks"><span>0</span><span>15</span><span>30</span><span>45</span><span>60</span></div></div>
+          <button id="restore" aria-label="${t('重置曲线和帧','Restore curve and frame','曲線とフレームを戻す')}">${icon('reset')}</button>
+        </div>
+      </div>
+      <div class="curve">
+        <div class="presets">${labels.map((s,i)=>`<button data-curve="${i}">${s}</button>`).join('')}</div>
+        <svg viewBox="0 0 320 180" id="curve">
+          <path d="M25 18H295V162H25Z M25 54H295M25 90H295M25 126H295M92.5 18V162M160 18V162M227.5 18V162" stroke="var(--line)" fill="none"/>
+          <path d="M25 162L295 18" stroke="var(--muted)" stroke-dasharray="4 5"/>
+          <path id="tangents" stroke="var(--key)" fill="none" stroke-width="1.6"/>
+          <path id="spline" stroke="var(--blue)" fill="none" stroke-width="2.8"/>
+          <path id="elapsed" fill="none" stroke="var(--muted)" stroke-dasharray="2 3"/>
+          <circle id="samplePoint" r="4.5" fill="var(--str)"/>
+          ${[0,2].map(i=>`<g class="handle" data-axis="${i}" tabindex="0" role="button" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight"><circle r="17" fill="transparent"/><circle r="7" fill="var(--raised)" stroke="var(--key)" stroke-width="3"/></g>`).join('')}
+        </svg>
+        <output id="coords"></output>
+      </div>
+    </div>
+    <div class="studioLinks"><a href="#animate/pose">${t('试做抬手动作','Animate a wave','手を上げる動作を作る')} ${icon('arrow')}</a>
+    <a href="#lab">${t('切换动作','Switch clips','モーション切替')} ${icon('arrow')}</a><a href="#drivers">${t('比较两种驱动','Compare clocks','時間制御を比較')} ${icon('arrow')}</a></div>
+  </section>`
+}
+function initStudio(){
+  const svg=$('#curve'), arc=$('#arc'), length=arc.getTotalLength()
+  const slider=$('#scrub'), run=$('#runStudio')
+  let raf=0, started, active
+  const at=f=>arc.getPointAtLength(length*f)
+  const dot=(node,x,y)=>{node.setAttribute('cx',x);node.setAttribute('cy',y)}
+  $$('#marks circle').forEach((node,i)=>{const p=at(i/10);dot(node,p.x,p.y)})
+  function frame(){
+    const f=motion.frame/60, value=position(f), point=at(value), clock=at(f)
+    slider.value=motion.frame
+    $('#progress').textContent=`${String(motion.frame).padStart(2,'0')} / 60 f   ·   ${(motion.frame/30).toFixed(2)} s   ·   ${Math.round(value*100)}%`
+    $('#travel').setAttribute('stroke-dasharray',`${value*length} ${length+1}`)
+    $('#traveler').setAttribute('transform',`translate(${point.x} ${point.y}) rotate(${value*180})`)
+    dot($('#pace'),clock.x,clock.y)
+    dot($('#samplePoint'),25+270*f,162-144*value)
+    $('#elapsed').setAttribute('d',`M${25+270*f} 162V${162-144*value}H25`)
+  }
+  function draw(){
+    const p=motion.points
+    const coords=i=>`${25+270*p[i]} ${162-144*p[i+1]}`
+    $('#spline').setAttribute('d',`M25 162C${coords(0)} ${coords(2)} 295 18`)
+    $('#tangents').setAttribute('d',`M25 162L${coords(0)} M295 18L${coords(2)}`)
+    $('#coords').textContent='cubic-bezier('+p.map(v=>v.toFixed(2)).join(', ')+')'
+    $$('.handle').forEach(h=>{
+      const i=+h.dataset.axis
+      h.setAttribute('transform','translate('+coords(i)+')')
+      h.setAttribute('aria-label',t('方向键调整控制点','Arrow keys to edit point','矢印キーで制御点を調整')+' '+(1+i/2)+' · '+p[i]+', '+p[i+1])
+    })
+    $$('[data-curve]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.curve===motion.preset))
+    frame()
+  }
+  function change(i,x,y){
+    motion.points[i]=Math.round(100*clamp(x,0,1))/100
+    motion.points[i+1]=Math.round(100*clamp(y,0,1))/100
+    motion.preset=-1
+    draw()
+  }
+  function move(e){
+    if(!active || active.pointer!==e.pointerId)return
+    const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse())
+    change(active.axis,(p.x-25)/270,(162-p.y)/144)
+  }
+  $$('.handle').forEach(h=>{
+    const i=+h.dataset.axis
+    h.onpointerdown=e=>{
+      if(!e.isPrimary)return
+      h.setPointerCapture(e.pointerId)
+      active={pointer:e.pointerId,axis:i}
+    }
+    h.onpointermove=move
+    h.onlostpointercapture=()=>active=null
+    h.onkeydown=e=>{
+      const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key]
+      if(!d)return
+      e.preventDefault()
+      const k=e.shiftKey ? .1 : .01
+      change(i,motion.points[i]+k*d[0],motion.points[i+1]+k*d[1])
+    }
+  })
+  function button(){
+    run.innerHTML=icon(raf?'pause':'play')
+    run.ariaLabel=raf?t('暂停','Pause','一時停止'):t('播放','Play','再生')
+  }
+  function stop(){cancelAnimationFrame(raf);raf=0;button()}
+  function tick(now){
+    motion.frame=clamp(Math.round((now-started)*.03),0,60)
+    frame()
+    if(motion.frame===60)stop()
+    else raf=requestAnimationFrame(tick)
+  }
+  run.onclick=()=>{
+    if(raf)return stop()
+    started=performance.now()-(motion.frame===60?0:motion.frame)*1000/30
+    raf=requestAnimationFrame(tick)
+    button()
+  }
+  slider.oninput=()=>{stop();motion.frame=+slider.value;frame()}
+  $$('[data-curve]').forEach(b=>b.onclick=()=>{
+    motion.preset=+b.dataset.curve
+    motion.points=curves[motion.preset].slice()
+    draw()
+  })
+  $('#restore').onclick=()=>{stop();Object.assign(motion,{frame:18,preset:1,points:curves[1].slice()});draw()}
+  draw()
+  button()
+  return stop
+}
+
+function handbook(){
+  const animate={
+    slug:'animate',name:t('第一段角色动画','Your first animation','最初のアニメーション'),
+    intro:t('用 MDA 做一次抬手练习。准备一个有权使用的 PMX 或 PMD 模型，保留原来的贴图目录。有配套 VMD 也可以直接用。','Animate a raised hand in MDA. Start with a PMX or PMD model you have permission to use. Keep its texture folders intact. A matching VMD is optional.','MDA で手を上げる動作を作ります。使用許可のある PMX または PMD を用意し、テクスチャのフォルダー構成を保ちます。対応する VMD も使えます。'),
+    sections:[
+      ['workspace',t('选择工作空间','Open a workspace','作業環境を選ぶ'),
+        t('本教程使用 Windows x64 主线源码版 Mda.App.exe。预发行版 v0.7.1-dev 的程序名是 Mmd.Modern.App.exe，菜单和插件版本会有不同。','Use the Windows x64 source build, Mda.App.exe. The v0.7.1-dev preview uses Mmd.Modern.App.exe and has different menus and plugin support.','Windows x64 のソースビルド版 Mda.App.exe を使います。先行版 v0.7.1-dev の Mmd.Modern.App.exe ではメニューやプラグインの仕様が異なります。'),
+        t('启动时选择现代渲染引擎，确认后切到动画。用文件 → 导入模型，或把模型拖进窗口，用途选角色。模型应同时出现在大纲和视口里。','Choose Modern at startup and enter Animation. Drag the model into the window or use File → Import Model. Choose Character and check both the outline and the viewport.','起動時に Modern を選び、アニメーションに切り替えます。モデルをウィンドウにドロップし、用途をキャラクターに設定します。アウトラインとビューポートの両方を確認します。')],
+      ['camera',t('把取景记到相机轨','Record the shot','カメラに構図を記録'),
+        t('在视口空白处左拖旋转，右拖或中键拖动平移，滚轮缩放。找不到模型时，在大纲选中角色，右击视口空白处，对焦选中模型或骨骼。','Drag empty space to orbit. Drag with the right or middle button to pan and scroll to zoom. To recover a lost subject, select it in the outline and use the viewport context menu to focus it.','余白を左ドラッグで回転、右または中ドラッグで平行移動、ホイールでズームします。見失ったらアウトラインで選択し、余白の右クリックメニューからフォーカスします。'),
+        t('自由观察只改变工作视角。回到第 0 帧，双击大纲里的相机，给头和手留出空间。视口中按 Enter 登记镜头，Esc 退出，再选回角色。','The free view is for inspection. At frame 0, double-click the camera in the outline, leave room for the head and hand, then press Enter in the viewport to key the shot. Press Esc and select the character again.','自由視点は確認用です。0 フレームでカメラをダブルクリックし、頭と手が収まる構図にします。ビューポートで Enter を押して登録し、Esc で終了してキャラクターを選び直します。')],
+      ['pose',t('给手臂打三个关键帧','Key the arm in three steps','腕のキーを3つ打つ'),
+        t('第 0 帧选一根能旋转的手臂骨骼。焦点放在时间轴或视口，按 K 或 Enter。到第 30 帧，按 E 拖动旋转环抬手，再登记一次。','At frame 0 select a rotatable arm bone. Focus the timeline or viewport and press K or Enter. At frame 30 press E, rotate the arm upward and key it again.','0 フレームで回転できる腕のボーンを選び、タイムラインかビューポートで K または Enter を押します。30 フレームで E を押し、回転リングで腕を上げて登録します。'),
+        t('时间轴上按 → 到第 31 帧，保持姿势再登记一次。回到第 15 帧，手臂应该抬到一半附近。只挪动播放头不会延长工程。','On the timeline press → to move to 31. Key the same pose again to extend the project. Check the intermediate pose at 15. Moving the playhead alone leaves the end unchanged.','タイムラインで → を押して 31 に進み、同じ姿勢をもう一度登録します。15 に戻り中間姿勢を確認します。再生位置を動かすだけでは長さは変わりません。')],
+      ['motion',t('改用 VMD 或表情','Use a VMD or an expression','VMD や表情を使う'),
+        t('选中角色后拖入 VMD，检查有键的区间。角色不动时先检查目标、起始帧和骨骼名。导错对象要先撤销。','Select the character before dropping a VMD. Scrub where keys appear. Check the target, start frame and bone names if the pose stays still. Undo a mistaken import before trying again.','キャラクターを選び VMD をドロップします。キーのある区間で動かない場合は対象、開始位置、ボーン名を確認し、誤った読み込みは元に戻します。'),
+        t('做眨眼时，用同一个表情在 0、30、31 帧分别登记睁眼、闭眼、闭眼。滑块只负责预览，每次都要点该表情的登记。','For an eyelid test, key the same morph at 0, 30 and 31 with the eyes open, closed and closed. The slider previews a weight. Register it at each frame.','まばたきのテストでは同じモーフを 0、30、31 で開、閉、閉と登録します。スライダーはプレビュー用なので、各フレームで登録してください。')],
+      ['save',t('保存后重新打开','Save and reopen','保存して開き直す'),
+        t('空格播放，方向键逐帧检查。用 Ctrl+S 保存为新工程 wave.pma，再按 Ctrl+O 重开，确认 0、30、31 帧的键还在。若出现未登记提示，回到对应帧检查。','Play with Space and step with the arrows. Save a new wave.pma with Ctrl+S. Reopen with Ctrl+O and check keys 0, 30 and 31. Revisit the indicated frame if a pending pose is reported.','スペースで再生し矢印でコマ送りします。Ctrl+S で新規の wave.pma に保存し、Ctrl+O で開き直して 0、30、31 のキーを確認します。未登録の警告があれば該当フレームを確認します。'),
+        t('导入 PMM 或升级 v2–v9 旧工程时，用 Ctrl+Shift+S 另存到新文件，保留原件。需要旧式 MME 或 PMC 时，重启后选择传统引擎。','When importing PMM or upgrading a v2–v9 project, use Ctrl+Shift+S to keep the original. For legacy MME or PMC, restart and choose Classic.','PMM 読み込み時や v2–v9 の更新時は Ctrl+Shift+S で別名保存し、元データを残します。MME や PMC には再起動して Classic を選んでください。')]
+    ]
+  }
+  const video={
+    slug:'export',name:t('视频与透明图片','Video and PNG','動画と透過 PNG'),
+    intro:t('先导出一小段无声 MP4，核对最后一个姿势和镜头，再处理音轨或透明背景。','Start with a short silent MP4. Check the final pose and framing before adding sound or exporting a transparent still.','まず短い無音 MP4 で最後の姿勢と構図を確認し、その後に音声や透過画像を試します。'),
+    sections:[
+      ['range',t('算清楚结束帧','Plan the frame range','終了位置を計算'),
+      t('输出 → 导出视频。时间轴每秒 30 帧，包含起始帧，不包含结束帧。以刚做的抬手动作为例，最后登记的键在 31。试把结束帧从 30 改成 31。','Choose Output → Export Video. The 30 Hz timeline includes the start and excludes the end. In the arm exercise the last key is at 31. Try changing the end from 30 to 31.','出力から動画を書き出します。毎秒 30 フレームの範囲は開始を含み、終了を含みません。腕の例では最終キーが 31 です。終了を 30 から 31 に変えてみてください。')],
+      ['encode',t('试导和检查','Check a test export','試し書き出し'),
+      t('选择一个新的 MP4 文件，先用 30 fps。预热帧数不能大于起始帧，从 0 开始时预热也填 0。若提示越界，先检查末键是否登记。','Pick a new MP4 path and start at 30 fps. Warm-up cannot exceed the first frame. Use zero when starting at zero. If the range is rejected, check that you registered the last key.','新しい MP4 を指定し、まず 30 fps で試します。プリロールは開始フレーム以下にします。0 からなら 0 です。範囲エラーでは最後のキーを確認します。'),
+      t('导出后用播放器检查第一帧和末帧。若视频与视口构图不同，检查相机轨的键。提示工具缺失时到设置 → 视频工具，核对 FFmpeg 和 ffprobe 的路径。','Check the first and last frames in a player. For a different composition, inspect the camera track. If tools are missing, check FFmpeg and ffprobe in Settings → Video Tools.','プレーヤーで最初と最後を確認します。構図の違いはカメラのキーを、ツール不足は設定の動画ツールで FFmpeg と ffprobe のパスを確認します。')],
+      ['media',t('加入声音或导出透明图','Audio or a transparent still','音声と透過画像'),
+      t('需要声音时启用一条 PCM WAV 音轨。要透明背景，改用输出 → 导出图片，选择 PNG，关闭超分和时域重建，勾选透明背景。','Enable a single PCM WAV track for audio. For a transparent background choose Output → Export Image, select PNG, disable upscaling and temporal reconstruction, then enable transparency.','音声は PCM WAV を 1 トラックだけ有効にします。透過画像では画像出力で PNG を選び、超解像と時間再構成をオフにして背景透過を有効にします。'),
+      t('分享工程前单独确认素材能否再分发。模型作者允许发布视频，也可能限制转交模型和贴图。','Check redistribution terms before sharing the project. Permission to publish a video may exclude the models or textures themselves.','プロジェクトを共有する前に素材の再配布条件を確認します。動画公開が許可されてもモデルや画像を渡せるとは限りません。')]
+    ]
+  }
+  const sdk=manual()
+  return [animate,video,...sdk.slice(0,-1),pluginsGuide(),sdk.at(-1)]
+}
+
+function pluginsGuide(){
+  return {
+    slug:'plugins',name:t('第一个命令插件','Your first plugin','最初のプラグイン'),
+    intro:t('通过仓库自带的 Hello 示例读取宿主和接口版本。只需命令权限，无需模型或渲染设备。','Use the bundled Hello example to read the host and API versions. The command only needs editor.commands. No model is required.','同梱の Hello でホストと API のバージョンを読み取ります。権限は editor.commands だけで、モデルも不要です。'),
+    sections:[
+      ['version',t('分清三个版本号','Match the versions','バージョンを確認'),
+        t('本页以 Mda.App.exe 主线为准。清单 schemaVersion 是 1，apiVersion 是 3，Yukiori.Plugins.Contracts 包是 4.0.0。v0.7.1-dev 使用 API 2，不能照搬这份清单。','For the source build of Mda.App.exe use schemaVersion 1, apiVersion 3 and Yukiori.Plugins.Contracts 4.0.0. The v0.7.1-dev preview uses API 2 and cannot use this manifest.','ソース版 Mda.App.exe では schemaVersion は 1、apiVersion は 3、Yukiori.Plugins.Contracts は 4.0.0 です。API 2 の v0.7.1-dev にはこの設定を使えません。'),'@manifest'],
+      ['zip',t('生成 Hello 安装包','Build the Hello ZIP','Hello の ZIP を作る'),
+        t('在 Windows x64 准备好主线编辑器、.NET SDK 10.0.102 和源码。在仓库根目录打开 PowerShell。以下命令还原锁定依赖，发布到新的临时目录，最后输出 ZIP 路径。','Prepare the source-built editor, .NET SDK 10.0.102 and repository on Windows x64. Run this in PowerShell at the repository root. It restores locked dependencies, publishes into a new temporary directory and prints the ZIP path.','Windows x64 でソース版、.NET SDK 10.0.102 とリポジトリを準備します。ルートで PowerShell を開いて実行します。固定依存関係の復元後、一時フォルダーに発行し ZIP のパスを表示します。'),'@hello',
+        t('压缩包根目录应有 mda-plugin.json、Mda.HelloPlugin.dll、Mda.HelloPlugin.deps.json。契约由宿主提供，不能把它的 DLL 一起打包。','Keep mda-plugin.json, Mda.HelloPlugin.dll and Mda.HelloPlugin.deps.json at the ZIP root. The host supplies the contracts DLL. Exclude it from the package.','ZIP 直下には mda-plugin.json、Mda.HelloPlugin.dll、Mda.HelloPlugin.deps.json を置きます。契約 DLL はホストが提供するので同梱しません。')],
+      ['run',t('导入并验证命令','Run the command','コマンドを実行'),
+        t('插件 → 管理插件 → 导入插件，选择 ZIP。检查权限后启用示例插件，在所选插件的命令中运行插件信息。结果应含宿主版本和接口版本 3。','Open Plugins → Manage Plugins, import the ZIP and review permissions. Enable the sample and run Plugin Info from its commands. Look for the host version and API 3.','プラグイン管理で ZIP を読み込み、権限を確認してサンプルを有効にします。コマンド一覧のプラグイン情報でホストのバージョンと API 3 を確認します。'),
+        t('Hello 默认在独立进程中运行。若导入通过但启用失败，检查工作进程启动诊断。测试结束后在同一窗口停用。','Hello runs in a separate process by default. If import succeeds but activation fails, check worker startup diagnostics. Disable the sample in the same window when done.','Hello は既定で別プロセスを使います。読み込めても起動できない場合はワーカーの起動ログを確認します。確認後は同じ画面で無効にします。')],
+      ['extensions',t('接入画风和工程存储','Rendering and storage','描画と保存'),
+        t('画风实现 IModernV2RenderingStyleDefinition，使用契约 4 重编画风及依赖，清单仍填 API 3。天空和后处理走 Modern。Classic 使用独立的 D3D9 路径。','Implement IModernV2RenderingStyleDefinition for styles. Rebuild the style and its dependencies against Contracts 4, keeping API 3 in the manifest. Sky and post effects use Modern. Classic has a separate D3D9 path.','描画スタイルは IModernV2RenderingStyleDefinition を実装し、依存先も含めて Contracts 4 で再ビルドします。マニフェストは API 3 のままです。空とポスト処理は Modern 用で、Classic は別の D3D9 経路です。'),
+        t('工程存储按单次调用保护目标。多次写入之间若切换了文档，停止后续写入并重新核对目标。用工程副本测试停用、另存和重新启用后的数据。','Storage targets are protected per call. If documents switch between writes, stop and recheck the target. Test disabling, saving a copy and re-enabling the plugin on a disposable project.','保存先の保護は呼び出し単位です。複数の書き込みの途中で文書が変わったら中断して対象を確認します。プロジェクトのコピーで無効化、別名保存、再有効化を試します。')]
+    ]
+  }
+}
+function supplement(id){
+  switch(id){
+    case 'pose':return `<a class="textlink" href="#studio">${t('在站内试试运动曲线','Try the motion curve','動きの曲線を試す')} ${icon('arrow')}</a>`
+    case 'range':return `<div class="calculator">
+      <label>${t('起始帧','Start','開始')}<input id="firstFrame" type="number" min="0" max="30" value="0"></label>
+      <label>${t('结束帧','End','終了')}<input id="endFrame" type="number" min="1" max="31" value="30"></label>
+      <label>${t('输出帧率','Frame rate','フレームレート')}<select id="rate"><option>30</option><option>60</option></select></label>
+      <output id="duration" aria-live="polite"></output></div>`
+    case 'version':return `<div class="calculator manifest"><label>apiVersion<select id="apiVersion"><option>2</option><option selected>3</option><option>4</option></select></label>
+      <label><input type="checkbox" id="dll"> ${t('捆绑契约 DLL','Bundle contracts DLL','契約 DLL 同梱')}</label>
+      <output id="checkPackage" aria-live="polite"></output></div>`
+    case 'h03':return `<a class="textlink" href="#lab">${demo()} ${icon('arrow')}</a>`
+    default:return ''
+  }
+}
+function initWidgets(){
+  const form=$('.calculator')
+  if(!form)return
+  if($('#duration')){
+    form.oninput=()=>{
+      const a=$('#firstFrame').valueAsNumber,b=$('#endFrame').valueAsNumber,r=+$('#rate').value
+      const valid=Number.isInteger(a)&&Number.isInteger(b)&&a>=0&&a<b&&b<=31
+      const result=valid?`${(b-a)*r/30} ${t('张画面','frames','枚')} · ${((b-a)/30).toFixed(3)} s · `+
+        (b===31?t('包含第 30 帧','Includes frame 30','30 フレームを含む'):t('不含第 30 帧','Excludes frame 30','30 フレームを含まない')):
+        t('请输入整数，满足 0 ≤ 起始 < 结束 ≤ 31。','Use integers with 0 ≤ start < end ≤ 31.','整数で 0 ≤ 開始 < 終了 ≤ 31 にしてください。')
+      $('#duration').textContent=result
+    }
+  }else{
+    form.oninput=()=>{
+      const notes=[]
+      if($('#apiVersion').value!=='3')notes.push(t('主线需要 API 3。','This host needs API 3.','API 3 が必要です。'))
+      if($('#dll').checked)notes.push(t('请移除契约 DLL。','Remove the contracts DLL.','契約 DLL を外してください。'))
+      $('#checkPackage').textContent=notes.join(' ')||t('示例的两项设置正确，仍需实际导入验证。','Both example settings match. Verify by importing the ZIP.','この2項目は適合します。ZIP の読み込みも確認してください。')
+    }
+  }
+  form.oninput()
 }
 
 const $ = (s) => document.querySelector(s),
@@ -1933,8 +2316,7 @@ const docs = () => t('文档', 'Docs', 'ドキュメント'),
   demo = () => t('交互演示', 'Playground', 'デモ')
 const enter = () => t('接入角色', 'Quick start', '導入ガイド')
 const search = () => t('搜索文档', 'Search docs', '文書を検索')
-const external = (label, url = repo) =>
-  `<a href="${url}" target="_blank" rel="noopener noreferrer">${label} ${icon('out')}</a>`
+const about = () => `<button data-panel="about">${t('关于项目','About','プロジェクト情報')}</button>`
 const pad = (n) => String(n).padStart(2, '0')
 let cleanup = () => {},
   pages,
@@ -1944,15 +2326,15 @@ function header() {
   const flip = light
     ? t('深海蓝', 'Deep ocean', '深海ブルー')
     : t('冰雪白', 'Snow white', '雪のホワイト')
-  const links = `<a href="#start" class="${current && !['api', 'backends'].includes(current.slug) ? 'on' : ''}">${docs()}</a>
-     <a href="#api" class="${['api', 'backends'].includes(current?.slug) ? 'on' : ''}">API</a><a href="#lab">${demo()}</a>`
+  const links = `<a href="#animate" class="${current && !['api', 'backends'].includes(current.slug) ? 'on' : ''}">${docs()}</a>
+     <a href="#api" class="${['api', 'backends'].includes(current?.slug) ? 'on' : ''}">API</a><a href="#studio">${demo()}</a>`
   $('header').innerHTML = `<a href="#home" aria-label="Yukiori">${brand}</a><nav>${links}</nav>
     <button id="find" aria-label="${search()}">${icon('search')}<span>${search()}</span><kbd>Ctrl K</kbd></button>
     <div class="pop"><button id="language" aria-label="Language" aria-expanded="false">${icon('globe')}<span>${t('中文', 'EN', '日本語')}</span>${icon('more')}</button>
     <div class="popup" hidden>${['简体中文', 'English', '日本語'].map((l, i) => `<button lang="${languages[i]}" data-lang="${i}" class="${i === lang ? 'on' : ''}">${l}</button>`).join('')}</div></div>
     <button id="theme" aria-label="${flip}" title="${flip}">${icon(light ? 'moon' : 'sun')}</button>
     <div class="pop small"><button id="menu" aria-label="${docs()}" aria-expanded="false">${icon('menu')}</button>
-    <div class="popup" hidden><a href="#home">Yukiori</a>${creatorLink()}${indexLinks()}<a href="#lab">${demo()}</a>${external('GitHub',organization)}</div></div>`
+    <div class="popup" hidden><a href="#home">Yukiori</a>${indexLinks()}<a href="#studio">${demo()}</a>${about()}</div></div>`
   $('#theme').onclick = () => {
     root.dataset.theme = light ? 'dark' : 'light'
     pref('theme', theme())
@@ -1978,7 +2360,10 @@ function header() {
       (b.onclick = () => {
         lang = Number(b.dataset.lang)
         pref('lang', languages[lang])
+        const section = current ? $('.toc a.on')?.hash?.split('/')[1] : null
+        const returnTo = section && scrollY > 210 ? section : null
         render()
+        if (returnTo) document.getElementById(returnTo)?.scrollIntoView()
         $('#language').focus({ preventScroll: true })
       }),
   )
@@ -1998,7 +2383,7 @@ function home() {
         <h1 aria-label="Yukiori">${word}</h1>
         <p class="motto">Bring Virtual Characters to Life.</p>
         <p class="lead">${t('在 MDA 里编排动作，用 .NET 驱动实时交互。两种方式共用 Yukiori 的动画、物理与渲染能力。','Animate characters in MDA or respond to live input in .NET. Both share Yukiori’s animation, physics and rendering systems.','MDA で動きを作り、.NET でリアルタイムに操作。どちらも Yukiori のアニメーション、物理、描画を活用できます。')}</p>
-        <div class="actions"><a class="primary" href="#start">${enter()} ${icon('arrow')}</a>${external(icon('git') + 'GitHub',organization)}</div>
+        <div class="actions"><a class="primary" href="#start">${enter()} ${icon('arrow')}</a><a href="#studio">${icon('play')}${t('试试动画','Try motion','動かしてみる')}</a></div>
       </div>
       <div class="orb" aria-hidden="true">
         <div class="halo"></div>
@@ -2013,9 +2398,9 @@ function home() {
         <canvas id="ice"></canvas>
       </div>
     </div>
-    <div class="under"><a href="#lab">${icon('down')} ${t('探索交互演示', 'Explore the playground', 'デモを体験')}</a>
+    <div class="under"><a href="#studio">${icon('down')} ${t('探索交互演示', 'Explore the playground', 'デモを体験')}</a>
       <span></span>${creatorLink()}</div>
-  </section>${lab()}${overview()}`
+  </section>${studio()}${lab()}${overview()}`
 }
 function indexLinks() {
   return pages
@@ -2040,8 +2425,8 @@ function highlight(str) {
 function code(k) {
   const path = fileOf(k),
     cs = path.endsWith('.cs')
-  return `<figure><figcaption><b>${cs ? 'C#' : 'PowerShell'}</b>
-    ${external(path.split('/').pop(), repo + '/blob/' + source.sha + '/' + path)}
+  return `<figure><figcaption><b>${cs ? 'C#' : k==='manifest' ? 'JSON' : 'PowerShell'}</b>
+    <span title="${path}">${path.split('/').pop()}</span>
     <button data-copy="${k}">${icon('copy')}<span aria-live="polite">${t('复制', 'Copy', 'コピー')}</span></button></figcaption>
     <pre class="${cs ? 'cs' : 'shell'}" tabindex="0"><code>${highlight(source[k])}</code></pre></figure>`
 }
@@ -2051,15 +2436,16 @@ function article() {
   const toc = sections.map(([id, title]) => `<a href="#${slug}/${id}">${title}</a>`).join('')
   const title = t('本页目录', 'On this page', 'このページ')
   return `<div class="reader">
-   <aside><strong>${t('开发文档', 'Documentation', '開発ドキュメント')}</strong>${indexLinks()}
-    <hr><a href="#lab">${icon('play')}${demo()}</a>${external('GitHub',organization)}</aside>
+   <aside><strong>${t('使用手册', 'Handbook', 'ガイド')}</strong>${indexLinks()}
+    <hr><a href="#studio">${icon('play')}${demo()}</a>${about()}</aside>
    <article><div class="eyebrow">YUKIORI &nbsp; / &nbsp; ${pad(idx + 1)} &nbsp;·&nbsp; ${source.sha.slice(0,7)}</div><h1>${name}</h1><p class="intro">${intro}</p>
+    <div class="reading" aria-hidden="true"></div>
     <details><summary>${title}</summary>${toc}</details>
     ${sections
       .map(
         ([id, title, ...blocks]) => `<section id="${id}"><h2><a href="#${slug}/${id}">${title}</a></h2>
      ${blocks.map((p) => (p.startsWith('@') ? code(p.slice(1)) : `<p>${esc(p)}</p>`)).join('')}
-     ${id === 'h03' ? `<a class="textlink" href="#lab">${demo()} ${icon('arrow')}</a>` : ''}</section>`,
+     ${supplement(id)}</section>`,
       )
       .join('')}
     <div class="pager">${idx ? `<a href="#${pages[idx - 1].slug}">← ${pages[idx - 1].name}</a>` : ''}
@@ -2067,8 +2453,25 @@ function article() {
    </article><aside class="toc"><strong>${title}</strong>${toc}</aside>
   </div>`
 }
+function openInfo(panel) {
+  const license=panel==='license'
+  const name=license?'Mozilla Public License 2.0':'Project Yukiori'
+  dialog.className='info'
+  dialog.setAttribute('aria-label',name)
+  dialog.innerHTML=`<div class="query"><b>${name}</b><button>Esc</button></div>
+    <div class="paper">${license ? '<pre>'+esc(licenseText)+'</pre>' :
+     `<h2>Yukiori · 雪织</h2><p>${t('Yukiori 提供角色与场景运行时，MikuDance Advance 是建立在它之上的动画创作工具。','Yukiori provides a runtime for characters and scenes. MikuDance Advance is the animation editor built on top of it.','Yukiori はキャラクターとシーンのランタイムです。その上に構築したアニメーション制作ツールが MikuDance Advance です。')}</p>
+     <p>${t('本站依据以下 MDA 源码版本编写，演示使用浏览器计算。','This guide follows the MDA revision below. The demos run in your browser.','このガイドは下記の MDA コミットに基づきます。デモはブラウザー上で計算されます。')}</p>
+     <code>${source.sha}</code><p>GitHub · Project-Yukiori</p><p>Copyright © 2026 luochen Yukitsune</p>
+     <button data-panel="license" class="textlink">MPL-2.0 ${icon('arrow')}</button>`}</div>`
+  $('dialog .query button').onclick=()=>dialog.close()
+  dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+  if(!dialog.open)dialog.showModal()
+  $('dialog .query button').focus()
+}
 function openSearch() {
   closeMenus()
+  dialog.className = ''
   dialog.innerHTML = `<div class="query">${icon('search')}<input aria-label="${search()}" placeholder="${search()}" autofocus><button>Esc</button></div><div id="matches"></div>`
   dialog.setAttribute('aria-label', search())
   const input = $('dialog input'),
@@ -2078,6 +2481,7 @@ function openSearch() {
       url: '#' + p.slug + '/' + id,
       title,
       group: p.name,
+      excerpt: rows.find(r=>!r.startsWith('@')),
       body: [
         p.name,
         p.intro,
@@ -2088,6 +2492,11 @@ function openSearch() {
         .toLowerCase(),
     })),
   )
+  data.push(...[
+    ['studio',t('运动曲线','Easing curves','補間曲線'),'cubic-bezier'],
+    ['lab',t('同帧切换动作','Switch clips','モーション切替'),'VMD H03'],
+    ['drivers',t('时间轴与实时驱动','Timeline and real time','タイムラインとリアルタイム'),'Advance SampleAt']
+  ].map(([id,title,terms])=>({url:'#'+id,group:demo(),title,body:(title+' '+terms+' '+demo()).toLowerCase()})))
   let pick = 0
   function update() {
     const keys = input.value.trim().toLowerCase().split(/\s+/)
@@ -2104,7 +2513,7 @@ function openSearch() {
       results
         .map(
           (d, i) =>
-            `<a class="${i ? '' : 'on'}" href="${d.url}"><small>${d.group}</small>${d.title} ${icon('arrow')}</a>`,
+            `<a class="${i ? '' : 'on'}" href="${d.url}"><small>${d.group}</small><span>${esc(d.title)}${d.excerpt ? '<em>'+esc(d.excerpt)+'</em>' : ''}</span> ${icon('arrow')}</a>`,
         )
         .join('') ||
       `<p>${t('没有匹配内容，试试 PMX 或 NU1101', 'No results. Try PMX or NU1101.', '該当なし。PMX や NU1101 をお試しください。')}</p>`
@@ -2165,39 +2574,44 @@ async function copy(b) {
 }
 function bindHome() {
   initOverview()
+  const stopStudio = initStudio()
   const stop = initScene(),
     halt = initLab()
   cleanup = () => {
     stop()
     halt()
+    stopStudio()
   }
 }
 function render() {
   cleanup()
   const [route, id] = location.hash.slice(1).split('/')
   root.lang = languages[lang]
-  pages = manual()
+  pages = handbook()
   current = pages.find((p) => p.slug === route)
   document.title = current ? current.name + ' · Yukiori' : 'Yukiori — Bring Virtual Characters to Life.'
   header()
   main.innerHTML =
     (current ? article() : home()) +
-    `<footer><a href="#home">${brand}</a>${external('MPL-2.0', sourcePage('LICENSE'))} ${external('GitHub',organization)}</footer>`
+    `<footer><a href="#home">${brand}</a><button data-panel="license">MPL-2.0</button> ${about()}</footer>`
   main.focus({ preventScroll: true })
   if (!current) {
     bindHome()
     window.onscroll = null
   } else {
+    initWidgets()
     cleanup = () => {}
     window.onscroll = () => {
       const sections = $$('article section')
+      const distance = Math.max(document.documentElement.scrollHeight - innerHeight, 1)
+      $('.reading').style.transform = 'scaleX('+clamp(scrollY/distance,0,1)+')'
       let active = sections.findLastIndex((s) => s.getBoundingClientRect().top <= 160)
       if (innerHeight + scrollY >= document.body.scrollHeight - 1) active = sections.length - 1
       $$('.toc a').forEach((l, i) => l.classList.toggle('on', i === Math.max(0, active)))
     }
   }
   const target =
-    route === 'lab' ? $('#lab') : current && id ? $$('article section').find((s) => s.id === id) : null
+    ['lab','studio','drivers'].includes(route) ? document.getElementById(route) : current && id ? $$('article section').find((s) => s.id === id) : null
   if (target) {
     target.tabIndex = -1
     target.focus({ preventScroll: true })
@@ -2210,8 +2624,8 @@ function navigate() {
   const anchor =
     slug === current?.slug
       ? $$('article section').find((s) => s.id === id)
-      : !current && slug === 'lab'
-        ? $('#lab')
+      : !current && ['lab','studio','drivers'].includes(slug)
+        ? document.getElementById(slug)
         : null
   if (!anchor) return render()
   const details = $('article details')
@@ -2228,6 +2642,8 @@ document.addEventListener('click', (e) => {
     e.preventDefault()
     navigate()
   }
+  const panel = e.target.closest('[data-panel]')
+  if (panel) openInfo(panel.dataset.panel)
   const copyBtn = e.target.closest('[data-copy]')
   if (copyBtn) copy(copyBtn)
 })
@@ -2237,7 +2653,7 @@ document.addEventListener('keydown', (e) => {
     closeMenus()
     trigger?.focus()
   }
-  if ((((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') || e.key === '/') && !dialog.open) {
+  if ((((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') || e.key === '/') && !dialog.open && !e.target.matches('input,select,textarea')) {
     e.preventDefault()
     openSearch()
   }
