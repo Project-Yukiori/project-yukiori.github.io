@@ -12,7 +12,15 @@
 node source/build.cjs --out=.
 ```
 
-在浏览器打开生成的 `index.html`。页面不依赖外部脚本、字体或分析服务。站内阅读、搜索、示例和许可全文均可离线使用。GitHub Pages 从 `main` 根目录发布。修改源码后请同时更新生成页。分享预览图 `yukiori.png` 来自英文首页。
+请通过本地静态 HTTP 服务打开仓库根目录。直接打开生成的 `index.html` 可以阅读手册，但文件协议无法载入角色演示模块。页面不依赖外部脚本、字体或分析服务。站内阅读、搜索、示例和许可全文均可离线使用。GitHub Pages 从 `main` 根目录发布。修改源码后请同时更新生成页。分享预览图 `yukiori.png` 来自英文首页。
+
+## [WebGL 角色演示](https://project-yukiori.github.io/#character)
+
+选择解压后的 PMX 模型文件夹，或同时选择模型与贴图。文件只在当前页面读取。进入手册、切换语言或卸载模型后需重新选取。未内置角色，贴图路径只匹配所选文件，缺失时显示提示。
+
+演示需要 WebGL 2 和浮点渲染目标。预览使用 Yukiori 的 WebGL 移植版，可对比基础光照、调整灯光和取景、预览单个顶点表情。部位由材质名推断。仅展示绑定姿态，未接入骨骼动画、物理、MME、球面贴图或自定义 Toon。单个 PMX 限 128 MiB、60 万顶点、512 个材质，贴图按预算缩放，透明合成最多四层。
+
+浏览器按需从本站加载 [stage](stage/) 内的模块。Three.js r180 来自 three@0.180.0 的 build/three.core.min.js 和 build/three.module.min.js，保留原 [MIT 许可](stage/THREE-LICENSE.txt)。
 
 ## 示例和品牌
 

@@ -1306,9 +1306,98 @@ article .textlink { margin-top:14px }
   .handle circle:first-child { r:22px }
   .paper {padding:16px}
 }
+
+#character {
+  width: var(--w);
+  margin: 5rem auto;
+}
+#character h2 {font-size:clamp(28px,3.4vw,46px);margin:12px 0;letter-spacing:-.035em}
+#character p {line-height:1.75;color:var(--soft);font-size:15px}
+#character [hidden] {display:none!important}
+.showcase {
+  display:grid;grid-template-columns:1.65fr minmax(345px,1fr);
+  margin:26px 0 18px;border:1px solid var(--line);border-radius:22px;
+  overflow:hidden;background:var(--raised);box-shadow:0 18px 48px var(--shadow)
+}
+.showcase .viewport {
+  position:relative;isolation:isolate;min-width:0;min-height:500px;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 72%,#346190,transparent 64%),
+    linear-gradient(145deg,#0e2345 10%,#162c55 50%,#272657);
+  color:#e4f6ff
+}
+.showcase .viewport::before {
+  content:"";position:absolute;inset:50% -45% -48%;
+  background:linear-gradient(#bfe7ff20 1px,transparent 1px),linear-gradient(90deg,#bfe7ff20 1px,transparent 1px);
+  background-size:48px 48px;transform:perspective(270px) rotateX(61deg);
+  mask-image:linear-gradient(transparent,#000 60%);pointer-events:none
+}
+.showcase.ready .viewport {background:radial-gradient(ellipse at 53% 51%,#c5f1ff,#7295c6 60%,#41587e)}
+.showcase.ready[data-sky="1"] .viewport {background:radial-gradient(ellipse at 32% 65%,#ffdcad,#da849b 57%,#6a5184)}
+.showcase.ready[data-sky="2"] .viewport {background:radial-gradient(ellipse at 58% 40%,#687dcb,#303b79 65%,#132045)}
+#screen,.backplate {position:absolute;inset:0}
+#screen {opacity:0;pointer-events:none}
+.ready #screen {opacity:1;pointer-events:auto}
+#screen canvas {display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#screen canvas:active {cursor:grabbing}
+#screen canvas:focus-visible {outline-offset:-4px}
+.backplate {display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:#c2ecff;cursor:pointer}
+.backplate:focus-visible {outline-offset:-4px}
+.ready .backplate {display:none}
+.backplate svg {width:clamp(140px,31%,225px);height:auto;filter:drop-shadow(0 0 10px #87d9ff80);transition:transform .25s}
+.backplate:hover svg {transform:scale(1.04)}
+.backplate strong {margin-top:12px;color:white;font-size:21px;font-weight:500}
+.backplate span {font-size:12px}
+.viewlabel,.viewtips {position:absolute;display:flex;align-items:center;gap:10px;left:16px;right:16px;pointer-events:none;font-size:12px}
+.viewlabel {top:16px}
+.viewtips {bottom:16px;justify-content:center;margin:auto;width:fit-content;max-width:90%;text-align:center}
+.viewlabel span:not(:empty),.viewtips {padding:6px 12px;background:#07172ac4;border-radius:18px;color:#f1faff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#stageStatus {flex:none;font-weight:600;letter-spacing:.05em}
+#stageStatus::before {content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#94aac7;margin-right:8px}
+.ready #stageStatus::before {background:#7bf6d2;box-shadow:0 0 10px #7bf6d277}
+.inspector {display:flex;flex-direction:column;min-width:0;gap:12px;padding:clamp(16px,2vw,26px)}
+.inspector button,.inspector select {
+  min-width:0;font:inherit;font-size:13px;line-height:1.35;text-align:center;
+  border:1px solid var(--line);border-radius:10px;background:var(--glass);
+  color:var(--ink);padding:9px 6px;justify-content:center;cursor:pointer
+}
+.inspector select {width:100%;background:var(--raised);text-align:left}
+.inspector button:enabled:hover {border-color:var(--blue)}
+.inspector .pick,.inspector .camrow,.inspector .strip,.switches {display:flex;align-items:stretch;gap:7px}
+.inspector .pick button,.inspector .camrow>.strip,.inspector .strip button {flex:1}
+#pickFolder {background:#b9e8ff;color:#0b2543;font-weight:600}
+#pickFolder:hover {background:#d9f7ff}
+#character .inspector .status {font-size:13px;color:var(--soft);overflow-wrap:anywhere}
+.inspector .status:empty {display:none}
+.inspector fieldset {
+  display:grid;grid-template-columns:minmax(0,1fr);gap:13px;min-width:0;
+  padding:16px 0 0;margin:0;border:0;border-top:1px solid var(--line)
+}
+.inspector fieldset:disabled {opacity:.61}
+.inspector :disabled {cursor:default}
+.inspector .strip {border-radius:10px;padding:3px;background:var(--code);gap:2px}
+.inspector .strip button {padding:6px 3px;background:none;border-color:transparent;color:var(--soft);border-radius:8px}
+.inspector .strip [aria-pressed=true] {color:var(--blue);background:var(--raised);border-color:var(--line)}
+.inspector .adjust {display:grid;grid-template-columns:5em 1fr 3.5em;align-items:center;gap:5px;color:var(--soft);font-size:13px}
+.inspector input {min-width:0;accent-color:var(--blue);margin:0}
+.inspector input[type=range] {width:100%;height:22px}
+.inspector output {text-align:right;color:var(--blue);font-variant-numeric:tabular-nums}
+.switches {justify-content:space-between;flex-wrap:wrap}
+.switches label {display:flex;gap:6px;align-items:center;color:var(--soft);font-size:13px;min-height:24px}
+#homePMX {display:flex;align-items:center;padding-inline:12px;gap:6px}
+#homePMX svg {width:16px;height:16px}
+#clearPMX {border:none;color:var(--blue)}
+#character .usage {display:block;margin:12px 0;color:var(--soft)}
+#character summary {cursor:pointer;color:var(--blue);font-size:14px}
+#character .usage p {margin-top:10px;font-size:14px}
+@media(max-width:880px) {
+  .showcase {grid-template-columns:minmax(0,1fr)}
+  .showcase .viewport {min-height:0;height:clamp(310px,64vw,440px)}
+  .inspector .pick button {min-height:44px}
+  .inspector fieldset {gap:15px}
+}
 </style></head>
 <body><header></header><main id="main" tabindex="-1"><noscript><h1>Yukiori · 雪织</h1><p>开源的虚拟角色与场景技术底座。请启用 JavaScript 查看交互演示。</p><p>Enable JavaScript to explore the interactive handbook. このサイトには JavaScript が必要です。</p></noscript></main><dialog></dialog>
-<script>'use strict';const licenseText="Mozilla Public License Version 2.0\n==================================\n\n1. Definitions\n--------------\n\n1.1. \"Contributor\"\n    means each individual or legal entity that creates, contributes to\n    the creation of, or owns Covered Software.\n\n1.2. \"Contributor Version\"\n    means the combination of the Contributions of others (if any) used\n    by a Contributor and that particular Contributor's Contribution.\n\n1.3. \"Contribution\"\n    means Covered Software of a particular Contributor.\n\n1.4. \"Covered Software\"\n    means Source Code Form to which the initial Contributor has attached\n    the notice in Exhibit A, the Executable Form of such Source Code\n    Form, and Modifications of such Source Code Form, in each case\n    including portions thereof.\n\n1.5. \"Incompatible With Secondary Licenses\"\n    means\n\n    (a) that the initial Contributor has attached the notice described\n        in Exhibit B to the Covered Software; or\n\n    (b) that the Covered Software was made available under the terms of\n        version 1.1 or earlier of the License, but not also under the\n        terms of a Secondary License.\n\n1.6. \"Executable Form\"\n    means any form of the work other than Source Code Form.\n\n1.7. \"Larger Work\"\n    means a work that combines Covered Software with other material, in\n    a separate file or files, that is not Covered Software.\n\n1.8. \"License\"\n    means this document.\n\n1.9. \"Licensable\"\n    means having the right to grant, to the maximum extent possible,\n    whether at the time of the initial grant or subsequently, any and\n    all of the rights conveyed by this License.\n\n1.10. \"Modifications\"\n    means any of the following:\n\n    (a) any file in Source Code Form that results from an addition to,\n        deletion from, or modification of the contents of Covered\n        Software; or\n\n    (b) any new file in Source Code Form that contains any Covered\n        Software.\n\n1.11. \"Patent Claims\" of a Contributor\n    means any patent claim(s), including without limitation, method,\n    process, and apparatus claims, in any patent Licensable by such\n    Contributor that would be infringed, but for the grant of the\n    License, by the making, using, selling, offering for sale, having\n    made, import, or transfer of either its Contributions or its\n    Contributor Version.\n\n1.12. \"Secondary License\"\n    means either the GNU General Public License, Version 2.0, the GNU\n    Lesser General Public License, Version 2.1, the GNU Affero General\n    Public License, Version 3.0, or any later versions of those\n    licenses.\n\n1.13. \"Source Code Form\"\n    means the form of the work preferred for making modifications.\n\n1.14. \"You\" (or \"Your\")\n    means an individual or a legal entity exercising rights under this\n    License. For legal entities, \"You\" includes any entity that\n    controls, is controlled by, or is under common control with You. For\n    purposes of this definition, \"control\" means (a) the power, direct\n    or indirect, to cause the direction or management of such entity,\n    whether by contract or otherwise, or (b) ownership of more than\n    fifty percent (50%) of the outstanding shares or beneficial\n    ownership of such entity.\n\n2. License Grants and Conditions\n--------------------------------\n\n2.1. Grants\n\nEach Contributor hereby grants You a world-wide, royalty-free,\nnon-exclusive license:\n\n(a) under intellectual property rights (other than patent or trademark)\n    Licensable by such Contributor to use, reproduce, make available,\n    modify, display, perform, distribute, and otherwise exploit its\n    Contributions, either on an unmodified basis, with Modifications, or\n    as part of a Larger Work; and\n\n(b) under Patent Claims of such Contributor to make, use, sell, offer\n    for sale, have made, import, and otherwise transfer either its\n    Contributions or its Contributor Version.\n\n2.2. Effective Date\n\nThe licenses granted in Section 2.1 with respect to any Contribution\nbecome effective for each Contribution on the date the Contributor first\ndistributes such Contribution.\n\n2.3. Limitations on Grant Scope\n\nThe licenses granted in this Section 2 are the only rights granted under\nthis License. No additional rights or licenses will be implied from the\ndistribution or licensing of Covered Software under this License.\nNotwithstanding Section 2.1(b) above, no patent license is granted by a\nContributor:\n\n(a) for any code that a Contributor has removed from Covered Software;\n    or\n\n(b) for infringements caused by: (i) Your and any other third party's\n    modifications of Covered Software, or (ii) the combination of its\n    Contributions with other software (except as part of its Contributor\n    Version); or\n\n(c) under Patent Claims infringed by Covered Software in the absence of\n    its Contributions.\n\nThis License does not grant any rights in the trademarks, service marks,\nor logos of any Contributor (except as may be necessary to comply with\nthe notice requirements in Section 3.4).\n\n2.4. Subsequent Licenses\n\nNo Contributor makes additional grants as a result of Your choice to\ndistribute the Covered Software under a subsequent version of this\nLicense (see Section 10.2) or under the terms of a Secondary License (if\npermitted under the terms of Section 3.3).\n\n2.5. Representation\n\nEach Contributor represents that the Contributor believes its\nContributions are its original creation(s) or it has sufficient rights\nto grant the rights to its Contributions conveyed by this License.\n\n2.6. Fair Use\n\nThis License is not intended to limit any rights You have under\napplicable copyright doctrines of fair use, fair dealing, or other\nequivalents.\n\n2.7. Conditions\n\nSections 3.1, 3.2, 3.3, and 3.4 are conditions of the licenses granted\nin Section 2.1.\n\n3. Responsibilities\n-------------------\n\n3.1. Distribution of Source Form\n\nAll distribution of Covered Software in Source Code Form, including any\nModifications that You create or to which You contribute, must be under\nthe terms of this License. You must inform recipients that the Source\nCode Form of the Covered Software is governed by the terms of this\nLicense, and how they can obtain a copy of this License. You may not\nattempt to alter or restrict the recipients' rights in the Source Code\nForm.\n\n3.2. Distribution of Executable Form\n\nIf You distribute Covered Software in Executable Form then:\n\n(a) such Covered Software must also be made available in Source Code\n    Form, as described in Section 3.1, and You must inform recipients of\n    the Executable Form how they can obtain a copy of such Source Code\n    Form by reasonable means in a timely manner, at a charge no more\n    than the cost of distribution to the recipient; and\n\n(b) You may distribute such Executable Form under the terms of this\n    License, or sublicense it under different terms, provided that the\n    license for the Executable Form does not attempt to limit or alter\n    the recipients' rights in the Source Code Form under this License.\n\n3.3. Distribution of a Larger Work\n\nYou may create and distribute a Larger Work under terms of Your choice,\nprovided that You also comply with the requirements of this License for\nthe Covered Software. If the Larger Work is a combination of Covered\nSoftware with a work governed by one or more Secondary Licenses, and the\nCovered Software is not Incompatible With Secondary Licenses, this\nLicense permits You to additionally distribute such Covered Software\nunder the terms of such Secondary License(s), so that the recipient of\nthe Larger Work may, at their option, further distribute the Covered\nSoftware under the terms of either this License or such Secondary\nLicense(s).\n\n3.4. Notices\n\nYou may not remove or alter the substance of any license notices\n(including copyright notices, patent notices, disclaimers of warranty,\nor limitations of liability) contained within the Source Code Form of\nthe Covered Software, except that You may alter any license notices to\nthe extent required to remedy known factual inaccuracies.\n\n3.5. Application of Additional Terms\n\nYou may choose to offer, and to charge a fee for, warranty, support,\nindemnity or liability obligations to one or more recipients of Covered\nSoftware. However, You may do so only on Your own behalf, and not on\nbehalf of any Contributor. You must make it absolutely clear that any\nsuch warranty, support, indemnity, or liability obligation is offered by\nYou alone, and You hereby agree to indemnify every Contributor for any\nliability incurred by such Contributor as a result of warranty, support,\nindemnity or liability terms You offer. You may include additional\ndisclaimers of warranty and limitations of liability specific to any\njurisdiction.\n\n4. Inability to Comply Due to Statute or Regulation\n---------------------------------------------------\n\nIf it is impossible for You to comply with any of the terms of this\nLicense with respect to some or all of the Covered Software due to\nstatute, judicial order, or regulation then You must: (a) comply with\nthe terms of this License to the maximum extent possible; and (b)\ndescribe the limitations and the code they affect. Such description must\nbe placed in a text file included with all distributions of the Covered\nSoftware under this License. Except to the extent prohibited by statute\nor regulation, such description must be sufficiently detailed for a\nrecipient of ordinary skill to be able to understand it.\n\n5. Termination\n--------------\n\n5.1. The rights granted under this License will terminate automatically\nif You fail to comply with any of its terms. However, if You become\ncompliant, then the rights granted under this License from a particular\nContributor are reinstated (a) provisionally, unless and until such\nContributor explicitly and finally terminates Your grants, and (b) on an\nongoing basis, if such Contributor fails to notify You of the\nnon-compliance by some reasonable means prior to 60 days after You have\ncome back into compliance. Moreover, Your grants from a particular\nContributor are reinstated on an ongoing basis if such Contributor\nnotifies You of the non-compliance by some reasonable means, this is the\nfirst time You have received notice of non-compliance with this License\nfrom such Contributor, and You become compliant prior to 30 days after\nYour receipt of the notice.\n\n5.2. If You initiate litigation against any entity by asserting a patent\ninfringement claim (excluding declaratory judgment actions,\ncounter-claims, and cross-claims) alleging that a Contributor Version\ndirectly or indirectly infringes any patent, then the rights granted to\nYou by any and all Contributors for the Covered Software under Section\n2.1 of this License shall terminate.\n\n5.3. In the event of termination under Sections 5.1 or 5.2 above, all\nend user license agreements (excluding distributors and resellers) which\nhave been validly granted by You or Your distributors under this License\nprior to termination shall survive termination.\n\n************************************************************************\n*                                                                      *\n*  6. Disclaimer of Warranty                                           *\n*  -------------------------                                           *\n*                                                                      *\n*  Covered Software is provided under this License on an \"as is\"       *\n*  basis, without warranty of any kind, either expressed, implied, or  *\n*  statutory, including, without limitation, warranties that the       *\n*  Covered Software is free of defects, merchantable, fit for a        *\n*  particular purpose or non-infringing. The entire risk as to the     *\n*  quality and performance of the Covered Software is with You.        *\n*  Should any Covered Software prove defective in any respect, You     *\n*  (not any Contributor) assume the cost of any necessary servicing,   *\n*  repair, or correction. This disclaimer of warranty constitutes an   *\n*  essential part of this License. No use of any Covered Software is   *\n*  authorized under this License except under this disclaimer.         *\n*                                                                      *\n************************************************************************\n\n************************************************************************\n*                                                                      *\n*  7. Limitation of Liability                                          *\n*  --------------------------                                          *\n*                                                                      *\n*  Under no circumstances and under no legal theory, whether tort      *\n*  (including negligence), contract, or otherwise, shall any           *\n*  Contributor, or anyone who distributes Covered Software as          *\n*  permitted above, be liable to You for any direct, indirect,         *\n*  special, incidental, or consequential damages of any character      *\n*  including, without limitation, damages for lost profits, loss of    *\n*  goodwill, work stoppage, computer failure or malfunction, or any    *\n*  and all other commercial damages or losses, even if such party      *\n*  shall have been informed of the possibility of such damages. This   *\n*  limitation of liability shall not apply to liability for death or   *\n*  personal injury resulting from such party's negligence to the       *\n*  extent applicable law prohibits such limitation. Some               *\n*  jurisdictions do not allow the exclusion or limitation of           *\n*  incidental or consequential damages, so this exclusion and          *\n*  limitation may not apply to You.                                    *\n*                                                                      *\n************************************************************************\n\n8. Litigation\n-------------\n\nAny litigation relating to this License may be brought only in the\ncourts of a jurisdiction where the defendant maintains its principal\nplace of business and such litigation shall be governed by laws of that\njurisdiction, without reference to its conflict-of-law provisions.\nNothing in this Section shall prevent a party's ability to bring\ncross-claims or counter-claims.\n\n9. Miscellaneous\n----------------\n\nThis License represents the complete agreement concerning the subject\nmatter hereof. If any provision of this License is held to be\nunenforceable, such provision shall be reformed only to the extent\nnecessary to make it enforceable. Any law or regulation which provides\nthat the language of a contract shall be construed against the drafter\nshall not be used to construe this License against a Contributor.\n\n10. Versions of the License\n---------------------------\n\n10.1. New Versions\n\nMozilla Foundation is the license steward. Except as provided in Section\n10.3, no one other than the license steward has the right to modify or\npublish new versions of this License. Each version will be given a\ndistinguishing version number.\n\n10.2. Effect of New Versions\n\nYou may distribute the Covered Software under the terms of the version\nof the License under which You originally received the Covered Software,\nor under the terms of any subsequent version published by the license\nsteward.\n\n10.3. Modified Versions\n\nIf you create software not governed by this License, and you want to\ncreate a new license for such software, you may create and use a\nmodified version of this License if you rename the license and remove\nany references to the name of the license steward (except to note that\nsuch modified license differs from this License).\n\n10.4. Distributing Source Code Form that is Incompatible With Secondary\nLicenses\n\nIf You choose to distribute Source Code Form that is Incompatible With\nSecondary Licenses under the terms of this version of the License, the\nnotice described in Exhibit B of this License must be attached.\n\nExhibit A - Source Code Form License Notice\n-------------------------------------------\n\n  This Source Code Form is subject to the terms of the Mozilla Public\n  License, v. 2.0. If a copy of the MPL was not distributed with this\n  file, You can obtain one at http://mozilla.org/MPL/2.0/.\n\nIf it is not possible or desirable to put the notice in a particular\nfile, then You may include the notice in a location (such as a LICENSE\nfile in a relevant directory) where a recipient would be likely to look\nfor such a notice.\n\nYou may add additional accurate notices of copyright ownership.\n\nExhibit B - \"Incompatible With Secondary Licenses\" Notice\n---------------------------------------------------------\n\n  This Source Code Form is \"Incompatible With Secondary Licenses\", as\n  defined by the Mozilla Public License, v. 2.0.\n",flake="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22448%22%20height%3D%22448%22%20viewBox%3D%220%200%20448%20448%22%20role%3D%22img%22%20aria-label%3D%22Yukiori%22%3E%0A%20%20%3Cpath%20id%3D%22silhouette%22%20fill%3D%22%23FFFFFF%22%20fill-rule%3D%22evenodd%22%20d%3D%22M224.25%2023.5%20L273.75%2060.5%20273.75%20140.5%20339.25%20104.5%20391%20133%20390%20190%20323.5%20229.75%20390.25%20269.5%20390.25%20327%20339%20356%20272.25%20319.25%20272.25%20391.25%20224.25%20424.5%20176.75%20391.25%20176.75%20319.75%20109%20356%2057.5%20327%2057.5%20269.5%20125.5%20229.75%2056.5%20190%2054.25%20133.25%20108.25%20104.5%20174.25%20140.5%20174.25%2060.5%20Z%20M224.25%20173.25%20L209.25%20205%20177%20200.75%20197.75%20229.75%20177%20257.5%20209.25%20253.75%20224.25%20287%20239.5%20253.25%20273.5%20257.5%20251.5%20229.75%20272.25%20200.25%20239.5%20204.5%20Z%22%2F%3E%0A%20%20%3Cpath%20id%3D%22plane-1%22%20fill%3D%22%23A0B3FC%22%20fill-rule%3D%22evenodd%22%20d%3D%22M224.25%2023.5%20L273.75%2060.5%20273.75%20140.5%20339.25%20104.5%20391%20133%20272.25%20200.25%20239.5%20204.5%20224.25%20173.25%20Z%22%2F%3E%0A%20%20%3Cpath%20id%3D%22plane-2%22%20fill%3D%22%23A0B3FC%22%20fill-rule%3D%22evenodd%22%20d%3D%22M54.25%20133.25%20L177%20200.75%20197.75%20229.75%20177%20257.5%2057.5%20327%2057.5%20269.5%20125.5%20229.75%2056.5%20190%20Z%22%2F%3E%0A%20%20%3Cpath%20id%3D%22plane-3%22%20fill%3D%22%23A0B3FC%22%20fill-rule%3D%22evenodd%22%20d%3D%22M224.25%20287%20L239.5%20253.25%20273.5%20257.5%20390.25%20327%20339%20356%20272.25%20319.25%20272.25%20391.25%20224.25%20424.5%20Z%22%2F%3E%0A%3C%2Fsvg%3E%0A",source={"sha":"a9d24182f86c6e6026fd446caa26a3c320928bb5","pack":"$workBase = Join-Path (Resolve-Path ..).Path \".dev-cache/sdk-runs\"\n$run = Join-Path $workBase ([guid]::NewGuid().ToString(\"N\"))\n$kit = Join-Path $run \"kit\"\n$env:ModernCacheRoot = Join-Path $run \"pack-cache\"\npython -B -X utf8 -S scripts/sdk/pack.py $kit --packages $packages\nif ($LASTEXITCODE -ne 0) { throw \"pack.py 失败，退出码 $LASTEXITCODE\" }","verify":"$run = Join-Path (Resolve-Path ..) ([guid]::NewGuid().ToString(\"N\"))\n$env:ModernCacheRoot = Join-Path $run \"cache\"\npython -B -X utf8 -S ./verify.py (Join-Path $run \"check\")","build":"$ErrorActionPreference = 'Stop'\n./scripts/dotnet.ps1 -DotNetArguments @('restore','Yukiori.slnx','--locked-mode')\nif ($LASTEXITCODE -ne 0) { throw \"锁定还原失败，退出码 $LASTEXITCODE\" }\n\n$packages = if ($env:ModernCacheRoot) {\n    Join-Path $env:ModernCacheRoot \"packages\"\n} else {\n    Join-Path (Resolve-Path ..).Path \".dev-cache/modern-dotnet/packages\"\n}\n$packages","prepare":"private CharacterAnimationController Prepare(Stream? vmd, double frame)\n{\n    using var pmx = new MemoryStream(model, writable: false);\n    var next = PmxCharacterLoader.Load(pmx, vmd);\n    try\n    {\n        next.SampleAt(frame);\n        return next;\n    }\n    catch\n    {\n        next.Dispose();\n        throw;\n    }\n}","swap":"public void Switch(Stream? vmd)\n{\n    var previous = Active;\n    active = Prepare(vmd, sourceFrame);\n    previous.Dispose();\n}","sample":"public void SampleAt(double frame)\n{\n    Active.SampleAt(frame);\n    sourceFrame = frame;\n}","tail":"using var host = Open(ClipA, 3.5);\nhost.Advance(1d / 60);\nCheckA(host.Current, 4);\nhost.Advance(.05);\nTrace(\"tail-A\", host.Current);\nCheckA(host.Current, 5.5);\nSwitchTo(host, ClipB);\nTrace(\"tail-A->B\", host.Current);\nCheckB(host.Current, 5.5);","modern":"using var motion = new MemoryStream(Fixtures.B());\nusing var actor = new CharacterHost(Fixtures.Pmx(), motion);\nusing var session = new D3D12FrameSession();\nvar first = session.Capture(Scene(actor.Current), Size, Size).Rgba;\nif (session.ModernV2Statistics is null || session.IsWarp)\n    throw new InvalidOperationException(\"Expected hardware Modern V2.\");\nactor.SampleAt(4);\nvar second = session.Capture(Scene(actor.Current), Size, Size).Rgba;","physics":"using var left = Ball.Create();\nusing var right = Ball.Create();\nvar down = Open(-225);\nvar up = Open(225);\nleft.EnablePhysicsAt(down, 0);\nright.EnablePhysicsAt(up, 0);","plugin":"var scan = await manager.RefreshAsync([root], CancellationToken.None);\nif (!scan.Succeeded) throw new InvalidOperationException(scan.Diagnostic);\nvar enabled = await manager.EnableAsync(id, CancellationToken.None);\nif (!enabled.Succeeded) throw new InvalidOperationException(enabled.Diagnostic);\nvar extension = manager.Extensions.GetExtensions<IPluginCommand>(capability).Single();","hello":"$name = 'Mda.HelloPlugin'\n$project = \"examples/$name/$name.csproj\"\n$properties = @()\ndotnet restore $project --locked-mode\nif ($LASTEXITCODE) { throw 'Restore failed' }\n$stage = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString('N'))\n$publish = Join-Path $stage 'out'\ndotnet publish $project --no-restore -c Release -o $publish @properties\nif ($LASTEXITCODE) { throw 'Publish failed' }\nif (Test-Path -LiteralPath (Join-Path $publish 'Yukiori.Plugins.Contracts.dll')) {\n    throw 'Remove the private contract reference and publish again'\n}\n$files = @(\n    Join-Path $publish 'mda-plugin.json'\n    Join-Path $publish \"$name.dll\"\n    Join-Path $publish \"$name.deps.json\"\n)\nGet-Item -LiteralPath $files -ErrorAction Stop\n$zip = Join-Path $stage \"$name.zip\"\nCompress-Archive -LiteralPath $files -DestinationPath $zip -ErrorAction Stop\n$zip","manifest":"{\n  \"schemaVersion\": 1,\n  \"id\": \"mda.hello\",\n  \"name\": \"示例插件\",\n  \"version\": \"1.0.0\",\n  \"entryAssembly\": \"Mda.HelloPlugin.dll\",\n  \"entryType\": \"Mda.HelloPlugin.HelloPlugin\",\n  \"apiVersion\": 3,\n  \"minimumHostVersion\": \"0.1.0\",\n  \"dependencies\": [],\n  \"capabilities\": [\"editor.commands\"]\n}"},brand="<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"brand\" viewBox=\"0 0 1576 448\" role=\"img\" aria-label=\"Yukiori\">\n  <path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M224.25 23.5 L273.75 60.5 273.75 140.5 339.25 104.5 391 133 390 190 323.5 229.75 390.25 269.5 390.25 327 339 356 272.25 319.25 272.25 391.25 224.25 424.5 176.75 391.25 176.75 319.75 109 356 57.5 327 57.5 269.5 125.5 229.75 56.5 190 54.25 133.25 108.25 104.5 174.25 140.5 174.25 60.5 Z M224.25 173.25 L209.25 205 177 200.75 197.75 229.75 177 257.5 209.25 253.75 224.25 287 239.5 253.25 273.5 257.5 251.5 229.75 272.25 200.25 239.5 204.5 Z\"/>\n  <path fill=\"#A0B3FC\" fill-rule=\"evenodd\" d=\"M224.25 23.5 L273.75 60.5 273.75 140.5 339.25 104.5 391 133 272.25 200.25 239.5 204.5 224.25 173.25 Z\"/>\n  <path fill=\"#A0B3FC\" fill-rule=\"evenodd\" d=\"M54.25 133.25 L177 200.75 197.75 229.75 177 257.5 57.5 327 57.5 269.5 125.5 229.75 56.5 190 Z\"/>\n  <path fill=\"#A0B3FC\" fill-rule=\"evenodd\" d=\"M224.25 287 L239.5 253.25 273.5 257.5 390.25 327 339 356 272.25 319.25 272.25 391.25 224.25 424.5 Z\"/>\n  <path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M480.25 112 L536.5 112 598.5 210 658.75 112 713.75 112 621.25 255 621.25 344.75 573.25 344.75 573.25 255 Z\"/>\n  <path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M700.25 178.25 L745 178.25 745 270.75 C745 295.5 758.75 309.25 779.75 309.25 C802.5 309.25 819 294.5 819 271 L819 178.25 862.25 178.25 862.25 344.75 819.5 344.75 819.5 322.5 C808 340 791.75 349.5 768.5 349.5 C724 349.5 700.25 322.25 700.25 279.25 Z\"/>\n  <path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M892 104 L937.25 104 937.25 241 1000.5 178.25 1057.5 178.25 982 252 1065 344.75 1007 344.75 947 276 937.25 284.5 937.25 344.75 892 344.75 Z\"/>\n  <path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M1079.75 178.25 L1123.25 178.25 1123.25 344.75 1079.75 344.75 Z M1102.25 103 C1117 103 1129 114.75 1129 129.75 C1129 145 1117.5 156.75 1102.25 156.75 C1087 156.75 1075.5 145 1075.5 129.75 C1075.5 114.75 1087.25 103 1102.25 103 Z\"/>\n  <path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M1238 173 C1290 173 1329.25 210 1329.25 261.5 C1329.25 313.25 1289.5 349.5 1238 349.5 C1186.5 349.5 1146.75 313 1146.75 261.5 C1146.75 210.5 1186.5 173 1238 173 Z M1238 212.5 C1212 212.5 1192.5 233.5 1192.5 261.25 C1192.5 289.75 1212.5 309.25 1238 309.25 C1264.75 309.25 1284.5 289.25 1284.5 261.25 C1284.5 233.25 1264 212.5 1238 212.5 Z\"/>\n  <path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M1355.75 178.25 L1399.5 178.25 1399.5 202.25 C1412 179.25 1434 169.5 1462.75 175.5 L1461.5 221.5 C1431 209.75 1400.25 220.25 1400.25 260 L1400.25 344.75 1355.75 344.75 Z\"/>\n  <path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M1488.75 178.25 L1533.25 178.25 1533.25 344.75 1488.75 344.75 Z M1511 103 C1526 103 1538 114.75 1538 129.75 C1538 145 1526 156.75 1511 156.75 C1495.75 156.75 1483.75 145 1483.75 129.75 C1483.75 114.75 1495.75 103 1511 103 Z\"/>\n</svg>\n",word="<svg viewBox=\"479 101 1061 250\" aria-hidden=\"true\"><path id=\"letter-Y\" fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M480.25 112 L536.5 112 598.5 210 658.75 112 713.75 112 621.25 255 621.25 344.75 573.25 344.75 573.25 255 Z\"/>\n  <path id=\"letter-u\" fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M700.25 178.25 L745 178.25 745 270.75 C745 295.5 758.75 309.25 779.75 309.25 C802.5 309.25 819 294.5 819 271 L819 178.25 862.25 178.25 862.25 344.75 819.5 344.75 819.5 322.5 C808 340 791.75 349.5 768.5 349.5 C724 349.5 700.25 322.25 700.25 279.25 Z\"/>\n  <path id=\"letter-k\" fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M892 104 L937.25 104 937.25 241 1000.5 178.25 1057.5 178.25 982 252 1065 344.75 1007 344.75 947 276 937.25 284.5 937.25 344.75 892 344.75 Z\"/>\n  <path id=\"letter-i\" fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M1079.75 178.25 L1123.25 178.25 1123.25 344.75 1079.75 344.75 Z M1102.25 103 C1117 103 1129 114.75 1129 129.75 C1129 145 1117.5 156.75 1102.25 156.75 C1087 156.75 1075.5 145 1075.5 129.75 C1075.5 114.75 1087.25 103 1102.25 103 Z\"/>\n  <path id=\"letter-o\" fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M1238 173 C1290 173 1329.25 210 1329.25 261.5 C1329.25 313.25 1289.5 349.5 1238 349.5 C1186.5 349.5 1146.75 313 1146.75 261.5 C1146.75 210.5 1186.5 173 1238 173 Z M1238 212.5 C1212 212.5 1192.5 233.5 1192.5 261.25 C1192.5 289.75 1212.5 309.25 1238 309.25 C1264.75 309.25 1284.5 289.25 1284.5 261.25 C1284.5 233.25 1264 212.5 1238 212.5 Z\"/>\n  <path id=\"letter-r\" fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M1355.75 178.25 L1399.5 178.25 1399.5 202.25 C1412 179.25 1434 169.5 1462.75 175.5 L1461.5 221.5 C1431 209.75 1400.25 220.25 1400.25 260 L1400.25 344.75 1355.75 344.75 Z\"/>\n  <path id=\"letter-i2\" fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M1488.75 178.25 L1533.25 178.25 1533.25 344.75 1488.75 344.75 Z M1511 103 C1526 103 1538 114.75 1538 129.75 C1538 145 1526 156.75 1511 156.75 C1495.75 156.75 1483.75 145 1483.75 129.75 C1483.75 114.75 1495.75 103 1511 103 Z\"/>\n</svg>";
+<script>'use strict';const threeLicense="The MIT License\n\nCopyright © 2010-2025 three.js authors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in\nall copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN\nTHE SOFTWARE.\n",licenseText="Mozilla Public License Version 2.0\n==================================\n\n1. Definitions\n--------------\n\n1.1. \"Contributor\"\n    means each individual or legal entity that creates, contributes to\n    the creation of, or owns Covered Software.\n\n1.2. \"Contributor Version\"\n    means the combination of the Contributions of others (if any) used\n    by a Contributor and that particular Contributor's Contribution.\n\n1.3. \"Contribution\"\n    means Covered Software of a particular Contributor.\n\n1.4. \"Covered Software\"\n    means Source Code Form to which the initial Contributor has attached\n    the notice in Exhibit A, the Executable Form of such Source Code\n    Form, and Modifications of such Source Code Form, in each case\n    including portions thereof.\n\n1.5. \"Incompatible With Secondary Licenses\"\n    means\n\n    (a) that the initial Contributor has attached the notice described\n        in Exhibit B to the Covered Software; or\n\n    (b) that the Covered Software was made available under the terms of\n        version 1.1 or earlier of the License, but not also under the\n        terms of a Secondary License.\n\n1.6. \"Executable Form\"\n    means any form of the work other than Source Code Form.\n\n1.7. \"Larger Work\"\n    means a work that combines Covered Software with other material, in\n    a separate file or files, that is not Covered Software.\n\n1.8. \"License\"\n    means this document.\n\n1.9. \"Licensable\"\n    means having the right to grant, to the maximum extent possible,\n    whether at the time of the initial grant or subsequently, any and\n    all of the rights conveyed by this License.\n\n1.10. \"Modifications\"\n    means any of the following:\n\n    (a) any file in Source Code Form that results from an addition to,\n        deletion from, or modification of the contents of Covered\n        Software; or\n\n    (b) any new file in Source Code Form that contains any Covered\n        Software.\n\n1.11. \"Patent Claims\" of a Contributor\n    means any patent claim(s), including without limitation, method,\n    process, and apparatus claims, in any patent Licensable by such\n    Contributor that would be infringed, but for the grant of the\n    License, by the making, using, selling, offering for sale, having\n    made, import, or transfer of either its Contributions or its\n    Contributor Version.\n\n1.12. \"Secondary License\"\n    means either the GNU General Public License, Version 2.0, the GNU\n    Lesser General Public License, Version 2.1, the GNU Affero General\n    Public License, Version 3.0, or any later versions of those\n    licenses.\n\n1.13. \"Source Code Form\"\n    means the form of the work preferred for making modifications.\n\n1.14. \"You\" (or \"Your\")\n    means an individual or a legal entity exercising rights under this\n    License. For legal entities, \"You\" includes any entity that\n    controls, is controlled by, or is under common control with You. For\n    purposes of this definition, \"control\" means (a) the power, direct\n    or indirect, to cause the direction or management of such entity,\n    whether by contract or otherwise, or (b) ownership of more than\n    fifty percent (50%) of the outstanding shares or beneficial\n    ownership of such entity.\n\n2. License Grants and Conditions\n--------------------------------\n\n2.1. Grants\n\nEach Contributor hereby grants You a world-wide, royalty-free,\nnon-exclusive license:\n\n(a) under intellectual property rights (other than patent or trademark)\n    Licensable by such Contributor to use, reproduce, make available,\n    modify, display, perform, distribute, and otherwise exploit its\n    Contributions, either on an unmodified basis, with Modifications, or\n    as part of a Larger Work; and\n\n(b) under Patent Claims of such Contributor to make, use, sell, offer\n    for sale, have made, import, and otherwise transfer either its\n    Contributions or its Contributor Version.\n\n2.2. Effective Date\n\nThe licenses granted in Section 2.1 with respect to any Contribution\nbecome effective for each Contribution on the date the Contributor first\ndistributes such Contribution.\n\n2.3. Limitations on Grant Scope\n\nThe licenses granted in this Section 2 are the only rights granted under\nthis License. No additional rights or licenses will be implied from the\ndistribution or licensing of Covered Software under this License.\nNotwithstanding Section 2.1(b) above, no patent license is granted by a\nContributor:\n\n(a) for any code that a Contributor has removed from Covered Software;\n    or\n\n(b) for infringements caused by: (i) Your and any other third party's\n    modifications of Covered Software, or (ii) the combination of its\n    Contributions with other software (except as part of its Contributor\n    Version); or\n\n(c) under Patent Claims infringed by Covered Software in the absence of\n    its Contributions.\n\nThis License does not grant any rights in the trademarks, service marks,\nor logos of any Contributor (except as may be necessary to comply with\nthe notice requirements in Section 3.4).\n\n2.4. Subsequent Licenses\n\nNo Contributor makes additional grants as a result of Your choice to\ndistribute the Covered Software under a subsequent version of this\nLicense (see Section 10.2) or under the terms of a Secondary License (if\npermitted under the terms of Section 3.3).\n\n2.5. Representation\n\nEach Contributor represents that the Contributor believes its\nContributions are its original creation(s) or it has sufficient rights\nto grant the rights to its Contributions conveyed by this License.\n\n2.6. Fair Use\n\nThis License is not intended to limit any rights You have under\napplicable copyright doctrines of fair use, fair dealing, or other\nequivalents.\n\n2.7. Conditions\n\nSections 3.1, 3.2, 3.3, and 3.4 are conditions of the licenses granted\nin Section 2.1.\n\n3. Responsibilities\n-------------------\n\n3.1. Distribution of Source Form\n\nAll distribution of Covered Software in Source Code Form, including any\nModifications that You create or to which You contribute, must be under\nthe terms of this License. You must inform recipients that the Source\nCode Form of the Covered Software is governed by the terms of this\nLicense, and how they can obtain a copy of this License. You may not\nattempt to alter or restrict the recipients' rights in the Source Code\nForm.\n\n3.2. Distribution of Executable Form\n\nIf You distribute Covered Software in Executable Form then:\n\n(a) such Covered Software must also be made available in Source Code\n    Form, as described in Section 3.1, and You must inform recipients of\n    the Executable Form how they can obtain a copy of such Source Code\n    Form by reasonable means in a timely manner, at a charge no more\n    than the cost of distribution to the recipient; and\n\n(b) You may distribute such Executable Form under the terms of this\n    License, or sublicense it under different terms, provided that the\n    license for the Executable Form does not attempt to limit or alter\n    the recipients' rights in the Source Code Form under this License.\n\n3.3. Distribution of a Larger Work\n\nYou may create and distribute a Larger Work under terms of Your choice,\nprovided that You also comply with the requirements of this License for\nthe Covered Software. If the Larger Work is a combination of Covered\nSoftware with a work governed by one or more Secondary Licenses, and the\nCovered Software is not Incompatible With Secondary Licenses, this\nLicense permits You to additionally distribute such Covered Software\nunder the terms of such Secondary License(s), so that the recipient of\nthe Larger Work may, at their option, further distribute the Covered\nSoftware under the terms of either this License or such Secondary\nLicense(s).\n\n3.4. Notices\n\nYou may not remove or alter the substance of any license notices\n(including copyright notices, patent notices, disclaimers of warranty,\nor limitations of liability) contained within the Source Code Form of\nthe Covered Software, except that You may alter any license notices to\nthe extent required to remedy known factual inaccuracies.\n\n3.5. Application of Additional Terms\n\nYou may choose to offer, and to charge a fee for, warranty, support,\nindemnity or liability obligations to one or more recipients of Covered\nSoftware. However, You may do so only on Your own behalf, and not on\nbehalf of any Contributor. You must make it absolutely clear that any\nsuch warranty, support, indemnity, or liability obligation is offered by\nYou alone, and You hereby agree to indemnify every Contributor for any\nliability incurred by such Contributor as a result of warranty, support,\nindemnity or liability terms You offer. You may include additional\ndisclaimers of warranty and limitations of liability specific to any\njurisdiction.\n\n4. Inability to Comply Due to Statute or Regulation\n---------------------------------------------------\n\nIf it is impossible for You to comply with any of the terms of this\nLicense with respect to some or all of the Covered Software due to\nstatute, judicial order, or regulation then You must: (a) comply with\nthe terms of this License to the maximum extent possible; and (b)\ndescribe the limitations and the code they affect. Such description must\nbe placed in a text file included with all distributions of the Covered\nSoftware under this License. Except to the extent prohibited by statute\nor regulation, such description must be sufficiently detailed for a\nrecipient of ordinary skill to be able to understand it.\n\n5. Termination\n--------------\n\n5.1. The rights granted under this License will terminate automatically\nif You fail to comply with any of its terms. However, if You become\ncompliant, then the rights granted under this License from a particular\nContributor are reinstated (a) provisionally, unless and until such\nContributor explicitly and finally terminates Your grants, and (b) on an\nongoing basis, if such Contributor fails to notify You of the\nnon-compliance by some reasonable means prior to 60 days after You have\ncome back into compliance. Moreover, Your grants from a particular\nContributor are reinstated on an ongoing basis if such Contributor\nnotifies You of the non-compliance by some reasonable means, this is the\nfirst time You have received notice of non-compliance with this License\nfrom such Contributor, and You become compliant prior to 30 days after\nYour receipt of the notice.\n\n5.2. If You initiate litigation against any entity by asserting a patent\ninfringement claim (excluding declaratory judgment actions,\ncounter-claims, and cross-claims) alleging that a Contributor Version\ndirectly or indirectly infringes any patent, then the rights granted to\nYou by any and all Contributors for the Covered Software under Section\n2.1 of this License shall terminate.\n\n5.3. In the event of termination under Sections 5.1 or 5.2 above, all\nend user license agreements (excluding distributors and resellers) which\nhave been validly granted by You or Your distributors under this License\nprior to termination shall survive termination.\n\n************************************************************************\n*                                                                      *\n*  6. Disclaimer of Warranty                                           *\n*  -------------------------                                           *\n*                                                                      *\n*  Covered Software is provided under this License on an \"as is\"       *\n*  basis, without warranty of any kind, either expressed, implied, or  *\n*  statutory, including, without limitation, warranties that the       *\n*  Covered Software is free of defects, merchantable, fit for a        *\n*  particular purpose or non-infringing. The entire risk as to the     *\n*  quality and performance of the Covered Software is with You.        *\n*  Should any Covered Software prove defective in any respect, You     *\n*  (not any Contributor) assume the cost of any necessary servicing,   *\n*  repair, or correction. This disclaimer of warranty constitutes an   *\n*  essential part of this License. No use of any Covered Software is   *\n*  authorized under this License except under this disclaimer.         *\n*                                                                      *\n************************************************************************\n\n************************************************************************\n*                                                                      *\n*  7. Limitation of Liability                                          *\n*  --------------------------                                          *\n*                                                                      *\n*  Under no circumstances and under no legal theory, whether tort      *\n*  (including negligence), contract, or otherwise, shall any           *\n*  Contributor, or anyone who distributes Covered Software as          *\n*  permitted above, be liable to You for any direct, indirect,         *\n*  special, incidental, or consequential damages of any character      *\n*  including, without limitation, damages for lost profits, loss of    *\n*  goodwill, work stoppage, computer failure or malfunction, or any    *\n*  and all other commercial damages or losses, even if such party      *\n*  shall have been informed of the possibility of such damages. This   *\n*  limitation of liability shall not apply to liability for death or   *\n*  personal injury resulting from such party's negligence to the       *\n*  extent applicable law prohibits such limitation. Some               *\n*  jurisdictions do not allow the exclusion or limitation of           *\n*  incidental or consequential damages, so this exclusion and          *\n*  limitation may not apply to You.                                    *\n*                                                                      *\n************************************************************************\n\n8. Litigation\n-------------\n\nAny litigation relating to this License may be brought only in the\ncourts of a jurisdiction where the defendant maintains its principal\nplace of business and such litigation shall be governed by laws of that\njurisdiction, without reference to its conflict-of-law provisions.\nNothing in this Section shall prevent a party's ability to bring\ncross-claims or counter-claims.\n\n9. Miscellaneous\n----------------\n\nThis License represents the complete agreement concerning the subject\nmatter hereof. If any provision of this License is held to be\nunenforceable, such provision shall be reformed only to the extent\nnecessary to make it enforceable. Any law or regulation which provides\nthat the language of a contract shall be construed against the drafter\nshall not be used to construe this License against a Contributor.\n\n10. Versions of the License\n---------------------------\n\n10.1. New Versions\n\nMozilla Foundation is the license steward. Except as provided in Section\n10.3, no one other than the license steward has the right to modify or\npublish new versions of this License. Each version will be given a\ndistinguishing version number.\n\n10.2. Effect of New Versions\n\nYou may distribute the Covered Software under the terms of the version\nof the License under which You originally received the Covered Software,\nor under the terms of any subsequent version published by the license\nsteward.\n\n10.3. Modified Versions\n\nIf you create software not governed by this License, and you want to\ncreate a new license for such software, you may create and use a\nmodified version of this License if you rename the license and remove\nany references to the name of the license steward (except to note that\nsuch modified license differs from this License).\n\n10.4. Distributing Source Code Form that is Incompatible With Secondary\nLicenses\n\nIf You choose to distribute Source Code Form that is Incompatible With\nSecondary Licenses under the terms of this version of the License, the\nnotice described in Exhibit B of this License must be attached.\n\nExhibit A - Source Code Form License Notice\n-------------------------------------------\n\n  This Source Code Form is subject to the terms of the Mozilla Public\n  License, v. 2.0. If a copy of the MPL was not distributed with this\n  file, You can obtain one at http://mozilla.org/MPL/2.0/.\n\nIf it is not possible or desirable to put the notice in a particular\nfile, then You may include the notice in a location (such as a LICENSE\nfile in a relevant directory) where a recipient would be likely to look\nfor such a notice.\n\nYou may add additional accurate notices of copyright ownership.\n\nExhibit B - \"Incompatible With Secondary Licenses\" Notice\n---------------------------------------------------------\n\n  This Source Code Form is \"Incompatible With Secondary Licenses\", as\n  defined by the Mozilla Public License, v. 2.0.\n",flake="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22448%22%20height%3D%22448%22%20viewBox%3D%220%200%20448%20448%22%20role%3D%22img%22%20aria-label%3D%22Yukiori%22%3E%0A%20%20%3Cpath%20id%3D%22silhouette%22%20fill%3D%22%23FFFFFF%22%20fill-rule%3D%22evenodd%22%20d%3D%22M224.25%2023.5%20L273.75%2060.5%20273.75%20140.5%20339.25%20104.5%20391%20133%20390%20190%20323.5%20229.75%20390.25%20269.5%20390.25%20327%20339%20356%20272.25%20319.25%20272.25%20391.25%20224.25%20424.5%20176.75%20391.25%20176.75%20319.75%20109%20356%2057.5%20327%2057.5%20269.5%20125.5%20229.75%2056.5%20190%2054.25%20133.25%20108.25%20104.5%20174.25%20140.5%20174.25%2060.5%20Z%20M224.25%20173.25%20L209.25%20205%20177%20200.75%20197.75%20229.75%20177%20257.5%20209.25%20253.75%20224.25%20287%20239.5%20253.25%20273.5%20257.5%20251.5%20229.75%20272.25%20200.25%20239.5%20204.5%20Z%22%2F%3E%0A%20%20%3Cpath%20id%3D%22plane-1%22%20fill%3D%22%23A0B3FC%22%20fill-rule%3D%22evenodd%22%20d%3D%22M224.25%2023.5%20L273.75%2060.5%20273.75%20140.5%20339.25%20104.5%20391%20133%20272.25%20200.25%20239.5%20204.5%20224.25%20173.25%20Z%22%2F%3E%0A%20%20%3Cpath%20id%3D%22plane-2%22%20fill%3D%22%23A0B3FC%22%20fill-rule%3D%22evenodd%22%20d%3D%22M54.25%20133.25%20L177%20200.75%20197.75%20229.75%20177%20257.5%2057.5%20327%2057.5%20269.5%20125.5%20229.75%2056.5%20190%20Z%22%2F%3E%0A%20%20%3Cpath%20id%3D%22plane-3%22%20fill%3D%22%23A0B3FC%22%20fill-rule%3D%22evenodd%22%20d%3D%22M224.25%20287%20L239.5%20253.25%20273.5%20257.5%20390.25%20327%20339%20356%20272.25%20319.25%20272.25%20391.25%20224.25%20424.5%20Z%22%2F%3E%0A%3C%2Fsvg%3E%0A",source={"sha":"a9d24182f86c6e6026fd446caa26a3c320928bb5","pack":"$workBase = Join-Path (Resolve-Path ..).Path \".dev-cache/sdk-runs\"\n$run = Join-Path $workBase ([guid]::NewGuid().ToString(\"N\"))\n$kit = Join-Path $run \"kit\"\n$env:ModernCacheRoot = Join-Path $run \"pack-cache\"\npython -B -X utf8 -S scripts/sdk/pack.py $kit --packages $packages\nif ($LASTEXITCODE -ne 0) { throw \"pack.py 失败，退出码 $LASTEXITCODE\" }","verify":"$run = Join-Path (Resolve-Path ..) ([guid]::NewGuid().ToString(\"N\"))\n$env:ModernCacheRoot = Join-Path $run \"cache\"\npython -B -X utf8 -S ./verify.py (Join-Path $run \"check\")","build":"$ErrorActionPreference = 'Stop'\n./scripts/dotnet.ps1 -DotNetArguments @('restore','Yukiori.slnx','--locked-mode')\nif ($LASTEXITCODE -ne 0) { throw \"锁定还原失败，退出码 $LASTEXITCODE\" }\n\n$packages = if ($env:ModernCacheRoot) {\n    Join-Path $env:ModernCacheRoot \"packages\"\n} else {\n    Join-Path (Resolve-Path ..).Path \".dev-cache/modern-dotnet/packages\"\n}\n$packages","prepare":"private CharacterAnimationController Prepare(Stream? vmd, double frame)\n{\n    using var pmx = new MemoryStream(model, writable: false);\n    var next = PmxCharacterLoader.Load(pmx, vmd);\n    try\n    {\n        next.SampleAt(frame);\n        return next;\n    }\n    catch\n    {\n        next.Dispose();\n        throw;\n    }\n}","swap":"public void Switch(Stream? vmd)\n{\n    var previous = Active;\n    active = Prepare(vmd, sourceFrame);\n    previous.Dispose();\n}","sample":"public void SampleAt(double frame)\n{\n    Active.SampleAt(frame);\n    sourceFrame = frame;\n}","tail":"using var host = Open(ClipA, 3.5);\nhost.Advance(1d / 60);\nCheckA(host.Current, 4);\nhost.Advance(.05);\nTrace(\"tail-A\", host.Current);\nCheckA(host.Current, 5.5);\nSwitchTo(host, ClipB);\nTrace(\"tail-A->B\", host.Current);\nCheckB(host.Current, 5.5);","modern":"using var motion = new MemoryStream(Fixtures.B());\nusing var actor = new CharacterHost(Fixtures.Pmx(), motion);\nusing var session = new D3D12FrameSession();\nvar first = session.Capture(Scene(actor.Current), Size, Size).Rgba;\nif (session.ModernV2Statistics is null || session.IsWarp)\n    throw new InvalidOperationException(\"Expected hardware Modern V2.\");\nactor.SampleAt(4);\nvar second = session.Capture(Scene(actor.Current), Size, Size).Rgba;","physics":"using var left = Ball.Create();\nusing var right = Ball.Create();\nvar down = Open(-225);\nvar up = Open(225);\nleft.EnablePhysicsAt(down, 0);\nright.EnablePhysicsAt(up, 0);","plugin":"var scan = await manager.RefreshAsync([root], CancellationToken.None);\nif (!scan.Succeeded) throw new InvalidOperationException(scan.Diagnostic);\nvar enabled = await manager.EnableAsync(id, CancellationToken.None);\nif (!enabled.Succeeded) throw new InvalidOperationException(enabled.Diagnostic);\nvar extension = manager.Extensions.GetExtensions<IPluginCommand>(capability).Single();","hello":"$name = 'Mda.HelloPlugin'\n$project = \"examples/$name/$name.csproj\"\n$properties = @()\ndotnet restore $project --locked-mode\nif ($LASTEXITCODE) { throw 'Restore failed' }\n$stage = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString('N'))\n$publish = Join-Path $stage 'out'\ndotnet publish $project --no-restore -c Release -o $publish @properties\nif ($LASTEXITCODE) { throw 'Publish failed' }\nif (Test-Path -LiteralPath (Join-Path $publish 'Yukiori.Plugins.Contracts.dll')) {\n    throw 'Remove the private contract reference and publish again'\n}\n$files = @(\n    Join-Path $publish 'mda-plugin.json'\n    Join-Path $publish \"$name.dll\"\n    Join-Path $publish \"$name.deps.json\"\n)\nGet-Item -LiteralPath $files -ErrorAction Stop\n$zip = Join-Path $stage \"$name.zip\"\nCompress-Archive -LiteralPath $files -DestinationPath $zip -ErrorAction Stop\n$zip","manifest":"{\n  \"schemaVersion\": 1,\n  \"id\": \"mda.hello\",\n  \"name\": \"示例插件\",\n  \"version\": \"1.0.0\",\n  \"entryAssembly\": \"Mda.HelloPlugin.dll\",\n  \"entryType\": \"Mda.HelloPlugin.HelloPlugin\",\n  \"apiVersion\": 3,\n  \"minimumHostVersion\": \"0.1.0\",\n  \"dependencies\": [],\n  \"capabilities\": [\"editor.commands\"]\n}"},brand="<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"brand\" viewBox=\"0 0 1576 448\" role=\"img\" aria-label=\"Yukiori\">\n  <path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M224.25 23.5 L273.75 60.5 273.75 140.5 339.25 104.5 391 133 390 190 323.5 229.75 390.25 269.5 390.25 327 339 356 272.25 319.25 272.25 391.25 224.25 424.5 176.75 391.25 176.75 319.75 109 356 57.5 327 57.5 269.5 125.5 229.75 56.5 190 54.25 133.25 108.25 104.5 174.25 140.5 174.25 60.5 Z M224.25 173.25 L209.25 205 177 200.75 197.75 229.75 177 257.5 209.25 253.75 224.25 287 239.5 253.25 273.5 257.5 251.5 229.75 272.25 200.25 239.5 204.5 Z\"/>\n  <path fill=\"#A0B3FC\" fill-rule=\"evenodd\" d=\"M224.25 23.5 L273.75 60.5 273.75 140.5 339.25 104.5 391 133 272.25 200.25 239.5 204.5 224.25 173.25 Z\"/>\n  <path fill=\"#A0B3FC\" fill-rule=\"evenodd\" d=\"M54.25 133.25 L177 200.75 197.75 229.75 177 257.5 57.5 327 57.5 269.5 125.5 229.75 56.5 190 Z\"/>\n  <path fill=\"#A0B3FC\" fill-rule=\"evenodd\" d=\"M224.25 287 L239.5 253.25 273.5 257.5 390.25 327 339 356 272.25 319.25 272.25 391.25 224.25 424.5 Z\"/>\n  <path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M480.25 112 L536.5 112 598.5 210 658.75 112 713.75 112 621.25 255 621.25 344.75 573.25 344.75 573.25 255 Z\"/>\n  <path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M700.25 178.25 L745 178.25 745 270.75 C745 295.5 758.75 309.25 779.75 309.25 C802.5 309.25 819 294.5 819 271 L819 178.25 862.25 178.25 862.25 344.75 819.5 344.75 819.5 322.5 C808 340 791.75 349.5 768.5 349.5 C724 349.5 700.25 322.25 700.25 279.25 Z\"/>\n  <path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M892 104 L937.25 104 937.25 241 1000.5 178.25 1057.5 178.25 982 252 1065 344.75 1007 344.75 947 276 937.25 284.5 937.25 344.75 892 344.75 Z\"/>\n  <path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M1079.75 178.25 L1123.25 178.25 1123.25 344.75 1079.75 344.75 Z M1102.25 103 C1117 103 1129 114.75 1129 129.75 C1129 145 1117.5 156.75 1102.25 156.75 C1087 156.75 1075.5 145 1075.5 129.75 C1075.5 114.75 1087.25 103 1102.25 103 Z\"/>\n  <path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M1238 173 C1290 173 1329.25 210 1329.25 261.5 C1329.25 313.25 1289.5 349.5 1238 349.5 C1186.5 349.5 1146.75 313 1146.75 261.5 C1146.75 210.5 1186.5 173 1238 173 Z M1238 212.5 C1212 212.5 1192.5 233.5 1192.5 261.25 C1192.5 289.75 1212.5 309.25 1238 309.25 C1264.75 309.25 1284.5 289.25 1284.5 261.25 C1284.5 233.25 1264 212.5 1238 212.5 Z\"/>\n  <path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M1355.75 178.25 L1399.5 178.25 1399.5 202.25 C1412 179.25 1434 169.5 1462.75 175.5 L1461.5 221.5 C1431 209.75 1400.25 220.25 1400.25 260 L1400.25 344.75 1355.75 344.75 Z\"/>\n  <path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M1488.75 178.25 L1533.25 178.25 1533.25 344.75 1488.75 344.75 Z M1511 103 C1526 103 1538 114.75 1538 129.75 C1538 145 1526 156.75 1511 156.75 C1495.75 156.75 1483.75 145 1483.75 129.75 C1483.75 114.75 1495.75 103 1511 103 Z\"/>\n</svg>\n",word="<svg viewBox=\"479 101 1061 250\" aria-hidden=\"true\"><path id=\"letter-Y\" fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M480.25 112 L536.5 112 598.5 210 658.75 112 713.75 112 621.25 255 621.25 344.75 573.25 344.75 573.25 255 Z\"/>\n  <path id=\"letter-u\" fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M700.25 178.25 L745 178.25 745 270.75 C745 295.5 758.75 309.25 779.75 309.25 C802.5 309.25 819 294.5 819 271 L819 178.25 862.25 178.25 862.25 344.75 819.5 344.75 819.5 322.5 C808 340 791.75 349.5 768.5 349.5 C724 349.5 700.25 322.25 700.25 279.25 Z\"/>\n  <path id=\"letter-k\" fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M892 104 L937.25 104 937.25 241 1000.5 178.25 1057.5 178.25 982 252 1065 344.75 1007 344.75 947 276 937.25 284.5 937.25 344.75 892 344.75 Z\"/>\n  <path id=\"letter-i\" fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M1079.75 178.25 L1123.25 178.25 1123.25 344.75 1079.75 344.75 Z M1102.25 103 C1117 103 1129 114.75 1129 129.75 C1129 145 1117.5 156.75 1102.25 156.75 C1087 156.75 1075.5 145 1075.5 129.75 C1075.5 114.75 1087.25 103 1102.25 103 Z\"/>\n  <path id=\"letter-o\" fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M1238 173 C1290 173 1329.25 210 1329.25 261.5 C1329.25 313.25 1289.5 349.5 1238 349.5 C1186.5 349.5 1146.75 313 1146.75 261.5 C1146.75 210.5 1186.5 173 1238 173 Z M1238 212.5 C1212 212.5 1192.5 233.5 1192.5 261.25 C1192.5 289.75 1212.5 309.25 1238 309.25 C1264.75 309.25 1284.5 289.25 1284.5 261.25 C1284.5 233.25 1264 212.5 1238 212.5 Z\"/>\n  <path id=\"letter-r\" fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M1355.75 178.25 L1399.5 178.25 1399.5 202.25 C1412 179.25 1434 169.5 1462.75 175.5 L1461.5 221.5 C1431 209.75 1400.25 220.25 1400.25 260 L1400.25 344.75 1355.75 344.75 Z\"/>\n  <path id=\"letter-i2\" fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M1488.75 178.25 L1533.25 178.25 1533.25 344.75 1488.75 344.75 Z M1511 103 C1526 103 1538 114.75 1538 129.75 C1538 145 1526 156.75 1511 156.75 C1495.75 156.75 1483.75 145 1483.75 129.75 C1483.75 114.75 1495.75 103 1511 103 Z\"/>\n</svg>";
 const languages = ['zh-CN', 'en', 'ja']
 let lang = 0
 const t = (...v) => v[lang]
@@ -2275,6 +2364,247 @@ function initWidgets(){
   form.oninput()
 }
 
+// Only UI and local file selection ship on the landing page. No model or remote URLs.
+function character(){
+  const chip=(group,labels)=>labels.map(([key,label],i)=>
+    `<button type="button" data-${group}="${key}" aria-pressed="${i===0}">${label}</button>`).join('')
+  const range=(id,label,lo,hi,value,unit)=>`<label class="adjust">
+    <span>${label}</span><input type="range" id="${id}" min="${lo}" max="${hi}" value="${value}"><output>${value}${unit}</output></label>`
+  const dir=t('选择模型文件夹','Choose model folder','フォルダー選択')
+  const files=t('选择 PMX 和贴图','Select PMX & textures','PMX と画像を選択')
+  const options=(label,buttons)=>`<div class="strip" role="group" aria-label="${label}">${buttons}</div>`
+  return `<section id="character">
+    <div class="eyebrow"><i></i> YUKIORI &nbsp; / &nbsp; WEBGL 2</div>
+    <h2>${t('把你的角色放进光里','Light your own character','あなたのモデルに光を')}</h2>
+    <p>${t('选择解压后的模型文件夹，保留原来的贴图目录。模型与贴图只在此标签页中读取，不会上传。','Choose the extracted model folder with its texture directories intact. Your files stay in this tab and are never uploaded.','展開したモデルのフォルダーを、画像の構成を保ったまま選択します。ファイルはこのタブ内で処理され、アップロードされません。')}</p>
+    <div class="showcase" data-sky="0">
+      <div class="viewport">
+        <div id="screen"></div>
+        <div class="backplate" role="button" tabindex="0">
+          <svg viewBox="0 0 240 170" aria-hidden="true" fill="none">
+            <path d="M120 6 193 44 193 124 120 164 47 124 47 44Z M47 44 120 83 193 44 M120 83V164" stroke="currentColor" stroke-opacity=".52"/>
+            <path d="M47 124 120 84 193 124 M120 6V84" stroke="currentColor" stroke-opacity=".55" stroke-dasharray="3 6"/>
+            <ellipse cx="120" cy="84" rx="111" ry="36" transform="rotate(-16 120 84)" stroke="currentColor" stroke-opacity=".66"/>
+            <circle cx="220" cy="43" r="3.2" fill="currentColor"/>
+            <path fill="#d5f5ff" fill-opacity=".08" d="M120 6 193 44 120 83 47 44Z"/>
+            <path fill="#90c3ff" fill-opacity=".09" d="M120 164V83L193 44V124Z"/>
+            <path stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M120 68V98 M105 83H135"/>
+          </svg>
+          <strong>${t('打开本地 PMX','Open a local PMX','手元の PMX を開く')}</strong>
+          <span>PMX 2.0 / 2.1　·　PNG / JPG / BMP / WebP</span>
+        </div>
+        <div class="viewlabel"><span id="stageStatus">${t('等待模型','No model','モデル未選択')}</span><span id="stageName"></span></div>
+        <div class="viewtips" hidden>${t('拖动旋转 · 方向键微调','Drag to orbit · Arrow keys to adjust','ドラッグで回転 · 矢印キーで微調整')}</div>
+      </div>
+      <div class="inspector">
+        <input hidden type="file" id="pmxFolder" webkitdirectory multiple>
+        <input hidden type="file" id="pmxFiles" multiple accept=".pmx,.png,.jpg,.jpeg,.bmp,.webp">
+        <div class="pick">
+          <button id="pickFolder">${dir}</button><button id="pickFiles">${files}</button>
+        </div>
+        <select id="pmxModel" hidden aria-label="PMX"></select>
+        <p class="status" aria-live="polite" id="modelMessage"></p>
+        <fieldset id="rigControls" disabled>
+          ${options(t('渲染','Rendering','描画'),chip('shade',[['yukiori','Yukiori'],['phong',t('基础光照','Basic lighting','基本照明')]]))}
+          ${options(t('灯光','Light','ライティング'),chip('tone',[[0,t('日光','Daylight','昼')],[1,t('落日','Sunset','夕暮れ')],[2,t('月夜','Moonlight','月夜')]]))}
+          ${range('azimuth',t('光向','Light','光の向き'),-180,180,-32,'°')}
+          ${range('sizePMX',t('缩放','Zoom','ズーム'),50,220,100,'%')}
+          ${range('liftPMX',t('高度','Height','高さ'),-60,60,0,'%')}
+          <div class="switches">${[['shadow',t('刘海投影','Bangs','前髪の影')],['ibl',t('环境反射','Reflections','環境反射')],['ink',t('描边','Outline','輪郭')]].map(([k,label])=>`<label><input type="checkbox" checked data-fx="${k}">${label}</label>`).join('')}</div>
+          <select id="morphPMX" aria-label="${t('顶点表情','Vertex morph','頂点モーフ')}"></select>
+          ${range('weightPMX',t('权重','Weight','強さ'),0,100,100,'%')}
+          <div class="camrow">
+            ${options(t('取景','Framing','構図'),chip('full',[[0,t('近景','Portrait','近景')],[1,t('全身','Full body','全身')]]))}
+            <button id="homePMX">${icon('reset')} ${t('重置','Reset','リセット')}</button>
+          </div>
+        </fieldset>
+        <button id="clearPMX" hidden>${t('卸载模型并释放资源','Unload model','モデルを解放')}</button>
+      </div>
+    </div>
+    <details class="usage"><summary>${t('支持范围与使用说明','Compatibility and controls','対応範囲と操作')}</summary>
+    <p>${t('需要 WebGL 2 和浮点渲染目标。单个 PMX 上限 128 MiB、60 万顶点、512 个材质。选择文件时请同时选中贴图，重名贴图请改选文件夹。目录选择器可能显示“上传”，本页不发送文件。','Requires WebGL 2 and floating-point render targets. Limit per PMX is 128 MiB, 600,000 vertices and 512 materials. Include textures when selecting files. Use a folder for duplicate filenames. The browser may say “upload” when granting local access. This page sends no files.','WebGL 2 と浮動小数点レンダーターゲットが必要です。PMX は 128 MiB、60 万頂点、512 材質まで。画像も一緒に選択し、同名画像にはフォルダーを使います。選択時に「アップロード」と出ても、このページはファイルを送信しません。')}</p>
+    <p>${t('预览绑定姿态和单个顶点表情。按材质名推断部位，展示基础贴图、刘海投影、环境反射及屏幕空间效果。贴图按预算缩放，透明最多合成四层。暂不处理球面贴图、专用 Toon、组合表情、骨骼动画、物理或 MME。','Preview the bind pose and one vertex morph. Names guide shading, fringe shadows and reflections. Textures are resized to a budget. Transparency uses up to four layers. Sphere maps, custom toon ramps, group morphs, skeletal motion, physics and MME are not evaluated.','初期ポーズと単一の頂点モーフを表示します。材質名から部位を推定し、前髪の影や環境反射を描きます。画像は縮小される場合があり、半透明は最大4層です。スフィア、独自 Toon、グループモーフ、ボーンアニメーション、物理、MME は非対応です。')}</p>
+    </details>
+    <div class="studioLinks"><a href="#studio">${t('试试运动曲线','Try motion curves','補間曲線を試す')} ${icon('arrow')}</a><a href="#animate">${t('在 MDA 里制作动画','Animate in MDA','MDA で動画制作')} ${icon('arrow')}</a></div>
+  </section>`
+}
+
+function initCharacter(){
+  const controls=$('#rigControls'), chooser=$('#pmxModel')
+  const screen=$('#screen'), box=$('.showcase'), msg=$('#modelMessage'), morph=$('#morphPMX')
+  const defaults=()=>({yaw:0,pitch:0,light:-32,zoom:1,lift:0,tone:0,mode:'yukiori',
+    shadow:true,ink:true,ibl:true,full:false,weight:1,morph:-1})
+  let current=null, asset=null, state=defaults(), frame=0, pointer=null, files=[], models=[]
+  const waiting=t('等待模型','No model','モデル未選択')
+  const errors={
+    webgl:t('请使用支持 WebGL 2 和浮点渲染的浏览器。','WebGL 2 with float rendering is required.','浮動小数点描画対応の WebGL 2 が必要です。'),
+    size:t('模型过大，请换一个较小的 PMX。','Try a smaller PMX.','小さな PMX を選択してください。'),
+    invalid:t('无法读取此 PMX，请检查版本和文件完整性。','Cannot read this PMX. Check the file and version.','PMX のバージョンとファイルを確認してください。'),
+    offline:t('请在官网使用交互预览，本地文件模式无法加载 WebGL 模块。','Open the live site to load the WebGL modules.','WebGL モジュールは公式サイトで読み込めます。')
+  }
+  const chooseMorph=t('选择顶点表情','Choose vertex morph','頂点モーフを選択')
+  morph.add(new Option(chooseMorph,'-1'))
+  function release(){
+    const previous=current
+    current=null
+    previous?.abort()
+    cancelAnimationFrame(frame)
+    frame=0
+    pointer=null
+    asset?.dispose()
+    asset=null
+    screen.replaceChildren()
+    controls.disabled=true
+    morph.replaceChildren(new Option(chooseMorph,'-1'))
+    $('.viewtips').hidden=true
+    box.classList.remove('ready')
+    box.dataset.sky='0'
+    $('#stageStatus').textContent=waiting
+    $('#stageName').textContent=''
+    msg.textContent=''
+  }
+  function clear(){
+    release()
+    files=[];models=[]
+    chooser.replaceChildren()
+    chooser.hidden=$('#clearPMX').hidden=true
+    $('#pmxFiles').value=$('#pmxFolder').value=''
+  }
+  function reject(error){
+    release()
+    msg.textContent=errors[error.message]||t('渲染未完成，请重新选择文件或检查图形加速。','Rendering failed. Reselect the files or check graphics acceleration.','描画できません。再選択するかグラフィック設定を確認してください。')
+  }
+  function draw(){
+    if(!asset||frame)return
+    frame=requestAnimationFrame(()=>{
+      frame=0
+      try{asset.draw(state)}catch(e){reject(e)}
+    })
+  }
+  const observer=new ResizeObserver(draw)
+  observer.observe(screen)
+  const sliders=[
+    ['azimuth','light',1,'°'],['sizePMX','zoom',100,'%'],
+    ['liftPMX','lift',100,'%'],['weightPMX','weight',100,'%']
+  ]
+  function sync(redraw=true){
+    for(const [id,key,ratio,unit] of sliders){
+      const el=$('#'+id)
+      el.value=Math.round(state[key]*ratio)
+      el.nextElementSibling.textContent=el.value+unit
+    }
+    $('#weightPMX').disabled=state.morph<0
+    morph.value=String(state.morph)
+    $$('[data-tone]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.tone===state.tone))
+    $$('[data-full]').forEach(b=>b.setAttribute('aria-pressed',Boolean(+b.dataset.full)===state.full))
+    $$('[data-shade]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.shade===state.mode))
+    $$('[data-fx]').forEach(el=>{
+      el.disabled=state.mode!=='yukiori'
+      el.checked=!el.disabled&&state[el.dataset.fx]
+    })
+    box.dataset.sky=state.tone
+    $('#stageStatus').textContent=state.mode==='yukiori'?'YUKIORI  /  WEBGL 2':'PHONG  /  WEBGL 2'
+    if(redraw)draw()
+  }
+  for(const [id,key,ratio] of sliders){
+    const el=$('#'+id)
+    el.oninput=()=>{state[key]=+el.value/ratio;sync()}
+  }
+  $$('[data-fx]').forEach(b=>b.onchange=()=>{state[b.dataset.fx]=b.checked;sync()})
+  $$('[data-shade]').forEach(b=>b.onclick=()=>{state.mode=b.dataset.shade;sync()})
+  $$('[data-tone]').forEach(b=>b.onclick=()=>{state.tone=+b.dataset.tone;sync()})
+  $$('[data-full]').forEach(b=>b.onclick=()=>{
+    state.full=!!+b.dataset.full
+    state.lift=0;state.zoom=1;sync()
+  })
+  $('#homePMX').onclick=()=>{state=defaults();sync()}
+  morph.onchange=()=>{state.morph=+morph.value;sync()}
+  function orbit(dx,dy){
+    state.yaw=(state.yaw-dx)%(Math.PI*2)
+    state.pitch=clamp(state.pitch+dy,-1.23,1.23)
+    draw()
+  }
+  function attach(canvas){
+    canvas.tabIndex=0
+    canvas.setAttribute('aria-label',t('角色视口，方向键旋转','Character viewport. Arrow keys to orbit.','キャラクター表示、矢印キーで回転'))
+    canvas.onpointerdown=e=>{
+      if(!e.isPrimary)return
+      pointer=e
+      canvas.setPointerCapture(e.pointerId)
+    }
+    canvas.onpointermove=e=>{
+      if(!pointer||pointer.pointerId!==e.pointerId)return
+      orbit((e.clientX-pointer.clientX)*5/canvas.clientWidth,(e.clientY-pointer.clientY)*3/canvas.clientHeight)
+      pointer=e
+    }
+    canvas.onlostpointercapture=()=>{pointer=null}
+    canvas.onkeydown=e=>{
+      const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key]
+      if(delta){e.preventDefault();orbit(delta[0]*.09,delta[1]*.07)}
+    }
+  }
+  async function load(){
+    release()
+    const token=current=new AbortController()
+    const file=models[+chooser.value]
+    const canvas=document.createElement('canvas')
+    screen.replaceChildren(canvas)
+    msg.textContent=t('正在本地读取模型和贴图…','Reading local files…','ローカルで読み込み中…')
+    $('#clearPMX').hidden=false
+    canvas.addEventListener('webglcontextlost',()=>{if(token===current)reject(Error('webgl'))},{once:true})
+    try{
+      if(location.protocol==='file:')throw Error('offline')
+      const mod=await import('./stage/viewer.js')
+      if(token!==current)return
+      const next=await mod.mount(canvas,file,files,token.signal)
+      if(token!==current){next.dispose();return}
+      asset=next
+      state=defaults()
+      asset.draw(state)
+      attach(canvas)
+      controls.disabled=false
+      morph.replaceChildren(new Option(asset.names.length?chooseMorph:t('无顶点表情','No vertex morphs','頂点モーフなし'),'-1'))
+      asset.names.forEach((name,i)=>morph.add(new Option(name,String(i))))
+      morph.disabled=!asset.names.length
+      box.classList.add('ready')
+      $('.viewtips').hidden=false
+      $('#stageName').textContent=asset.title
+      const n=asset.missing.length
+      msg.textContent=t('已载入贴图 ','Textures loaded · ','読み込んだ画像 ')+asset.textures+
+        (n?' · '+t('未能加载 ','Unavailable ','未読込 ')+n+' · '+asset.missing.slice(0,2).map(f=>f.split(/[\\/]/).pop().slice(0,65)).join(', '):'')
+      sync(false)
+    }catch(e){if(token===current)reject(e)}
+  }
+  function select(e){
+    const picked=Array.from(e.target.files)
+    e.target.value=''
+    if(!picked.length)return
+    clear()
+    files=picked.filter(f=>/\.(pmx|png|bmp|webp|jpe?g)$/i.test(f.name))
+    models=files.filter(f=>/\.pmx$/i.test(f.name))
+    if(!models.length){
+      files=[]
+      msg.textContent=t('没有找到 PMX，请先解压模型。','No PMX found. Extract the model first.','PMX がありません。先に展開してください。')
+      return
+    }
+    models.forEach((f,i)=>chooser.add(new Option(f.webkitRelativePath||f.name,String(i))))
+    chooser.hidden=models.length<2
+    load()
+  }
+  chooser.onchange=load
+  $('#pmxFiles').onchange=$('#pmxFolder').onchange=select
+  $('#pickFolder').hidden=!('webkitdirectory' in $('#pmxFolder'))
+  const opener=$('.backplate')
+  opener.onclick=()=>$('#pmxFiles').click()
+  opener.onkeydown=e=>{
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();opener.click()}
+  }
+  $('#pickFolder').onclick=()=>$('#pmxFolder').click()
+  $('#pickFiles').onclick=()=>$('#pmxFiles').click()
+  $('#clearPMX').onclick=clear
+  return ()=>{observer.disconnect();clear()}
+}
+
 const $ = (s) => document.querySelector(s),
   $$ = (s) => [...document.querySelectorAll(s)]
 const root = document.documentElement,
@@ -2327,14 +2657,14 @@ function header() {
     ? t('深海蓝', 'Deep ocean', '深海ブルー')
     : t('冰雪白', 'Snow white', '雪のホワイト')
   const links = `<a href="#animate" class="${current && !['api', 'backends'].includes(current.slug) ? 'on' : ''}">${docs()}</a>
-     <a href="#api" class="${['api', 'backends'].includes(current?.slug) ? 'on' : ''}">API</a><a href="#studio">${demo()}</a>`
+     <a href="#api" class="${['api', 'backends'].includes(current?.slug) ? 'on' : ''}">API</a><a href="#character">${demo()}</a>`
   $('header').innerHTML = `<a href="#home" aria-label="Yukiori">${brand}</a><nav>${links}</nav>
     <button id="find" aria-label="${search()}">${icon('search')}<span>${search()}</span><kbd>Ctrl K</kbd></button>
     <div class="pop"><button id="language" aria-label="Language" aria-expanded="false">${icon('globe')}<span>${t('中文', 'EN', '日本語')}</span>${icon('more')}</button>
     <div class="popup" hidden>${['简体中文', 'English', '日本語'].map((l, i) => `<button lang="${languages[i]}" data-lang="${i}" class="${i === lang ? 'on' : ''}">${l}</button>`).join('')}</div></div>
     <button id="theme" aria-label="${flip}" title="${flip}">${icon(light ? 'moon' : 'sun')}</button>
     <div class="pop small"><button id="menu" aria-label="${docs()}" aria-expanded="false">${icon('menu')}</button>
-    <div class="popup" hidden><a href="#home">Yukiori</a>${indexLinks()}<a href="#studio">${demo()}</a>${about()}</div></div>`
+    <div class="popup" hidden><a href="#home">Yukiori</a>${indexLinks()}<a href="#character">${demo()}</a>${about()}</div></div>`
   $('#theme').onclick = () => {
     root.dataset.theme = light ? 'dark' : 'light'
     pref('theme', theme())
@@ -2383,7 +2713,7 @@ function home() {
         <h1 aria-label="Yukiori">${word}</h1>
         <p class="motto">Bring Virtual Characters to Life.</p>
         <p class="lead">${t('在 MDA 里编排动作，用 .NET 驱动实时交互。两种方式共用 Yukiori 的动画、物理与渲染能力。','Animate characters in MDA or respond to live input in .NET. Both share Yukiori’s animation, physics and rendering systems.','MDA で動きを作り、.NET でリアルタイムに操作。どちらも Yukiori のアニメーション、物理、描画を活用できます。')}</p>
-        <div class="actions"><a class="primary" href="#start">${enter()} ${icon('arrow')}</a><a href="#studio">${icon('play')}${t('试试动画','Try motion','動かしてみる')}</a></div>
+        <div class="actions"><a class="primary" href="#start">${enter()} ${icon('arrow')}</a><a href="#character">${icon('play')}${t('角色演示','Try a PMX','モデル体験')}</a></div>
       </div>
       <div class="orb" aria-hidden="true">
         <div class="halo"></div>
@@ -2400,7 +2730,7 @@ function home() {
     </div>
     <div class="under"><a href="#studio">${icon('down')} ${t('探索交互演示', 'Explore the playground', 'デモを体験')}</a>
       <span></span>${creatorLink()}</div>
-  </section>${studio()}${lab()}${overview()}`
+  </section>${character()}${studio()}${lab()}${overview()}`
 }
 function indexLinks() {
   return pages
@@ -2459,7 +2789,7 @@ function openInfo(panel) {
   dialog.className='info'
   dialog.setAttribute('aria-label',name)
   dialog.innerHTML=`<div class="query"><b>${name}</b><button>Esc</button></div>
-    <div class="paper">${license ? '<pre>'+esc(licenseText)+'</pre>' :
+    <div class="paper">${license ? '<pre>'+esc(licenseText)+'<br>Three.js · MIT<br>'+esc(threeLicense)+'</pre>' :
      `<h2>Yukiori · 雪织</h2><p>${t('Yukiori 提供角色与场景运行时，MikuDance Advance 是建立在它之上的动画创作工具。','Yukiori provides a runtime for characters and scenes. MikuDance Advance is the animation editor built on top of it.','Yukiori はキャラクターとシーンのランタイムです。その上に構築したアニメーション制作ツールが MikuDance Advance です。')}</p>
      <p>${t('本站依据以下 MDA 源码版本编写，演示使用浏览器计算。','This guide follows the MDA revision below. The demos run in your browser.','このガイドは下記の MDA コミットに基づきます。デモはブラウザー上で計算されます。')}</p>
      <code>${source.sha}</code><p>GitHub · Project-Yukiori</p><p>Copyright © 2026 luochen Yukitsune</p>
@@ -2493,6 +2823,7 @@ function openSearch() {
     })),
   )
   data.push(...[
+    ['character',t('PMX 角色预览','Preview a PMX','PMX モデル表示'),'WebGL 2'],
     ['studio',t('运动曲线','Easing curves','補間曲線'),'cubic-bezier'],
     ['lab',t('同帧切换动作','Switch clips','モーション切替'),'VMD H03'],
     ['drivers',t('时间轴与实时驱动','Timeline and real time','タイムラインとリアルタイム'),'Advance SampleAt']
@@ -2583,7 +2914,10 @@ function bindHome() {
     stopStudio()
   }
 }
+let releaseCharacter = () => {}
 function render() {
+  releaseCharacter()
+  releaseCharacter = () => {}
   cleanup()
   const [route, id] = location.hash.slice(1).split('/')
   root.lang = languages[lang]
@@ -2597,6 +2931,7 @@ function render() {
   main.focus({ preventScroll: true })
   if (!current) {
     bindHome()
+    releaseCharacter = initCharacter()
     window.onscroll = null
   } else {
     initWidgets()
@@ -2611,7 +2946,7 @@ function render() {
     }
   }
   const target =
-    ['lab','studio','drivers'].includes(route) ? document.getElementById(route) : current && id ? $$('article section').find((s) => s.id === id) : null
+    ['character','lab','studio','drivers'].includes(route) ? document.getElementById(route) : current && id ? $$('article section').find((s) => s.id === id) : null
   if (target) {
     target.tabIndex = -1
     target.focus({ preventScroll: true })
@@ -2624,7 +2959,7 @@ function navigate() {
   const anchor =
     slug === current?.slug
       ? $$('article section').find((s) => s.id === id)
-      : !current && ['lab','studio','drivers'].includes(slug)
+      : !current && ['character','lab','studio','drivers'].includes(slug)
         ? document.getElementById(slug)
         : null
   if (!anchor) return render()
