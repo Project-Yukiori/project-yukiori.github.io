@@ -50,14 +50,14 @@ function header() {
     ? t('深海蓝', 'Deep ocean', '深海ブルー')
     : t('冰雪白', 'Snow white', '雪のホワイト')
   const links = `<a href="#animate" class="${current && !['api', 'backends'].includes(current.slug) ? 'on' : ''}">${docs()}</a>
-     <a href="#api" class="${['api', 'backends'].includes(current?.slug) ? 'on' : ''}">API</a><a href="#studio">${demo()}</a>`
+     <a href="#api" class="${['api', 'backends'].includes(current?.slug) ? 'on' : ''}">API</a><a href="#character">${demo()}</a>`
   $('header').innerHTML = `<a href="#home" aria-label="Yukiori">${brand}</a><nav>${links}</nav>
     <button id="find" aria-label="${search()}">${icon('search')}<span>${search()}</span><kbd>Ctrl K</kbd></button>
     <div class="pop"><button id="language" aria-label="Language" aria-expanded="false">${icon('globe')}<span>${t('中文', 'EN', '日本語')}</span>${icon('more')}</button>
     <div class="popup" hidden>${['简体中文', 'English', '日本語'].map((l, i) => `<button lang="${languages[i]}" data-lang="${i}" class="${i === lang ? 'on' : ''}">${l}</button>`).join('')}</div></div>
     <button id="theme" aria-label="${flip}" title="${flip}">${icon(light ? 'moon' : 'sun')}</button>
     <div class="pop small"><button id="menu" aria-label="${docs()}" aria-expanded="false">${icon('menu')}</button>
-    <div class="popup" hidden><a href="#home">Yukiori</a>${indexLinks()}<a href="#studio">${demo()}</a>${about()}</div></div>`
+    <div class="popup" hidden><a href="#home">Yukiori</a>${indexLinks()}<a href="#character">${demo()}</a>${about()}</div></div>`
   $('#theme').onclick = () => {
     root.dataset.theme = light ? 'dark' : 'light'
     pref('theme', theme())
@@ -106,7 +106,7 @@ function home() {
         <h1 aria-label="Yukiori">${word}</h1>
         <p class="motto">Bring Virtual Characters to Life.</p>
         <p class="lead">${t('在 MDA 里编排动作，用 .NET 驱动实时交互。两种方式共用 Yukiori 的动画、物理与渲染能力。','Animate characters in MDA or respond to live input in .NET. Both share Yukiori’s animation, physics and rendering systems.','MDA で動きを作り、.NET でリアルタイムに操作。どちらも Yukiori のアニメーション、物理、描画を活用できます。')}</p>
-        <div class="actions"><a class="primary" href="#start">${enter()} ${icon('arrow')}</a><a href="#studio">${icon('play')}${t('试试动画','Try motion','動かしてみる')}</a></div>
+        <div class="actions"><a class="primary" href="#start">${enter()} ${icon('arrow')}</a><a href="#character">${icon('play')}${t('角色演示','Try a PMX','モデル体験')}</a></div>
       </div>
       <div class="orb" aria-hidden="true">
         <div class="halo"></div>
@@ -123,7 +123,7 @@ function home() {
     </div>
     <div class="under"><a href="#studio">${icon('down')} ${t('探索交互演示', 'Explore the playground', 'デモを体験')}</a>
       <span></span>${creatorLink()}</div>
-  </section>${studio()}${lab()}${overview()}`
+  </section>${character()}${studio()}${lab()}${overview()}`
 }
 function indexLinks() {
   return pages
@@ -182,7 +182,7 @@ function openInfo(panel) {
   dialog.className='info'
   dialog.setAttribute('aria-label',name)
   dialog.innerHTML=`<div class="query"><b>${name}</b><button>Esc</button></div>
-    <div class="paper">${license ? '<pre>'+esc(licenseText)+'</pre>' :
+    <div class="paper">${license ? '<pre>'+esc(licenseText)+'<br>Three.js · MIT<br>'+esc(threeLicense)+'</pre>' :
      `<h2>Yukiori · 雪织</h2><p>${t('Yukiori 提供角色与场景运行时，MikuDance Advance 是建立在它之上的动画创作工具。','Yukiori provides a runtime for characters and scenes. MikuDance Advance is the animation editor built on top of it.','Yukiori はキャラクターとシーンのランタイムです。その上に構築したアニメーション制作ツールが MikuDance Advance です。')}</p>
      <p>${t('本站依据以下 MDA 源码版本编写，演示使用浏览器计算。','This guide follows the MDA revision below. The demos run in your browser.','このガイドは下記の MDA コミットに基づきます。デモはブラウザー上で計算されます。')}</p>
      <code>${source.sha}</code><p>GitHub · Project-Yukiori</p><p>Copyright © 2026 luochen Yukitsune</p>
@@ -216,6 +216,7 @@ function openSearch() {
     })),
   )
   data.push(...[
+    ['character',t('PMX 角色预览','Preview a PMX','PMX モデル表示'),'WebGL 2'],
     ['studio',t('运动曲线','Easing curves','補間曲線'),'cubic-bezier'],
     ['lab',t('同帧切换动作','Switch clips','モーション切替'),'VMD H03'],
     ['drivers',t('时间轴与实时驱动','Timeline and real time','タイムラインとリアルタイム'),'Advance SampleAt']
@@ -306,7 +307,10 @@ function bindHome() {
     stopStudio()
   }
 }
+let releaseCharacter = () => {}
 function render() {
+  releaseCharacter()
+  releaseCharacter = () => {}
   cleanup()
   const [route, id] = location.hash.slice(1).split('/')
   root.lang = languages[lang]
@@ -320,6 +324,7 @@ function render() {
   main.focus({ preventScroll: true })
   if (!current) {
     bindHome()
+    releaseCharacter = initCharacter()
     window.onscroll = null
   } else {
     initWidgets()
@@ -334,7 +339,7 @@ function render() {
     }
   }
   const target =
-    ['lab','studio','drivers'].includes(route) ? document.getElementById(route) : current && id ? $$('article section').find((s) => s.id === id) : null
+    ['character','lab','studio','drivers'].includes(route) ? document.getElementById(route) : current && id ? $$('article section').find((s) => s.id === id) : null
   if (target) {
     target.tabIndex = -1
     target.focus({ preventScroll: true })
@@ -347,7 +352,7 @@ function navigate() {
   const anchor =
     slug === current?.slug
       ? $$('article section').find((s) => s.id === id)
-      : !current && ['lab','studio','drivers'].includes(slug)
+      : !current && ['character','lab','studio','drivers'].includes(slug)
         ? document.getElementById(slug)
         : null
   if (!anchor) return render()
